@@ -46,19 +46,19 @@ Partes, nesta ordem:
 1. Cabeçalho (cab) com "Material para a prova", nome, ano, matéria e data da prova (se houver).
 2. "O que vai cair": checklist com quadradinhos (quad), um tópico por linha.
 3. "Resumo para estudar": para cada tópico, explicação curta (2 a 5 frases) com um exemplo resolvido; dicas em caixa. Os pontos de dificuldade vêm primeiro.
-4. "Exercícios": de 8 a 12 questões, da mais fácil para a mais difícil, variando o tipo (marcar, completar, verdadeiro ou falso, ligar, resposta escrita), com espaço de resposta.
-5. "Minissimulado": 5 questões no estilo de prova da escola, misturando os tópicos.
+4. "Exercícios": de 6 a 8 questões, da mais fácil para a mais difícil, variando o tipo (marcar, completar, verdadeiro ou falso, ligar, resposta escrita), com espaço de resposta.
+5. "Minissimulado": 4 questões no estilo de prova da escola, misturando os tópicos.
 6. Gabarito (gabarito) com as respostas de tudo e, nas questões abertas, o que se espera na resposta.
-Tamanho: cerca de 3 a 4 páginas A4 sem contar o gabarito.`,
+Tamanho: no máximo 2 páginas A4 sem contar o gabarito. Seja enxuto: resumos curtos, sem repetir explicação.`,
   diario: `MODELO: MATERIAL DE ESTUDO DO DIA (reforço curto do que foi estudado no atendimento).
 Partes, nesta ordem:
 1. Cabeçalho (cab) com "Estudo do dia", nome, ano, matéria e data.
 2. "Relembrando": explicação curta do conteúdo do dia (até 6 frases) com 1 ou 2 exemplos, numa caixa.
-3. "Praticando": de 4 a 6 exercícios, do mais fácil para o mais difícil, com espaço de resposta. Se houve ponto para revisar, pelo menos 2 exercícios sobre ele.
+3. "Praticando": de 3 a 5 exercícios, do mais fácil para o mais difícil, com espaço de resposta. Se houve ponto para revisar, pelo menos 2 exercícios sobre ele.
 4. "Desafio": 1 atividade mais leve ou lúdica sobre o mesmo conteúdo (adivinha, cruzadinha simples em tabela, ligar, desenhar e explicar, inventar um exemplo).
 5. "Como foi hoje" (para a professora): três quadradinhos "Entendeu bem / Com ajuda / Com dificuldade" e 2 linhas para anotar.
 6. Gabarito (gabarito) curto.
-Tamanho: 1 a 2 páginas A4 sem contar o gabarito.`
+Tamanho: 1 página A4 sem contar o gabarito.`
 };
 
 module.exports = async (req, res) => {
@@ -92,7 +92,7 @@ module.exports = async (req, res) => {
       'REGISTROS DOS ATENDIMENTOS:',
       corta(b.registros, 30000) || '(nenhum registro)'
     ].filter(x => x !== '').join('\n');
-    maxTok = tipo === 'prova' ? 12000 : 6000;
+    maxTok = tipo === 'prova' ? 9000 : 5000;
   } else {
     res.status(400).json({ erro: 'Tipo de material desconhecido.' }); return;
   }
