@@ -1,7 +1,7 @@
 // Liga o app ao Supabase: login, banco de dados ao vivo, perfis da equipe e fotos.
 // Mantém o mesmo jeito de usar que o app tinha dentro do Claude (db, user, assets).
 (function () {
-  const recuperando = /type=recovery/.test(location.hash);
+  const recuperando = /type=(recovery|invite)/.test(location.hash);
   const cfg = window.TIA_LIRI_CONFIG || {};
   const pronto = cfg.supabaseUrl && cfg.supabaseKey && !/COLE_AQUI/.test(cfg.supabaseUrl + cfg.supabaseKey);
   const sb = pronto ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey) : null;
