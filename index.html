@@ -763,18 +763,18 @@ function telaLogin(aviso){
 }
 function telaNovaSenha(){
   tela(`<h2 style="margin:0 0 6px">Criar senha nova</h2><form id="f-ns" style="display:grid;gap:10px"><label>Senha nova (mínimo 6 letras ou números)<input type="password" id="ns-senha" minlength="6" autocomplete="new-password" required></label><button class="btn pri">Salvar senha</button></form>`);
-  $('#f-ns').onsubmit=async e=>{e.preventDefault();try{await TiaLiri.novaSenha($('#ns-senha').value);location.hash='';location.reload()}catch(_){toast('Não deu para salvar a senha.')}};
+  $('#f-ns').onsubmit=async e=>{e.preventDefault();try{await TiaLiri.novaSenha($('#ns-senha').value);location.replace(location.pathname)}catch(_){toast('Não deu para salvar a senha.')}};
 }
 function telaNome(uid){
   return new Promise(ok=>{tela(`<h2 style="margin:0 0 6px">Bem-vinda!</h2><p>Como você quer aparecer nos registros?</p><form id="f-nome" style="display:grid;gap:10px"><label>Seu nome<input id="nm" required placeholder="Ex.: Diely"></label><button class="btn pri">Continuar</button></form>`);
   $('#f-nome').onsubmit=async e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n)return;try{await TiaLiri.salvarNome(uid,n);ok()}catch(_){toast('Não deu para salvar. Tente de novo.')}}});
 }
 render();
-TiaLiri.aoRecuperarSenha(()=>telaNovaSenha());
+TiaLiri.aoRecuperarSenha(()=>{if(!telaFora||!$('#f-ns'))telaNovaSenha()});
 (async()=>{
   let r;
   try{r=await TiaLiri.iniciar()}catch(_){r={erro:'rede'}}
-  if(/type=(recovery|invite)/.test(location.hash))return;
+  if(TiaLiri.recuperando){telaNovaSenha();return}
   if(r.login){telaLogin();return}
   if(r.erro==='config'){tela('<b>Falta ligar o banco de dados.</b><p>Preencha o arquivo config.js com a Project URL e a chave anon do Supabase.</p>');return}
   if(r.erro==='perfil'){tela('<b>Sua conta ainda não tem acesso.</b><p>Peça para a Tia Liri liberar.</p><button class="btn" data-act="sair">Sair</button>');return}

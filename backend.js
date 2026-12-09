@@ -148,5 +148,5 @@
     if (sb) sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') fn() });
   }
 
-  window.TiaLiri = { iniciar, entrar, sair, salvarNome, esqueci, novaSenha, aoRecuperarSenha, urlFoto };
+  window.TiaLiri = { recuperando, iniciar, entrar, sair, salvarNome, esqueci, novaSenha, aoRecuperarSenha, urlFoto };
 })();
