@@ -298,6 +298,7 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 <li><b>Visão geral</b>: saldo das contas, receitas, despesas, resultado e o previsto para o fim do mês. Mostra o que falta pagar e receber e para onde foi o dinheiro.</li>
 <li><b>Lançamentos</b>: lance despesas, receitas e transferências (por exemplo, o pró-labore da Escolinha para a Casa, ou o pagamento da fatura). Pode repetir todo mês (conta fixa) ou parcelar. Toque em <b>Paguei</b> ou <b>Recebi</b> quando acontecer.</li>
 <li>Os pagamentos lançados nas fichas dos alunos entram sozinhos como receita da Escolinha. Em dinheiro, vão para o Caixa; o resto, para a conta da escolinha.</li>
+<li><b>Categorias de receita da Escolinha</b>: Reforço escolar (mensalidade ou aula avulsa), Hotelzinho (mensalidade ou diária avulsa), Colônia de férias, Almoço e Outras receitas. O app escolhe sozinho pelo tipo do pagamento: “Aula extra” na ficha entra como Reforço escolar · Aula avulsa, mesmo para criança da colônia ou do hotelzinho.</li>
 <li><b>Receita de um aluno</b>: em <b>+ Receita</b> na Escolinha, escolha o aluno. Escolha a que se refere (mensalidade, diária, almoço…) e, se for mensalidade, o mês. O valor vai direto para a ficha dele, em Pagamentos, e conta nos meses pagos.</li>
 <li><b>Descrição e categoria</b>: o app lembra o que você já lançou. Ao escrever uma descrição que já usou (ex.: “banana, ovo”), ele sugere a lista e já escolhe a mesma categoria (ex.: Feira). Se as palavras forem parecidas, ele escolhe a categoria que mais combinou. Se não quiser, é só trocar. Para criar uma categoria na hora, escolha <b>+ Nova categoria…</b> na lista.</li>
 <li><b>Contas</b>: banco, dinheiro, cartão e poupança, com o saldo de cada uma. No cartão aparece a fatura do mês e o botão para pagar.</li>
@@ -322,6 +323,7 @@ const SIT=['','Em dia','Pagamento pendente','Precisa de atenção','Contrato ven
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const abertos=new Set();let hist=null,diasMap={},hAluno='',hPer='mes';
 const TIPOS_PAG=['Mensalidade','Diária avulsa','Aula extra','Almoço','Colônia de férias','Material','Outro'];
+const NOME_PAG={'Diária avulsa':'Diária avulsa (hotelzinho)','Aula extra':'Aula avulsa / extra (reforço)'};
 const ehMensal=p=>!p.tipo||p.tipo==='Mensalidade';
 const desfeito={};
 let buscaDia='',tarefas=[],precos={itens:[]},verPrecos=false,assetsApi=null;
@@ -688,7 +690,7 @@ function fichaHTML(){
   <div class="g" style="margin-top:12px"><label class="full">Quem pode buscar<input data-f="autorizados" value="${esc(e.autorizados)}"></label></div></fieldset>
   ${isAdmin?`<fieldset><legend>Contrato</legend><div class="g3">${inp('contrato.inicio','Início','date')}<label>Duração<select data-f="contrato.meses">${['1','3','6','11','12'].map(m=>`<option value="${m}" ${(e.contrato.meses||'6')===m?'selected':''}>${m==='11'?'Ano todo (11 meses)':m+' '+(m==='1'?'mês':'meses')}</option>`).join('')}</select></label>${(()=>{const pls=[...new Set((precos.itens||[]).filter(x=>x.servico===e.servico&&x.plano).map(x=>x.plano))];if(e.contrato.plano&&!pls.includes(e.contrato.plano))pls.push(e.contrato.plano);return pls.length?`<label>Plano<select data-f="contrato.plano"><option value="">—</option>${pls.sort((a,b)=>a.localeCompare(b,'pt',{numeric:true})).map(x=>`<option ${e.contrato.plano===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`:''})()}${inp('contrato.vencimento','Vencimento (em branco = calcula)','date')}${inp('contrato.valor','Valor mensal (R$)')}${inp('contrato.diaPagamento','Dia do pagamento')}${inp('contrato.forma','Forma de pagamento','text')}</div></fieldset>
   <fieldset><legend>Pagamentos</legend>${pagResumo(e)}
-  ${(e.pagamentos||[]).map((p,i)=>p.antigo?'':`<div class="nota-row pag-row"><label>Referente a<select data-f="pagamentos.${i}.tipo">${TIPOS_PAG.map(t=>`<option ${(p.tipo||'Mensalidade')===t?'selected':''}>${t}</option>`).join('')}</select></label>${inp(`pagamentos.${i}.data`,'Data','date')}${inp(`pagamentos.${i}.valor`,'Valor (R$)')}${inp(`pagamentos.${i}.ref`,'Mês de referência','month')}<label>Forma<select data-f="pagamentos.${i}.forma">${[...new Set(['','Pix','Dinheiro','Boleto','Cartão de crédito','Cartão de débito','Transferência',p.forma||''])].map(f=>`<option value="${esc(f)}" ${(p.forma||'')===f?'selected':''}>${f?esc(f):'—'}</option>`).join('')}</select></label><button class="btn sm" data-act="tirarpag" data-i="${i}" aria-label="Remover pagamento">✕</button></div>`).join('')}
+  ${(e.pagamentos||[]).map((p,i)=>p.antigo?'':`<div class="nota-row pag-row"><label>Referente a<select data-f="pagamentos.${i}.tipo">${TIPOS_PAG.map(t=>`<option value="${t}" ${(p.tipo||'Mensalidade')===t?'selected':''}>${NOME_PAG[t]||t}</option>`).join('')}</select></label>${inp(`pagamentos.${i}.data`,'Data','date')}${inp(`pagamentos.${i}.valor`,'Valor (R$)')}${inp(`pagamentos.${i}.ref`,'Mês de referência','month')}<label>Forma<select data-f="pagamentos.${i}.forma">${[...new Set(['','Pix','Dinheiro','Boleto','Cartão de crédito','Cartão de débito','Transferência',p.forma||''])].map(f=>`<option value="${esc(f)}" ${(p.forma||'')===f?'selected':''}>${f?esc(f):'—'}</option>`).join('')}</select></label><button class="btn sm" data-act="tirarpag" data-i="${i}" aria-label="Remover pagamento">✕</button></div>`).join('')}
   <button class="btn sm" data-act="maispag">+ Lançar pagamento</button> <span class="note">Pode lançar quantos quiser no mesmo mês: mensalidade, diária avulsa, aula extra, almoço…</span></fieldset>`:''}
   <fieldset><legend>Dias e horários</legend>${DIAS.map(([k,n])=>`<div class="hor"><label class="ck"><input type="checkbox" data-f="horarios.${k}.on" ${e.horarios&&e.horarios[k]&&e.horarios[k].on?'checked':''}>${n}</label>${inp(`horarios.${k}.entra`,'Entrada','time')}${inp(`horarios.${k}.sai`,'Saída','time')}</div>`).join('')}</fieldset>
   <fieldset><legend>Horário escolar</legend><p class="note">As aulas da escola em cada dia. Se preferir, mande a foto do horário em “Fotos e documentos”.</p><div class="g">${inp('escolaTurno','Turno na escola (manhã ou tarde)')}</div>
@@ -845,7 +847,7 @@ const CARTEIRAS=[['escolinha','Escolinha'],['casa','Casa']];
 const TIPOS_CONTA=['Conta bancária','Dinheiro','Cartão de crédito','Poupança'];
 const FORMAS=['Pix','Dinheiro','Boleto','Cartão de crédito','Cartão de débito','Transferência'];
 const CATS_PADRAO={
-  escolinha:{d:['Aluguel','Equipe','Plano de saúde','Lanche','Mercado','Almoço','Contas (luz, água, internet, telefone)','Contabilidade','Impostos','Cartão de crédito'],r:['Colônia de férias','Reforço escolar','Hotelzinho'],sub:{'Reforço escolar':['Mensalidade','Diária avulsa'],'Hotelzinho':['Mensalidade','Diária avulsa']}},
+  escolinha:{d:['Aluguel','Equipe','Plano de saúde','Lanche','Mercado','Almoço','Contas (luz, água, internet, telefone)','Contabilidade','Impostos','Cartão de crédito'],r:['Reforço escolar','Hotelzinho','Colônia de férias','Almoço','Outras receitas'],sub:{'Reforço escolar':['Mensalidade','Aula avulsa'],'Hotelzinho':['Mensalidade','Diária avulsa']}},
   casa:{d:['Moradia','Mercado','Contas da casa','Cartão de crédito','Transporte','Saúde','Crianças','Educação','Lazer','Roupas','Outros'],r:['Salário','Pró-labore da escolinha','Outras receitas']}
 };
 let carteira='escolinha',finVer='geral',finF=null,finBusca='',finFiltro='',finCfgLocal=null;
@@ -854,14 +856,17 @@ const mesesAte=(m,n)=>{const[y,mo]=m.split('-').map(Number);return Array.from({l
 const somaMes=(m,k)=>{const[y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+k,1);return `${d.getFullYear()}-${p2(d.getMonth()+1)}`};
 const nomeMes=m=>{const n=MES[+m.slice(5)-1];return n[0].toUpperCase()+n.slice(1)+' de '+m.slice(0,4)};
 function finCfg(){
-  if(priv.financas){const f=priv.financas;if(!f.catsV2){const c=JSON.parse(JSON.stringify(f));c.categorias=c.categorias||{};c.categorias.escolinha=JSON.parse(JSON.stringify(CATS_PADRAO.escolinha));c.categorias.casa=c.categorias.casa||JSON.parse(JSON.stringify(CATS_PADRAO.casa));c.catsV2=true;priv.financas=c}return priv.financas}
+  if(priv.financas){const f=priv.financas;if(!f.catsV2){const c=JSON.parse(JSON.stringify(f));c.categorias=c.categorias||{};c.categorias.escolinha=JSON.parse(JSON.stringify(CATS_PADRAO.escolinha));c.categorias.casa=c.categorias.casa||JSON.parse(JSON.stringify(CATS_PADRAO.casa));c.catsV2=true;priv.financas=c}
+    if(!priv.financas.catsV3){const c=JSON.parse(JSON.stringify(priv.financas)),e=c.categorias.escolinha=c.categorias.escolinha||{d:[],r:[]},P=CATS_PADRAO.escolinha;
+      e.r=[...P.r,...(e.r||[]).filter(x=>!P.r.includes(x))];e.sub={...(e.sub||{}),...P.sub};c.catsV3=true;priv.financas=c}
+    return priv.financas}
   if(!finCfgLocal)finCfgLocal={contas:[
     {id:'esc-banco',carteira:'escolinha',nome:'Conta da escolinha',tipo:'Conta bancária',saldoInicial:'0'},
     {id:'esc-caixa',carteira:'escolinha',nome:'Caixa (dinheiro)',tipo:'Dinheiro',saldoInicial:'0'},
     {id:'casa-banco',carteira:'casa',nome:'Conta da casa',tipo:'Conta bancária',saldoInicial:'0'},
     {id:'casa-din',carteira:'casa',nome:'Dinheiro',tipo:'Dinheiro',saldoInicial:'0'},
     {id:'casa-cartao',carteira:'casa',nome:'Cartão de crédito',tipo:'Cartão de crédito',saldoInicial:'0'}],
-    categorias:JSON.parse(JSON.stringify(CATS_PADRAO)),catsV2:true,orcamento:{escolinha:{},casa:{}},recorrentes:[]};
+    categorias:JSON.parse(JSON.stringify(CATS_PADRAO)),catsV2:true,catsV3:true,orcamento:{escolinha:{},casa:{}},recorrentes:[]};
   return finCfgLocal;
 }
 async function salvarCfg(c){priv.financas=c;finCfgLocal=null;render();await serial('privado/financas',()=>db.doc('privado/financas').set(JSON.parse(JSON.stringify(c))))}
@@ -876,10 +881,13 @@ function autoAgenda(m){
       const cs=catServ(a,p);r.push({id:'ag-'+id+'-'+i,auto:true,alunoId:id,tipo:'receita',carteira:'escolinha',desc:tipoDe(p)+' · '+a.nome,valor:p.valor,data:p.data,cat:cs[0],sub:cs[1],conta:c&&c.id,pago:true,forma:p.forma||''})})});
   return r;
 }
-function catServ(a,p){const t=tipoDe(p),sv=(a.servico||'').toLowerCase();
-  if(t==='Colônia de férias'||sv.startsWith('colônia'))return ['Colônia de férias',t==='Colônia de férias'?'':t];
-  const c=sv.startsWith('reforço')||sv.startsWith('acompanhamento')||sv.startsWith('aula')?'Reforço escolar':'Hotelzinho';
-  return [c,t==='Aula extra'?'Diária avulsa':t]}
+function catServ(a,p){const t=tipoDe(p),sv=(a.servico||'').toLowerCase(),reforco=/^(reforço|acompanhamento|aula)/.test(sv);
+  if(t==='Colônia de férias')return ['Colônia de férias',''];
+  if(t==='Almoço')return ['Almoço',''];
+  if(t==='Aula extra')return ['Reforço escolar','Aula avulsa'];
+  if(t==='Diária avulsa')return reforco?['Reforço escolar','Aula avulsa']:['Hotelzinho','Diária avulsa'];
+  if(t==='Mensalidade'){if(reforco)return ['Reforço escolar','Mensalidade'];if(sv.startsWith('colônia'))return ['Colônia de férias',''];return ['Hotelzinho','Mensalidade']}
+  return ['Outras receitas',t]}
 const valI=i=>num(i.valor)+num(i.juros)+num(i.multa),jmI=i=>num(i.juros)+num(i.multa);
 const jurosMes=(m,k)=>doMes(m,k).filter(i=>i.carteira===k&&i.tipo==='despesa').reduce((s,i)=>s+jmI(i),0);
 const catNome=i=>(i.cat||'Sem categoria')+(i.sub?' · '+i.sub:'');
@@ -965,7 +973,7 @@ function finForm(){
   <label>Valor (R$)<input id="ff-valor" inputmode="decimal" value="${esc(f.valor||'')}"></label>
   <label>${f.rep==='fixa'?'Começa em':'Data'}<input type="date" id="ff-data" value="${esc(f.data||'')}"></label>
   ${f.tipo==='receita'&&k==='escolinha'&&!f.id?`<label>Aluno (opcional)<select id="ff-al"><option value="">— nenhum —</option>${alunos.filter(a=>a.status!=='inativo').sort((a,b)=>a.nome.localeCompare(b.nome)).map(a=>`<option value="${esc(a.id)}" ${f.alunoId===a.id?'selected':''}>${esc(a.nome)}</option>`).join('')}</select></label>`:''}
-  ${f.alunoId?`<label>Referente a<select id="ff-tpag">${TIPOS_PAG.map(t=>`<option ${(f.tpag||'Mensalidade')===t?'selected':''}>${t}</option>`).join('')}</select></label>${(f.tpag||'Mensalidade')==='Mensalidade'?`<label>Mês de referência<input type="month" id="ff-ref" value="${esc(f.ref||(f.data||'').slice(0,7))}"></label>`:''}`:''}
+  ${f.alunoId?`<label>Referente a<select id="ff-tpag">${TIPOS_PAG.map(t=>`<option value="${t}" ${(f.tpag||'Mensalidade')===t?'selected':''}>${NOME_PAG[t]||t}</option>`).join('')}</select></label>${(f.tpag||'Mensalidade')==='Mensalidade'?`<label>Mês de referência<input type="month" id="ff-ref" value="${esc(f.ref||(f.data||'').slice(0,7))}"></label>`:''}`:''}
   ${f.tipo!=='transf'&&!f.alunoId?`<label>Categoria${f.sugerida?' <small class="note">(pelo que já lançou)</small>':''}<select id="ff-cat">${cats.map(c=>`<option ${f.cat===c?'selected':''}>${esc(c)}</option>`).join('')}<option value="__nova">+ Nova categoria…</option></select></label>`:''}${f.tipo!=='transf'&&!f.alunoId&&((cfg.categorias[k].sub||{})[f.cat]||[]).length?`<label>Subcategoria<select id="ff-sub">${cfg.categorias[k].sub[f.cat].map(c=>`<option ${f.sub===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`:''}
   ${f.alunoId?'':`<label>${f.tipo==='transf'?'Sai da conta':'Conta'}<select id="ff-conta">${cs.map(c=>`<option value="${c.id}" ${f.conta===c.id?'selected':''}>${esc(c.nome)}</option>`).join('')}</select></label>`}
   ${f.tipo==='transf'?`<label>Entra na conta<select id="ff-dest">${outras.map(c=>`<option value="${c.id}" ${f.contaDest===c.id?'selected':''}>${esc(c.nome)} (${c.carteira==='casa'?'Casa':'Escolinha'})</option>`).join('')}</select></label>`:`<label>Forma<select id="ff-forma"><option value="">—</option>${FORMAS.map(x=>`<option ${f.forma===x?'selected':''}>${x}</option>`).join('')}</select></label>`}
