@@ -21,7 +21,8 @@ async function membro(token) {
   return Array.isArray(l) && l.length ? user.id : null;
 }
 
-const BASE = `Você prepara material de estudo para o reforço escolar da escolinha Tia Liri (Ipatinga/MG).
+const BASE = `Você prepara material de estudo para a Tia Liri Reforço Escolar (Ipatinga/MG).
+- Se precisar citar o nome, escreva sempre "Tia Liri Reforço Escolar" (nunca "escolinha").
 Regras gerais:
 - Siga a BNCC para o ano/série informado: confira o que a base prevê para esse ano e componente e mantenha o nível certo de vocabulário, tamanho de texto e dificuldade. Se o ano não vier informado, deduza pelo conteúdo e escreva o nível usado no cabeçalho.
 - Use o que foi registrado nos atendimentos: comece pelo que o aluno precisa revisar e pelo que ele teve dificuldade.
