@@ -50,6 +50,14 @@ Partes, nesta ordem:
 5. "Minissimulado": 4 questões no estilo de prova da escola, misturando os tópicos.
 6. Gabarito (gabarito) com as respostas de tudo e, nas questões abertas, o que se espera na resposta.
 Tamanho: no máximo 2 páginas A4 sem contar o gabarito. Seja enxuto: resumos curtos, sem repetir explicação.`,
+  preprova: `MODELO: PRÉ-PROVA (simulado para o aluno fazer sozinho em 30 minutos, na aula anterior à prova).
+Partes, nesta ordem:
+1. Cabeçalho (cab) com "Pré-prova", nome, ano, matéria, data da prova (se houver), "Tempo: 30 minutos" e um campo "Acertos: ____ de 10".
+2. Uma linha de instrução curta: ler com calma, responder tudo, revisar antes de entregar.
+3. EXATAMENTE 10 questões, numeradas de 1 a 10, no estilo de prova da escola, cobrindo todos os tópicos que vão cair (mais peso no que o aluno precisa revisar). Misture os tipos: múltipla escolha (a, b, c, d com quadradinho), verdadeiro ou falso, completar, ligar (em tabela) e algumas de resposta escrita com espaço de linhas. Dificuldade de fácil para difícil. Tudo precisa caber em 30 minutos para esse ano escolar: enunciados curtos e diretos.
+4. Gabarito (gabarito) para a professora: para cada questão, a resposta e, entre parênteses, o tópico que ela confere. No fim, uma linha "Se errou, revisar antes da prova:" com os tópicos ligados às questões mais difíceis.
+Nada de resumo nem explicação na folha do aluno: é só a prova.
+Tamanho: 2 páginas A4 sem contar o gabarito.`,
   diario: `MODELO: MATERIAL DE ESTUDO DO DIA (reforço curto do que foi estudado no atendimento).
 Partes, nesta ordem:
 1. Cabeçalho (cab) com "Estudo do dia", nome, ano, matéria e data.
@@ -85,14 +93,14 @@ module.exports = async (req, res) => {
       `Ano / série: ${corta(b.ano, 40) || 'não informado'}`,
       b.escola ? `Escola: ${corta(b.escola, 80)}` : '',
       `Matéria: ${corta(b.materia, 40) || 'não informada'}`,
-      b.data ? `${tipo === 'prova' ? 'Data da prova' : 'Data do atendimento'}: ${corta(b.data, 20)}` : '',
-      b.assunto ? `${tipo === 'prova' ? 'O que vai cair (segundo a escola)' : 'Conteúdo do dia'}: ${corta(b.assunto, 2000)}` : '',
+      b.data ? `${tipo !== 'diario' ? 'Data da prova' : 'Data do atendimento'}: ${corta(b.data, 20)}` : '',
+      b.assunto ? `${tipo !== 'diario' ? 'O que vai cair (segundo a escola)' : 'Conteúdo do dia'}: ${corta(b.assunto, 2000)}` : '',
       b.pedidoExtra ? `Pedido da professora: ${corta(b.pedidoExtra, 600)}` : '',
       '',
       'REGISTROS DOS ATENDIMENTOS:',
       corta(b.registros, 30000) || '(nenhum registro)'
     ].filter(x => x !== '').join('\n');
-    maxTok = tipo === 'prova' ? 9000 : 5000;
+    maxTok = tipo === 'diario' ? 5000 : 9000;
   } else {
     res.status(400).json({ erro: 'Tipo de material desconhecido.' }); return;
   }
