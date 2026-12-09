@@ -64,6 +64,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .chip{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--panel);color:var(--soft);white-space:nowrap}
 .chip.lunch{background:color-mix(in srgb,var(--tomato) 14%,transparent);color:var(--tomato)}
 .chip.warn{background:color-mix(in srgb,var(--sun) 35%,transparent);color:var(--ink)}
+.btn.wa{border-color:#25d366}.btn.wa:hover{background:color-mix(in srgb,#25d366 14%,var(--bg))}
 .chip.ok{background:var(--okbg);color:var(--ok)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 .note{font-size:14px;color:var(--soft);margin-top:4px}
@@ -280,7 +281,7 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
       <button role="tab" data-tab="hoje" aria-selected="true">Dia</button>
       <button role="tab" data-tab="alunos" aria-selected="false">Alunos e famílias</button>
       <button role="tab" data-tab="historico" aria-selected="false">Histórico</button>
-      <button role="tab" data-tab="colonia" aria-selected="false">Colônia</button>
+      <button role="tab" data-tab="colonia" aria-selected="false" id="tab-col">Colônia</button>
       <button role="tab" data-tab="quadro" aria-selected="false">Trabalhos e provas</button>
       <button role="tab" data-tab="nf" aria-selected="false" id="tab-nf" hidden>Financeiro</button>
     </nav>
@@ -316,8 +317,8 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 <details><summary>Histórico</summary><p>Escolha o aluno e o período. A barra com o nome do aluno fica presa no alto da tela enquanto você rola, e as setinhas <b>‹ ›</b> passam para o aluno anterior ou o próximo.</p><ol>
 <li>No topo aparecem os números do período (presença, faltas, dias registrados) e o quadro <b>Notas da escola</b>: a última nota de cada matéria, a média quando tem mais de uma e uma setinha mostrando se subiu ▲ ou caiu ▼. Matéria com média abaixo de 6 fica marcada em rosa. Em <b>Ver todas as notas</b> está a lista completa.</li>
 <li><b>📚 Prova e materiais</b> e <b>📅 Calendário de presença</b> ficam fechados; toque para abrir.</li>
-<li>Os registros vêm separados por mês. O mês mais recente já aparece aberto e os mais antigos ficam fechados. Cada dia mostra só uma linha (o que foi estudado); toque no dia para ver tudo o que foi anotado e o botão <b>📄 Material do dia</b>.</li></ol><p>O botão <b>Copiar para mandar aos pais</b> monta um resumo pronto para o WhatsApp.</p></details>
-<details><summary>Colônia de férias</summary><p>Só é usada em janeiro e julho. Escolha a edição e a semana. Inscreva cada criança marcando as semanas em que ela vai (ou um dia avulso). Cada semana mostra as vagas ocupadas. Em cada dia, marque a presença e anote a atividade.</p></details>
+<li>Os registros vêm separados por mês. O mês mais recente já aparece aberto e os mais antigos ficam fechados. Cada dia mostra só uma linha (o que foi estudado); toque no dia para ver tudo o que foi anotado e o botão <b>📄 Material do dia</b>.</li></ol><p>O botão <b>💬 Enviar para…</b> (um para cada responsável com telefone na ficha) abre o WhatsApp já na conversa daquela pessoa, com o resumo do período escrito. É só conferir e apertar enviar. O botão <b>Copiar para mandar aos pais</b> continua lá, para colar onde quiser.</p></details>
+<details><summary>Colônia de férias</summary><p>Só é usada em janeiro e julho. Para a equipe, a aba Colônia só aparece nesses meses; para a Tia Liri, aparece sempre (dá para fazer as inscrições antes). Escolha a edição e a semana. Inscreva cada criança marcando as semanas em que ela vai (ou um dia avulso). Cada semana mostra as vagas ocupadas. Em cada dia, marque a presença e anote a atividade.</p></details>
 <details><summary>Trabalhos e provas</summary><p>Uma agenda de tudo o que os alunos têm para entregar, que toda a equipe vê ao mesmo tempo.</p><ol>
 <li>Toque em <b>+ Lançar trabalho ou prova</b>: escolha o aluno, o tipo (trabalho, prova, tarefa de casa), a matéria, o que é e a data. Em prova, anote o que cai.</li>
 <li>A lista vem em ordem de urgência: atrasados, hoje e amanhã, próximos 7 dias e mais pra frente. Cada aluno tem uma cor.</li>
@@ -502,7 +503,7 @@ function viewHist(){
   const a=byId(hAluno),hoje=ymd(new Date()),mesAtual=hoje.slice(0,7);
   const ant=new Date();ant.setDate(1);ant.setMonth(ant.getMonth()-1);const mesAnt=ymd(ant).slice(0,7);
   const pers=[['mes','Este mês'],['ant','Mês passado'],['ano','Este ano'],['tudo','Tudo']];
-  let h=`<div class="bar"><h2>Histórico</h2><button class="btn sm" data-act="copiarhist">Copiar para mandar aos pais</button></div>
+  let h=`<div class="bar"><h2>Histórico</h2>${(()=>{const x=byId(hAluno)||ativos[0];return x?botoesWa(x):''})()}<button class="btn sm" data-act="copiarhist">Copiar para mandar aos pais</button></div>
   <div class="hbar hsticky"><div class="hal"><button class="btn sm" data-act="hpasso" data-n="-1" aria-label="Aluno anterior">‹</button><label>Aluno<select id="haluno">${(()=>{const at=ativos.filter(x=>x.status!=='inativo'),sa=ativos.filter(x=>x.status==='inativo'),op=x=>`<option value="${esc(x.id)}" ${x.id===hAluno?'selected':''}>${esc(x.nome)}</option>`;return at.map(op).join('')+(sa.length?`<optgroup label="Saíram da escolinha">${sa.map(op).join('')}</optgroup>`:'')})()}</select></label><button class="btn sm" data-act="hpasso" data-n="1" aria-label="Próximo aluno">›</button></div>
   <label>Período<select id="hper">${pers.map(([k,n])=>`<option value="${k}" ${hPer===k?'selected':''}>${n}</option>`).join('')}</select></label></div>`;
   if(!a)return h+`<div class="empty"><b>Nenhum aluno cadastrado</b></div>`;
@@ -650,6 +651,11 @@ function histPeriodo(id){
   const f=hPer==='mes'?hoje.slice(0,7):hPer==='ant'?ymd(ant).slice(0,7):hPer==='ano'?hoje.slice(0,4):'';
   return histDe(id).filter(x=>x.data.startsWith(f));
 }
+// Colônia: a Tia Liri vê sempre; a equipe só em janeiro e julho.
+function colVisivel(){const m=new Date().getMonth();return isAdmin||m===0||m===6}
+// Botões de WhatsApp: um por responsável com telefone.
+function foneWa(t){let d=String(t||'').replace(/\D/g,'');if(!d)return '';d=d.replace(/^0+/,'');if(d.length===10||d.length===11)d='55'+d;return d.length>=12?d:''}
+function botoesWa(a){return (a.responsaveis||[]).map((r,i)=>foneWa(r.telefone)?`<button class="btn sm wa" data-act="wahist" data-i="${i}">💬 Enviar para ${esc(r.parentesco?(/^(m[ãa]e|madrasta|av[óo]|tia|irm[ãa]|madrinha)$/i.test(r.parentesco)?'a ':'o ')+r.parentesco.toLowerCase():(r.nome||'responsável').split(' ')[0])}</button>`:'').join('')}
 function textoHist(a,l){
   let t=`${a.nome}\n`;
   l.slice().reverse().forEach(x=>{const partes=[x.falta?'Faltou.':'',x.conteudo&&'Estudou: '+(x.materia?x.materia+', ':'')+x.conteudo+(x.desempenho?' ('+x.desempenho.toLowerCase()+')':'')+'.',x.revisar&&'Para revisar: '+x.revisar+'.',x.comportamento&&'Comportamento: '+x.comportamento.toLowerCase()+'.',x.escola&&'Na escola: '+x.escola+'.',x.fez&&'Na escolinha: '+x.fez+'.',x.recado].filter(Boolean);if(partes.length)t+=`\n${dataBR(x.data).slice(0,5)}${x.atendeu?' (com '+x.atendeu+')':''}: ${partes.join(' ')}`});
@@ -664,6 +670,7 @@ function render(force){
   adiado=false;
   nomes();
   stats();
+  {const v=colVisivel();$('#tab-col').hidden=!v;if(tab==='colonia'&&!v)tab='hoje'}
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
   if(telaFora)return;
   if(!db){$('#app').innerHTML=`<div class="msg">${loaded?'Não deu para abrir os dados da escolinha agora. Confira a internet e recarregue a página.':'Carregando a agenda…'}</div>`;return}
@@ -862,6 +869,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='hpasso'){const at=alunos.filter(x=>x.status!=='inativo').sort((x,y)=>x.nome.localeCompare(y.nome));if(!at.length)return;const i=at.findIndex(x=>x.id===hAluno);hAluno=at[(i+ +t.dataset.n+at.length)%at.length].id;render()}
   else if(a==='nota'){const v=$('#novanota').value.trim();if(!v)return;lerFicha();edit.notas=[...(edit.notas||[]),{data:ymd(new Date()),texto:v}];redesenhar()}
   else if(a==='salvar')salvarFicha();
+  else if(a==='wahist'){const x=byId(hAluno);if(!x)return;const r=(x.responsaveis||[])[+t.dataset.i]||{};const f=foneWa(r.telefone);if(!f){toast('O telefone desse responsável está incompleto na ficha.');return}window.open('https://wa.me/'+f+'?text='+encodeURIComponent(textoHist(x,histPeriodo(x.id))),'_blank','noopener')}
   else if(a==='copiarhist'){const x=byId(hAluno);if(!x)return;const txt=textoHist(x,histPeriodo(x.id));try{await navigator.clipboard.writeText(txt);toast('Copiado. É só colar no WhatsApp.')}catch(_){toast('Não deu para copiar aqui. Use o resumo na ficha do aluno.')}}
   else if(a==='copiardados'){lerFicha();const r=edit.responsaveis[+t.dataset.i]||{};const txt=[r.nome&&`Nome: ${r.nome}`,r.cpf&&`CPF: ${r.cpf}`,r.rg&&`RG: ${r.rg}`,r.profissao&&`Profissão: ${r.profissao}`,r.endereco&&`Endereço: ${r.endereco}`,r.telefone&&`Telefone: ${r.telefone}`,r.email&&`E-mail: ${r.email}`,`Responsável por: ${edit.nome}`].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(txt);toast('Dados copiados.')}catch(_){toast('Não deu para copiar aqui.')}}
   else if(a==='abrirnome'){abrir(byId(id))}
