@@ -85,6 +85,32 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .ent dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px}
 .ent dt{font-size:14px;font-weight:800;color:var(--soft)}
 .ent dd{margin:0}
+.hsticky{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;margin-top:-8px}
+.hal{display:flex;gap:6px;align-items:flex-end}.hal label{flex:1}.hal .btn{min-width:40px;min-height:44px}
+.hdet{background:var(--panel);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.hdet>summary,.hmes>summary{cursor:pointer;font-weight:900;font-size:17px}
+.hdet>summary small,.hmes>summary small{font-weight:700;font-size:13px;color:var(--soft);margin-left:6px}
+.hdet .msg{background:var(--bg)}
+.hmes{border-bottom:2px solid var(--line);padding:12px 0}
+.hmes>summary{color:var(--blue);font-size:19px}
+.ent2{border-bottom:1px solid var(--line)}
+.ent2:last-child{border-bottom:0}
+.ent2>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 2px;min-height:48px}
+.ent2>summary::-webkit-details-marker{display:none}
+.ent2>summary:hover{background:var(--panel)}
+.ent2[open]>summary{background:var(--panel)}
+.dt2{font-weight:900;flex:none;width:52px;line-height:1.1}.dt2 small{display:block;font-size:12px;color:var(--soft);font-weight:700}
+.rs{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ent2 .ent{grid-template-columns:minmax(0,1fr);padding:8px 0 12px 64px;border-bottom:0}.ent2 .ent>div:first-child{display:none}
+.notabox{background:var(--panel);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.nttit{display:block;font-weight:900;font-size:17px;margin-bottom:8px}.nttit small{font-weight:700;font-size:13px;color:var(--soft);margin-left:6px}
+.nts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.nt{background:var(--bg);border-radius:12px;padding:8px 12px;border-left:4px solid var(--ok)}
+.nt.al{border-left-color:var(--tomato)}
+.nt span{display:block;font-size:14px;font-weight:800;color:var(--soft)}
+.nt b{font-size:24px;font-weight:900;line-height:1.2}.nt small{display:block;font-size:12px;color:var(--soft)}
+.up{color:var(--ok);font-size:14px}.down{color:var(--tomato);font-size:14px}
+@media(max-width:640px){.ent2 .ent{padding-left:4px}.hbar.hsticky{grid-template-columns:minmax(0,1fr) 112px;gap:6px}.hsticky label{font-size:0}.hsticky select{font-size:15px;padding:9px 6px}nav button[aria-selected=true]{background:transparent}}
 .aniv{border-radius:16px;padding:14px 18px;margin-bottom:16px;background:color-mix(in srgb,var(--orange) 16%,var(--bg));border:2px solid var(--orange)}
 .aniv p{margin:0}.aniv p+p{margin-top:6px}
 .aniv b{color:var(--pink)}
@@ -287,7 +313,10 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 <li>Confira as respostas antes de entregar ao aluno.</li>
 <li>Tudo o que for gerado fica guardado no <b>Histórico</b> do aluno, em <b>Materiais já gerados</b>. Antes de gerar de novo, veja se já não tem pronto: cada geração gasta um pouquinho dos créditos da escolinha.</li></ol></details>
 <details><summary>Trabalhos, fotos e horário escolar</summary><p>Na ficha do aluno: em <b>Trabalhos e provas</b>, lance o tipo, a matéria, o que é e a data (aparece também na aba Trabalhos e provas). Na semana da entrega, o lembrete aparece no topo do Dia e ao lado do nome. Marque quando for entregue. Em <b>Horário escolar</b>, anote as aulas de cada dia; no registro do dia aparece o que ele teve na escola. Em <b>Fotos e documentos</b>, envie a foto do horário, de um bilhete ou da agenda.</p></details>
-<details><summary>Histórico</summary><p>Escolha o aluno e o período. O calendário mostra os dias em que ele veio (verde), faltou (rosa) ou era dia dele e ficou sem registro (contorno laranja). Abaixo vem tudo o que foi registrado, dia a dia. O botão <b>Copiar para mandar aos pais</b> monta um resumo pronto para o WhatsApp.</p></details>
+<details><summary>Histórico</summary><p>Escolha o aluno e o período. A barra com o nome do aluno fica presa no alto da tela enquanto você rola, e as setinhas <b>‹ ›</b> passam para o aluno anterior ou o próximo.</p><ol>
+<li>No topo aparecem os números do período (presença, faltas, dias registrados) e o quadro <b>Notas da escola</b>: a última nota de cada matéria, a média quando tem mais de uma e uma setinha mostrando se subiu ▲ ou caiu ▼. Matéria com média abaixo de 6 fica marcada em rosa. Em <b>Ver todas as notas</b> está a lista completa.</li>
+<li><b>📚 Prova e materiais</b> e <b>📅 Calendário de presença</b> ficam fechados; toque para abrir.</li>
+<li>Os registros vêm separados por mês. O mês mais recente já aparece aberto e os mais antigos ficam fechados. Cada dia mostra só uma linha (o que foi estudado); toque no dia para ver tudo o que foi anotado e o botão <b>📄 Material do dia</b>.</li></ol><p>O botão <b>Copiar para mandar aos pais</b> monta um resumo pronto para o WhatsApp.</p></details>
 <details><summary>Colônia de férias</summary><p>Só é usada em janeiro e julho. Escolha a edição e a semana. Inscreva cada criança marcando as semanas em que ela vai (ou um dia avulso). Cada semana mostra as vagas ocupadas. Em cada dia, marque a presença e anote a atividade.</p></details>
 <details><summary>Trabalhos e provas</summary><p>Uma agenda de tudo o que os alunos têm para entregar, que toda a equipe vê ao mesmo tempo.</p><ol>
 <li>Toque em <b>+ Lançar trabalho ou prova</b>: escolha o aluno, o tipo (trabalho, prova, tarefa de casa), a matéria, o que é e a data. Em prova, anote o que cai.</li>
@@ -474,34 +503,58 @@ function viewHist(){
   const ant=new Date();ant.setDate(1);ant.setMonth(ant.getMonth()-1);const mesAnt=ymd(ant).slice(0,7);
   const pers=[['mes','Este mês'],['ant','Mês passado'],['ano','Este ano'],['tudo','Tudo']];
   let h=`<div class="bar"><h2>Histórico</h2><button class="btn sm" data-act="copiarhist">Copiar para mandar aos pais</button></div>
-  <div class="hbar"><label>Aluno<select id="haluno">${(()=>{const at=ativos.filter(x=>x.status!=='inativo'),sa=ativos.filter(x=>x.status==='inativo'),op=x=>`<option value="${esc(x.id)}" ${x.id===hAluno?'selected':''}>${esc(x.nome)}</option>`;return at.map(op).join('')+(sa.length?`<optgroup label="Saíram da escolinha">${sa.map(op).join('')}</optgroup>`:'')})()}</select></label>
+  <div class="hbar hsticky"><div class="hal"><button class="btn sm" data-act="hpasso" data-n="-1" aria-label="Aluno anterior">‹</button><label>Aluno<select id="haluno">${(()=>{const at=ativos.filter(x=>x.status!=='inativo'),sa=ativos.filter(x=>x.status==='inativo'),op=x=>`<option value="${esc(x.id)}" ${x.id===hAluno?'selected':''}>${esc(x.nome)}</option>`;return at.map(op).join('')+(sa.length?`<optgroup label="Saíram da escolinha">${sa.map(op).join('')}</optgroup>`:'')})()}</select></label><button class="btn sm" data-act="hpasso" data-n="1" aria-label="Próximo aluno">›</button></div>
   <label>Período<select id="hper">${pers.map(([k,n])=>`<option value="${k}" ${hPer===k?'selected':''}>${n}</option>`).join('')}</select></label></div>`;
   if(!a)return h+`<div class="empty"><b>Nenhum aluno cadastrado</b></div>`;
   const l=histPeriodo(a.id);
   const pres=l.filter(x=>x.chegou&&!x.falta).length,fal=l.filter(x=>x.falta).length,reg=l.filter(temReg).length;
   const por={};l.forEach(x=>{if(x.atendeu)por[x.atendeu]=(por[x.atendeu]||0)+1});
   h+=`<div class="resumo"><div><b>${pres}</b><span>dias presente</span></div><div><b>${fal}</b><span>faltas</span></div><div><b>${reg}</b><span>dias registrados</span></div>${Object.entries(por).map(([n,c])=>`<div><b>${c}</b><span>atendido por ${esc(n)}</span></div>`).join('')}</div>`;
+  h+=resumoNotas(a);
   {const hj=ymd(new Date()),d30=ymd(new Date(Date.now()-30*864e5));if(!prova.de)prova.de=d30;if(!prova.ate)prova.ate=hj;
-  h+=`<div class="msg" style="margin-bottom:16px"><b>Matéria para a prova</b><p class="note" style="margin:4px 0 8px">Escolha a matéria e o período. O app junta o que foi anotado nesses dias e monta a lista de conteúdos.</p>
+  const ferrOpen=abertos.has('h-ferr')||prova.busy||mat.busy||(prova.res&&prova.aluno===a.id)||prova.rev;
+  h+=`<details class="hdet" data-det="h-ferr" ${ferrOpen?'open':''}><summary>📚 Prova e materiais <small>matéria para a prova, pré-prova, revisão e materiais já gerados</small></summary><div class="msg" style="margin:10px 0 0"><p class="note" style="margin:0 0 8px">Escolha a matéria e o período. O app junta o que foi anotado nesses dias e monta a lista de conteúdos.</p>
   <div class="add" style="flex-wrap:wrap;align-items:flex-end"><label style="max-width:200px">Matéria<select id="prova-mat">${MATERIAS.map(x=>`<option ${prova.mat===x?'selected':''}>${x}</option>`).join('')}</select></label><label style="max-width:170px">De<input type="date" id="prova-de" value="${esc(prova.de)}"></label><label style="max-width:170px">Até<input type="date" id="prova-ate" value="${esc(prova.ate)}"></label><button class="btn pri" data-act="gerarprova" ${prova.busy?'disabled':''}>${prova.busy?'Gerando…':'Gerar matéria para a prova'}</button><button class="btn" data-act="trabrevh">${prova.rev?'Fechar revisão':'📚 Ver revisão'}</button></div>
   <div class="add" style="flex-wrap:wrap;align-items:flex-end;margin-top:10px"><label style="flex:1;min-width:220px">Pedido extra (opcional)<input id="mat-extra" value="${esc(mat.extra)}" placeholder="Ex.: mais exercícios de frações, letra maior"></label><button class="btn pri" data-act="matpreh" ${mat.busy?'disabled':''}>${mat.busy==='h-pre'?'Gerando… (até 1 min)':'⏱️ Gerar pré-prova'}</button></div>
   <p class="note" style="margin:6px 0 0">A pré-prova usa a matéria e o período acima e tem sempre 10 questões para 30 minutos, para fazer na aula antes da prova. Para o material de um dia só, toque em <b>📄 Material do dia</b> no registro daquele dia, mais abaixo.</p>${materiaisHTML(a.id)}
   ${prova.rev?revisaoHTML(a.id,prova.mat,prova.de,prova.ate):''}
-  ${prova.res&&prova.aluno===a.id?`<textarea id="prova-res" rows="10" style="margin-top:10px">${esc(prova.res)}</textarea><div class="chips" style="margin-top:6px"><button class="btn sm" data-act="copiaprova">Copiar</button></div>`:''}</div>`;}
-  h+=calendario(a);
-  const ne=(a.notasEscola||[]).filter(n=>n.materia||n.nota);
-  if(ne.length)h+=`<div class="scroll" style="max-height:none;margin-bottom:8px"><table class="hist"><thead><tr><th>Notas da escola</th><th>Nota</th><th>Prova / etapa</th><th>Data</th></tr></thead><tbody>${ne.map(n=>`<tr><td>${esc(n.materia)}</td><td>${esc(n.nota)}</td><td>${esc(n.etapa)}</td><td>${esc(dataBR(n.data))}</td></tr>`).join('')}</tbody></table></div>`;
+  ${prova.res&&prova.aluno===a.id?`<textarea id="prova-res" rows="10" style="margin-top:10px">${esc(prova.res)}</textarea><div class="chips" style="margin-top:6px"><button class="btn sm" data-act="copiaprova">Copiar</button></div>`:''}</div></details>`;}
+  h+=`<details class="hdet" data-det="h-cal" ${abertos.has('h-cal')?'open':''}><summary>📅 Calendário de presença</summary><div style="margin-top:10px">${calendario(a)}</div></details>`;
   if(!l.length)return h+`<div class="empty"><b>Nada registrado neste período</b>O que for anotado no “Registrar o dia” aparece aqui, junto, dia após dia.</div>`;
-  let mes='';
-  l.forEach(x=>{
-    const m=x.data.slice(0,7);if(m!==mes){mes=m;h+=`<div class="mes">${MES[+m.slice(5)-1]} de ${m.slice(0,4)}</div>`}
+  const grupos={};l.forEach(x=>{const m=x.data.slice(0,7);(grupos[m]=grupos[m]||[]).push(x)});
+  const meses=Object.keys(grupos).sort().reverse();
+  h+=`<h3 class="mes">Registros do dia a dia</h3><p class="note" style="margin:6px 0 4px">Toque num dia para ver tudo o que foi anotado.</p>`;
+  meses.forEach((m,mi)=>{
+    const k='h-mes-'+a.id+'-'+m,op=mi===0?!abertos.has(k+'-x'):abertos.has(k);
+    h+=`<details class="hmes" data-det="${mi===0?k+'-x':k}" data-inv="${mi===0?1:''}" ${op?'open':''}><summary>${MES[+m.slice(5)-1]} de ${m.slice(0,4)} <small>${grupos[m].length} ${grupos[m].length===1?'dia':'dias'}</small></summary>`;
+    grupos[m].forEach(x=>{
     const [y,mm,d]=x.data.split('-').map(Number),wd=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][new Date(y,mm-1,d).getDay()];
     const pr=x.falta?'Faltou':[x.chegou&&'chegou '+x.chegou,x.saiu&&'saiu '+x.saiu,x.almoco&&'almoçou'].filter(Boolean).join(', ')||'—';
-    h+=`<div class="ent"><div class="dt">${esc(dataBR(x.data).slice(0,5))}<small>${wd}</small></div><dl>
+    const res=x.falta?'Faltou':x.conteudo?(x.materia?x.materia+': ':'')+x.conteudo:(x.fez||x.escola||x.recado||'Sem anotação');
+    const dk='h-dia-'+a.id+'-'+x.data;
+    h+=`<details class="ent2" data-det="${dk}" ${abertos.has(dk)?'open':''}><summary><span class="dt2">${esc(dataBR(x.data).slice(0,5))}<small>${wd.slice(0,3)}</small></span><span class="rs">${esc(res)}</span>${x.revisar?'<span class="chip warn">revisar</span>':''}${x.falta?'<span class="chip lunch">falta</span>':''}</summary><div class="ent"><div></div><dl>
       <dt>Presença</dt><dd>${esc(pr)}</dd>${x.atendeu?`<dt>Atendeu</dt><dd>${esc(x.atendeu)}</dd>`:''}
-      ${x.conteudo?`<dt>Estudou</dt><dd>${x.materia?`<b>${esc(x.materia)}:</b> `:''}${esc(x.conteudo)}</dd>`:''}${x.revisar?`<dt>Revisar</dt><dd>${esc(x.revisar)}</dd>`:''}${x.desempenho?`<dt>Como foi</dt><dd>${esc(x.desempenho)}</dd>`:''}${x.comportamento?`<dt>Comportamento</dt><dd>${esc(x.comportamento)}</dd>`:''}${x.escola?`<dt>Na escola</dt><dd>${esc(x.escola)}</dd>`:''}${x.fez?`<dt>Na escolinha</dt><dd>${esc(x.fez)}</dd>`:''}${x.recado?`<dt>Observação</dt><dd>${esc(x.recado)}</dd>`:''}${x.por?`<dt>Registrado por</dt><dd>${esc(nomeDe(x.por))}${x.em?', às '+esc(x.em):''}</dd>`:''}</dl>${x.conteudo&&!x.falta?`<button class="btn sm" style="margin:0 0 8px" data-act="matdia" data-date="${esc(x.data)}" ${mat.busy?'disabled':''}>${mat.busy==='d-'+x.data?'Gerando…':'📄 Material do dia'}</button>`:''}</div>`;
+      ${x.conteudo?`<dt>Estudou</dt><dd>${x.materia?`<b>${esc(x.materia)}:</b> `:''}${esc(x.conteudo)}</dd>`:''}${x.revisar?`<dt>Revisar</dt><dd>${esc(x.revisar)}</dd>`:''}${x.desempenho?`<dt>Como foi</dt><dd>${esc(x.desempenho)}</dd>`:''}${x.comportamento?`<dt>Comportamento</dt><dd>${esc(x.comportamento)}</dd>`:''}${x.escola?`<dt>Na escola</dt><dd>${esc(x.escola)}</dd>`:''}${x.fez?`<dt>Na escolinha</dt><dd>${esc(x.fez)}</dd>`:''}${x.recado?`<dt>Observação</dt><dd>${esc(x.recado)}</dd>`:''}${x.por?`<dt>Registrado por</dt><dd>${esc(nomeDe(x.por))}${x.em?', às '+esc(x.em):''}</dd>`:''}</dl>${x.conteudo&&!x.falta?`<button class="btn sm" style="margin:0 0 8px" data-act="matdia" data-date="${esc(x.data)}" ${mat.busy?'disabled':''}>${mat.busy==='d-'+x.data?'Gerando…':'📄 Material do dia'}</button>`:''}</div></details>`;
+    });
+    h+='</details>';
   });
   return h;
+}
+function notaNum(v){const t=String(v||'').replace(',','.').trim();const m=t.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m){const b=+m[2];return b?(+m[1])/b*10:null}const n=parseFloat(t);return isNaN(n)||n>10?null:n}
+function resumoNotas(a){
+  const ne=(a.notasEscola||[]).filter(n=>n.materia&&n.nota).slice().sort((x,y)=>(y.data||'').localeCompare(x.data||''));
+  const sit=a.situacao&&a.situacao!=='Saiu da escolinha'?`<span class="chip ${a.situacao==='Em dia'?'ok':'warn'}">${esc(a.situacao)}</span>`:'';
+  const top=`<div class="chips" style="margin:-8px 0 14px">${a.ano?`<span class="chip">${esc(a.ano)}${a.turma?' · '+esc(a.turma):''}</span>`:''}${a.servico?`<span class="chip">${esc(a.servico)}</span>`:''}${sit}</div>`;
+  if(!ne.length)return top+`<p class="note" style="margin:-6px 0 16px">Nenhuma nota da escola lançada. Lance na ficha do aluno, em “Notas da escola”.</p>`;
+  const por={};ne.forEach(n=>{const k=n.materia.trim();(por[k]=por[k]||[]).push(n)});
+  const cards=Object.entries(por).sort((x,y)=>x[0].localeCompare(y[0])).map(([m,arr])=>{
+    const ult=arr[0],nums=arr.map(n=>notaNum(n.nota)).filter(v=>v!=null),med=nums.length?nums.reduce((s,v)=>s+v,0)/nums.length:null;
+    const a1=notaNum(arr[0].nota),a2=arr[1]?notaNum(arr[1].nota):null,ten=a1!=null&&a2!=null?(a1>a2?' <span class="up">▲</span>':a1<a2?' <span class="down">▼</span>':''):'';
+    const alerta=med!=null&&med<6;
+    return `<div class="nt${alerta?' al':''}"><span>${esc(m)}</span><b>${esc(ult.nota)}${ten}</b><small>${med!=null&&arr.length>1?'média '+med.toFixed(1).replace('.',',')+' · ':''}${arr.length} ${arr.length===1?'nota':'notas'}${alerta?' · precisa de atenção':''}</small></div>`}).join('');
+  const k='h-notas-'+a.id;
+  return top+`<div class="notabox"><b class="nttit">Notas da escola <small>última nota de cada matéria</small></b><div class="nts">${cards}</div>
+  <details data-det="${k}" ${abertos.has(k)?'open':''}><summary class="note" style="cursor:pointer;margin-top:8px">Ver todas as notas (${ne.length})</summary><div class="scroll" style="max-height:none;margin-top:6px"><table class="hist"><thead><tr><th>Matéria</th><th>Nota</th><th>Prova / etapa</th><th>Data</th></tr></thead><tbody>${ne.map(n=>`<tr><td>${esc(n.materia)}</td><td>${esc(n.nota)}</td><td>${esc(n.etapa)}</td><td>${esc(dataBR(n.data))}</td></tr>`).join('')}</tbody></table></div></details></div>`;
 }
 function mesesPeriodo(id){
   const hoje=new Date(),r=[];const add=d=>r.push(`${d.getFullYear()}-${p2(d.getMonth()+1)}`);
@@ -806,6 +859,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='fechar')$('#ficha').close();
   else if(a==='maisresp'){lerFicha();edit.responsaveis.push({nome:'',parentesco:'',telefone:'',email:''});redesenhar()}
   else if(a==='tirarresp'){lerFicha();edit.responsaveis.splice(+t.dataset.i,1);redesenhar()}
+  else if(a==='hpasso'){const at=alunos.filter(x=>x.status!=='inativo').sort((x,y)=>x.nome.localeCompare(y.nome));if(!at.length)return;const i=at.findIndex(x=>x.id===hAluno);hAluno=at[(i+ +t.dataset.n+at.length)%at.length].id;render()}
   else if(a==='nota'){const v=$('#novanota').value.trim();if(!v)return;lerFicha();edit.notas=[...(edit.notas||[]),{data:ymd(new Date()),texto:v}];redesenhar()}
   else if(a==='salvar')salvarFicha();
   else if(a==='copiarhist'){const x=byId(hAluno);if(!x)return;const txt=textoHist(x,histPeriodo(x.id));try{await navigator.clipboard.writeText(txt);toast('Copiado. É só colar no WhatsApp.')}catch(_){toast('Não deu para copiar aqui. Use o resumo na ficha do aluno.')}}
@@ -820,7 +874,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='mover')serial('quadro/'+id,()=>db.doc('quadro/'+id).update({coluna:t.dataset.to,movidoPor:me||''}));
   else if(a==='apagar')serial('quadro/'+id,()=>db.doc('quadro/'+id).delete());
 });
-document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.det){d.open?abertos.add(d.dataset.det):abertos.delete(d.dataset.det)}},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.det){const on=d.dataset.inv?!d.open:d.open;on?abertos.add(d.dataset.det):abertos.delete(d.dataset.det)}},true);
 const mensal=x=>x.tipo==='total'?num(x.valor)/(+x.meses||1):num(x.valor);
 function presumirAntigos(e){const c=e.contrato||{};if(!c.inicio||c.presumido)return false;const hojeM=ymd(new Date()).slice(0,7),dia=p2(Math.min(28,+(c.diaPagamento||0)||5));e.pagamentos=e.pagamentos||[];
   emAberto(c,e.pagamentos).filter(m=>m<hojeM).forEach(m=>e.pagamentos.push({tipo:'Mensalidade',ref:m,data:`${m}-${dia}`,valor:c.valor||'',forma:'',antigo:true,nf:true}));c.presumido=true;e.contrato=c;return true}
