@@ -148,5 +148,23 @@
     if (sb) sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') fn() });
   }
 
-  window.TiaLiri = { recuperando, iniciar, entrar, sair, salvarNome, esqueci, novaSenha, aoRecuperarSenha, urlFoto };
+  // Material de estudo: pede ao servidor (/api/gerar), que fala com o Claude com a chave guardada na Vercel.
+  async function gerar(dados) {
+    if (!sb) throw new Error('Sem conexão com o banco.');
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) throw new Error('Entre na agenda de novo para gerar material.');
+    let r;
+    try {
+      r = await fetch('/api/gerar', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + session.access_token },
+        body: JSON.stringify(dados)
+      });
+    } catch (_) { throw new Error('Sem internet agora. Tente de novo.'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.erro || 'Não deu para gerar agora. Tente de novo.');
+    return j;
+  }
+
+  window.TiaLiri = { recuperando, iniciar, entrar, sair, salvarNome, esqueci, novaSenha, aoRecuperarSenha, urlFoto, gerar };
 })();

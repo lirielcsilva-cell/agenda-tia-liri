@@ -279,6 +279,13 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 <p class="ruim">Evite: “Fez as páginas 42 a 45.” ou “Estudou matemática.”</p>
 <p>Na observação, só o que importa para os pais ou para a equipe: uma dificuldade, um avanço, um recado.</p></details>
 <details><summary>Revisão para a prova</summary><p>Na aba <b>Trabalhos e provas</b>, toque em <b>📚 Revisão</b> numa prova: aparece o que foi estudado daquela matéria nas últimas semanas, com o que precisa revisar no topo. No <b>Histórico</b>, escolha a matéria e o período e toque em <b>📚 Ver revisão</b> (ou em <b>Gerar matéria para a prova</b> para montar a lista e copiar).</p></details>
+<details><summary>Material de estudo para imprimir</summary><p>O app monta a folha de estudo com o que foi anotado nos registros, no nível do ano do aluno (BNCC). Por isso, preencha bem a <b>matéria</b>, o <b>tema</b> e o que <b>precisa revisar</b>, e confira se o <b>Ano / série</b> está na ficha do aluno.</p><ol>
+<li><b>Material para a prova</b>: na aba <b>Trabalhos e provas</b>, toque em <b>📝 Material</b> numa prova. Ou, no <b>Histórico</b>, escolha a matéria e o período e toque em <b>📝 Gerar material para a prova</b>. Vem: o que vai cair, resumo com exemplos, exercícios do fácil para o difícil, um minissimulado e o gabarito.</li>
+<li><b>Material do dia</b>: no <b>Histórico</b>, em cada dia registrado, toque em <b>📄 Material do dia</b>. Vem: explicação curta, exercícios do que foi estudado naquele dia, um desafio e o espaço “Como foi hoje”.</li>
+<li>Se quiser algo diferente (mais exercícios de um ponto, letra maior…), escreva em <b>Pedido extra</b> antes de gerar.</li>
+<li>Leva até 1 minuto. Quando ficar pronto, o material abre na tela. Toque em <b>🖨️ Imprimir / PDF</b>: dá para imprimir ou escolher “Salvar como PDF”. O gabarito sai numa página separada, para a professora.</li>
+<li>Confira as respostas antes de entregar ao aluno.</li>
+<li>Tudo o que for gerado fica guardado no <b>Histórico</b> do aluno, em <b>Materiais já gerados</b>. Antes de gerar de novo, veja se já não tem pronto: cada material gerado gasta um pouquinho dos créditos da escolinha.</li></ol></details>
 <details><summary>Trabalhos, fotos e horário escolar</summary><p>Na ficha do aluno: em <b>Trabalhos e provas</b>, lance o tipo, a matéria, o que é e a data (aparece também na aba Trabalhos e provas). Na semana da entrega, o lembrete aparece no topo do Dia e ao lado do nome. Marque quando for entregue. Em <b>Horário escolar</b>, anote as aulas de cada dia; no registro do dia aparece o que ele teve na escola. Em <b>Fotos e documentos</b>, envie a foto do horário, de um bilhete ou da agenda.</p></details>
 <details><summary>Histórico</summary><p>Escolha o aluno e o período. O calendário mostra os dias em que ele veio (verde), faltou (rosa) ou era dia dele e ficou sem registro (contorno laranja). Abaixo vem tudo o que foi registrado, dia a dia. O botão <b>Copiar para mandar aos pais</b> monta um resumo pronto para o WhatsApp.</p></details>
 <details><summary>Colônia de férias</summary><p>Só é usada em janeiro e julho. Escolha a edição e a semana. Inscreva cada criança marcando as semanas em que ela vai (ou um dia avulso). Cada semana mostra as vagas ocupadas. Em cada dia, marque a presença e anote a atividade.</p></details>
@@ -307,8 +314,10 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 <li><b>Relatórios</b>: os últimos 6 meses e as despesas por categoria, comparando com o mês anterior.</li>
 <li><b>Categorias</b>: crie ou tire categorias de cada carteira.</li>
 <li><b>Notas fiscais</b> (só na Escolinha): os pagamentos do mês com CPF, para emitir as notas, e as mensalidades em aberto.</li></ol></details>
+<details><summary>Créditos do material de estudo</summary><p>Os materiais são feitos pelo Claude e gastam créditos da sua conta em <b>platform.claude.com</b> (Billing). Não é mensalidade: só gasta quando alguém gera um material, e o crédito comprado vale por 1 ano. Deixe a recarga automática desligada. Quando o crédito acabar, o botão avisa e para de gerar até você colocar mais. A chave fica guardada na Vercel, em <b>Settings → Environment Variables</b>, com o nome ANTHROPIC_API_KEY. Se trocar a chave, troque lá também e faça um novo deploy.</p></details>
 <details><summary>Atalho no celular</summary><p>Android: abra o link no Chrome, toque nos três pontinhos e em “Adicionar à tela inicial”. iPhone e iPad: abra no Safari, toque em compartilhar e em “Adicionar à Tela de Início”. No computador, salve nos favoritos.</p></details>
 </div></dialog>
+<dialog id="material"></dialog>
 <div id="toast" hidden></div>
 
 <script>
@@ -475,6 +484,8 @@ function viewHist(){
   {const hj=ymd(new Date()),d30=ymd(new Date(Date.now()-30*864e5));if(!prova.de)prova.de=d30;if(!prova.ate)prova.ate=hj;
   h+=`<div class="msg" style="margin-bottom:16px"><b>Matéria para a prova</b><p class="note" style="margin:4px 0 8px">Escolha a matéria e o período. O app junta o que foi anotado nesses dias e monta a lista de conteúdos.</p>
   <div class="add" style="flex-wrap:wrap;align-items:flex-end"><label style="max-width:200px">Matéria<select id="prova-mat">${MATERIAS.map(x=>`<option ${prova.mat===x?'selected':''}>${x}</option>`).join('')}</select></label><label style="max-width:170px">De<input type="date" id="prova-de" value="${esc(prova.de)}"></label><label style="max-width:170px">Até<input type="date" id="prova-ate" value="${esc(prova.ate)}"></label><button class="btn pri" data-act="gerarprova" ${prova.busy?'disabled':''}>${prova.busy?'Gerando…':'Gerar matéria para a prova'}</button><button class="btn" data-act="trabrevh">${prova.rev?'Fechar revisão':'📚 Ver revisão'}</button></div>
+  <div class="add" style="flex-wrap:wrap;align-items:flex-end;margin-top:10px"><label style="flex:1;min-width:220px">Pedido extra para o material (opcional)<input id="mat-extra" value="${esc(mat.extra)}" placeholder="Ex.: mais exercícios de frações, letra maior"></label><button class="btn pri" data-act="matprovah" ${mat.busy?'disabled':''}>${mat.busy==='h-prova'?'Gerando… (até 1 min)':'📝 Gerar material para a prova'}</button></div>
+  <p class="note" style="margin:6px 0 0">O material para a prova usa a matéria e o período acima. Para o material de um dia só, toque em <b>📄 Material do dia</b> no registro daquele dia, mais abaixo.</p>${materiaisHTML(a.id)}
   ${prova.rev?revisaoHTML(a.id,prova.mat,prova.de,prova.ate):''}
   ${prova.res&&prova.aluno===a.id?`<textarea id="prova-res" rows="10" style="margin-top:10px">${esc(prova.res)}</textarea><div class="chips" style="margin-top:6px"><button class="btn sm" data-act="copiaprova">Copiar</button></div>`:''}</div>`;}
   h+=calendario(a);
@@ -488,7 +499,7 @@ function viewHist(){
     const pr=x.falta?'Faltou':[x.chegou&&'chegou '+x.chegou,x.saiu&&'saiu '+x.saiu,x.almoco&&'almoçou'].filter(Boolean).join(', ')||'—';
     h+=`<div class="ent"><div class="dt">${esc(dataBR(x.data).slice(0,5))}<small>${wd}</small></div><dl>
       <dt>Presença</dt><dd>${esc(pr)}</dd>${x.atendeu?`<dt>Atendeu</dt><dd>${esc(x.atendeu)}</dd>`:''}
-      ${x.conteudo?`<dt>Estudou</dt><dd>${x.materia?`<b>${esc(x.materia)}:</b> `:''}${esc(x.conteudo)}</dd>`:''}${x.revisar?`<dt>Revisar</dt><dd>${esc(x.revisar)}</dd>`:''}${x.desempenho?`<dt>Como foi</dt><dd>${esc(x.desempenho)}</dd>`:''}${x.comportamento?`<dt>Comportamento</dt><dd>${esc(x.comportamento)}</dd>`:''}${x.escola?`<dt>Na escola</dt><dd>${esc(x.escola)}</dd>`:''}${x.fez?`<dt>Na escolinha</dt><dd>${esc(x.fez)}</dd>`:''}${x.recado?`<dt>Observação</dt><dd>${esc(x.recado)}</dd>`:''}${x.por?`<dt>Registrado por</dt><dd>${esc(nomeDe(x.por))}${x.em?', às '+esc(x.em):''}</dd>`:''}</dl></div>`;
+      ${x.conteudo?`<dt>Estudou</dt><dd>${x.materia?`<b>${esc(x.materia)}:</b> `:''}${esc(x.conteudo)}</dd>`:''}${x.revisar?`<dt>Revisar</dt><dd>${esc(x.revisar)}</dd>`:''}${x.desempenho?`<dt>Como foi</dt><dd>${esc(x.desempenho)}</dd>`:''}${x.comportamento?`<dt>Comportamento</dt><dd>${esc(x.comportamento)}</dd>`:''}${x.escola?`<dt>Na escola</dt><dd>${esc(x.escola)}</dd>`:''}${x.fez?`<dt>Na escolinha</dt><dd>${esc(x.fez)}</dd>`:''}${x.recado?`<dt>Observação</dt><dd>${esc(x.recado)}</dd>`:''}${x.por?`<dt>Registrado por</dt><dd>${esc(nomeDe(x.por))}${x.em?', às '+esc(x.em):''}</dd>`:''}</dl>${x.conteudo&&!x.falta?`<button class="btn sm" style="margin:0 0 8px" data-act="matdia" data-date="${esc(x.data)}" ${mat.busy?'disabled':''}>${mat.busy==='d-'+x.data?'Gerando…':'📄 Material do dia'}</button>`:''}</div>`;
   });
   return h;
 }
@@ -572,14 +583,12 @@ async function gerarProva(){
   const todas=prova.mat==='Todas as matérias',chave=semAc(prova.mat).slice(0,5);
   const linhas=()=>dias.flatMap(x=>linhasReg(x).filter(l=>todas||l.mat===prova.mat||(!l.mat&&semAc(l.txt).includes(chave))).map(l=>`- ${dataBR(x.data).slice(0,5)}: ${l.txt.replace(/^\s*(Liriel|Diely|Thayssa|Isabella):\s*/,'').trim()}`)).join('\n');
   prova.busy=true;prova.aluno=a.id;render();
-  let sample=null;try{sample=await window.claude?.use?.('sample')}catch(_){}
   try{
-    if(!sample)throw 0;
-    const r=await sample(`Você ajuda uma professora de reforço escolar. Abaixo estão as anotações diárias do aluno ${a.nome} entre ${dataBR(prova.de)} e ${dataBR(prova.ate)}.\n\nMonte a MATÉRIA PARA A PROVA de ${todas?'cada matéria':prova.mat}: a lista dos conteúdos que foram estudados nesse período${todas?', separada por matéria':''}.\nRegras: tópicos curtos e claros (ex.: "Sinônimos e antônimos", "Separação silábica"); junte repetidos; não liste páginas, dever de casa nem comportamento; se aparecer uma prova marcada desse conteúdo, diga a data no fim. Escreva em português, só a lista, uma linha por tópico começando com "- ". Se não houver nada ${todas?'':'de '+prova.mat}, responda exatamente: Nenhum conteúdo anotado nesse período.\n\nANOTAÇÕES:\n${txt.slice(0,60000)}`,{modelTier:'quick'});
-    prova.res=`Matéria para a prova · ${prova.mat}\n${a.nome} · ${dataBR(prova.de)} a ${dataBR(prova.ate)}\n\n${(r.text||'').trim()}`;
+    const r=await TiaLiri.gerar({tipo:'lista',pedido:`Você ajuda uma professora de reforço escolar. Abaixo estão as anotações diárias do aluno ${a.nome} entre ${dataBR(prova.de)} e ${dataBR(prova.ate)}.\n\nMonte a MATÉRIA PARA A PROVA de ${todas?'cada matéria':prova.mat}: a lista dos conteúdos que foram estudados nesse período${todas?', separada por matéria':''}.\nRegras: tópicos curtos e claros (ex.: "Sinônimos e antônimos", "Separação silábica"); junte repetidos; não liste páginas, dever de casa nem comportamento; se aparecer uma prova marcada desse conteúdo, diga a data no fim. Escreva em português, só a lista, uma linha por tópico começando com "- ". Se não houver nada ${todas?'':'de '+prova.mat}, responda exatamente: Nenhum conteúdo anotado nesse período.\n\nANOTAÇÕES:\n${txt.slice(0,60000)}`});
+    prova.res=`Matéria para a prova · ${prova.mat}\n${a.nome} · ${dataBR(prova.de)} a ${dataBR(prova.ate)}\n\n${(r.texto||'').trim()}`;
   }catch(e){
     const l=linhas();prova.res=`Matéria para a prova · ${prova.mat}\n${a.nome} · ${dataBR(prova.de)} a ${dataBR(prova.ate)}\n\n${l||'Nenhuma anotação com essa matéria nesse período.'}`;
-    if(e&&e.code)toast('Montei a lista com as anotações do período.');
+    toast('Montei a lista direto das anotações do período.');
   }
   prova.busy=false;render();
 }
@@ -595,7 +604,7 @@ function textoHist(a,l){
   return t+'\n\nQualquer dúvida, estou à disposição. Tia Liri';
 }
 let adiado=false;
-function editando(){const el=document.activeElement;return el&&el.closest&&el.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=='checkbox'&&!['busca','buscadia','haluno','filtro','hper','colsel','nfso','nfmes','avulso','col-add','col-dia','finbusca','finfiltro','prova-mat'].includes(el.id)}
+function editando(){const el=document.activeElement;return el&&el.closest&&el.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=='checkbox'&&!['busca','buscadia','haluno','filtro','hper','colsel','nfso','nfmes','avulso','col-add','col-dia','finbusca','finfiltro','prova-mat','mat-extra'].includes(el.id)}
 document.addEventListener('focusout',()=>{if(adiado)setTimeout(()=>{if(adiado&&!editando()){adiado=false;render()}},60)});
 function render(force){
   if(!force&&editando()){adiado=true;stats();return}
@@ -1309,7 +1318,7 @@ function cardTrab(t){const a=byId(t.alunoId),cor=corAluno(t.alunoId),st=statusT(
   <div class="trabh"><span class="chip al" style="background:${cor}">${esc(curto(a))}</span><span class="chip ${t.tipo==='Prova'?'lunch':''}">${esc(t.tipo||'Trabalho')}</span>${t.materia?`<span class="chip cat">${esc(t.materia)}</span>`:''}<b class="trabq ${st!=='feito'&&n<=1?'falta':''}">${esc(quandoT(t))}</b></div>
   <p class="trabt">${esc(t.titulo)}</p>${t.conteudo?`<p class="note" style="margin:0">${t.tipo==='Prova'?'O que cai':'Detalhes'}: ${esc(t.conteudo)}</p>`:''}
   <div class="trabb"><div class="seg">${ST_TRAB.map(([k,nm])=>`<button data-act="trabst" data-id="${esc(t.id)}" data-v="${k}" aria-pressed="${st===k}">${nm}</button>`).join('')}</div>
-  <span class="chips">${t.materia?`<button class="btn sm" data-act="trabrev" data-id="${esc(t.id)}">${trabRev===t.id?'Fechar revisão':'📚 Revisão'}</button>`:''}<button class="btn sm" data-act="trabdel" data-id="${esc(t.id)}" aria-label="Apagar">✕</button></span></div>
+  <span class="chips">${t.tipo==='Prova'&&t.materia?`<button class="btn sm" data-act="matprova" data-id="${esc(t.id)}" ${mat.busy?'disabled':''}>${mat.busy==='t-'+t.id?'Gerando…':'📝 Material'}</button>`:''}${t.materia?`<button class="btn sm" data-act="trabrev" data-id="${esc(t.id)}">${trabRev===t.id?'Fechar revisão':'📚 Revisão'}</button>`:''}<button class="btn sm" data-act="trabdel" data-id="${esc(t.id)}" aria-label="Apagar">✕</button></span></div>
   ${trabRev===t.id?revisaoHTML(t.alunoId,t.materia,ymd(new Date(new Date((t.data||ymd(new Date()))+'T12:00')-45*864e5)),t.data||ymd(new Date())):''}
   ${st==='feito'&&t.feitoPor?`<p class="note" style="margin:0">Marcado por ${esc(nomeDe(t.feitoPor))}</p>`:''}</div>`}
 function viewQuadro(){
@@ -1347,6 +1356,80 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act^="tr
   else if(a==='trabdel'){if(confirm('Apagar este trabalho/prova?')){tarefas=tarefas.filter(x=>x.id!==id);render();serial('tarefas/'+id,()=>db.doc('tarefas/'+id).delete())}}
   else if(a==='trabadd'){const g=i=>($('#'+i)||{}).value||'',tit=g('tr-tit').trim(),d=g('tr-data');if(!g('tr-al')){toast('Escolha o aluno.');return}if(!tit||!d){toast('Escreva o que é e a data de entrega.');return}
     novaTarefa({alunoId:g('tr-al'),tipo:g('tr-tipo'),materia:g('tr-mat'),titulo:tit,data:d,conteudo:g('tr-cont').trim()});trabNovo=false;render(true);toast('Lançado.')}});
+
+/* ===== Material de estudo (Claude) ===== */
+let materiais=[];const mat={busy:'',extra:'',ver:null};
+const OK_TAGS=new Set(['H1','H2','H3','P','B','I','U','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','BR','DIV','SPAN','STRONG','EM']);
+function limpaHTML(h){const d=new DOMParser().parseFromString('<div>'+h+'</div>','text/html'),raiz=d.body.firstElementChild;if(!raiz)return '';
+  const anda=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1){c.remove();return}
+    if(!OK_TAGS.has(c.tagName)){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|LINK|META|IMG|SVG|FORM|INPUT|BUTTON|TEXTAREA|SELECT)$/.test(c.tagName)){c.remove();return}anda(c);c.replaceWith(...c.childNodes);return}
+    [...c.attributes].forEach(at=>{if(!/^(class|colspan|rowspan)$/.test(at.name))c.removeAttribute(at.name)});
+    if(c.hasAttribute('class'))c.setAttribute('class',c.getAttribute('class').replace(/[^a-z0-9 _-]/gi,''));anda(c)});
+  anda(raiz);
+  raiz.querySelectorAll('.linhas').forEach(l=>{const n=Math.min(8,+((l.className.match(/\bl(\d)\b/)||[])[1]||3));l.innerHTML='<div class="ln"></div>'.repeat(n)});
+  return raiz.innerHTML}
+const CSS_MAT=`.folha{font:15px/1.5 Georgia,'Times New Roman',serif;color:#111;background:#fff}
+.folha h1{font:700 22px/1.25 -apple-system,BlinkMacSystemFont,sans-serif;color:#128f8c;margin:0 0 4px}
+.folha h2{font:700 17px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;color:#c42d5e;border-bottom:2px solid #f3c4d3;padding-bottom:3px;margin:22px 0 8px;break-after:avoid}
+.folha h3{font:700 15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;margin:14px 0 6px;break-after:avoid}
+.folha p{margin:6px 0}.folha ul,.folha ol{margin:6px 0;padding-left:24px}.folha li{margin:3px 0}
+.folha .cab{border:2px solid #17a9a6;border-radius:12px;padding:10px 14px;margin-bottom:14px}.folha .cab p{margin:2px 0}
+.folha .caixa{border:1.5px solid #9fd9d7;border-left:5px solid #17a9a6;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f1fafa}
+.folha .questao{margin:14px 0;break-inside:avoid}
+.folha .linhas{margin:4px 0 8px}.folha .ln{height:28px;border-bottom:1px solid #9a9a9a}
+.folha .quad{display:inline-block;width:13px;height:13px;border:1.5px solid #333;border-radius:3px;margin:0 6px -2px 2px;vertical-align:baseline}
+.folha table{border-collapse:collapse;margin:8px 0}.folha td,.folha th{border:1px solid #888;padding:5px 9px;min-width:26px;text-align:left}
+.folha .gabarito{break-before:page;page-break-before:always;font-size:13.5px;border-top:2px dashed #bbb;margin-top:30px;padding-top:12px}
+.folha .topo{display:flex;align-items:center;gap:10px;margin-bottom:10px;font:12px -apple-system,BlinkMacSystemFont,sans-serif;color:#777}.folha .topo img{height:42px;width:auto}`;
+document.head.insertAdjacentHTML('beforeend',`<style>${CSS_MAT}
+#material .folha{padding:18px 20px;border-radius:12px;margin:14px 0;box-shadow:0 1px 6px #0002}
+.mats{list-style:none;padding:0;margin:8px 0 0}.mats li{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line,#0001)}.mats li span{flex:1}.mats small{color:var(--soft)}</style>`);
+function regsTexto(id,mt,de,ate){const todas=!mt||mt==='Todas as matérias',ch=semAc(mt||'').slice(0,5);
+  return histDe(id).filter(x=>x.data>=de&&x.data<=ate&&!x.falta).sort((x,y)=>x.data.localeCompare(y.data)).map(x=>{
+    const ls=linhasReg(x).filter(l=>todas||l.mat===mt||(!l.mat&&semAc(l.txt).includes(ch)));
+    if(!ls.length&&!(x.revisar&&(todas||x.materia===mt)))return '';
+    return [dataBR(x.data)+':',...ls.map(l=>(l.escola?'Na escola: ':'Estudou: ')+(l.mat?l.mat+' - ':'')+l.txt.replace(/^\s*(Liriel|Diely|Thayssa|Isabella):\s*/,'')),x.desempenho&&'Como foi: '+x.desempenho,x.revisar&&'Precisa revisar: '+x.revisar].filter(Boolean).join('\n')}).filter(Boolean).join('\n\n')}
+const menosDias=(d,n)=>ymd(new Date(new Date(d+'T12:00')-n*864e5));
+function proximaProva(id,mt){const hj=ymd(new Date());return tarefas.filter(t=>t.alunoId===id&&t.tipo==='Prova'&&t.materia===mt&&t.data&&t.data>=hj&&statusT(t)!=='feito').sort((a,b)=>a.data.localeCompare(b.data))[0]}
+async function gerarMaterial(tipo,id,mt,o){
+  const a=byId(id);if(!a||mat.busy)return;
+  if(!mt||mt==='Todas as matérias'){toast('Escolha uma matéria só.');return}
+  const regs=regsTexto(id,mt,o.de,o.ate);
+  if(!regs&&!o.assunto){toast(`Não tem registro de ${mt} nesse período. Anote o conteúdo no registro do dia ou no “O que cai” da prova.`);return}
+  mat.busy=o.chave;render();if($('#ficha').open&&edit)redesenhar();toast('Gerando o material… leva até 1 minuto. Pode continuar usando a agenda.');
+  try{
+    const r=await TiaLiri.gerar({tipo,aluno:a.nome,ano:a.ano||'',escola:a.escola||'',materia:mt,data:o.data?dataBR(o.data):'',assunto:o.assunto||'',pedidoExtra:o.extra||'',registros:regs});
+    const html=limpaHTML(r.texto||'');if(!html.trim())throw new Error('O material veio vazio. Tente de novo.');
+    const m={alunoId:id,tipo,materia:mt,data:o.data||ymd(new Date()),titulo:`${tipo==='prova'?'Material para a prova':'Estudo do dia'} · ${mt} · ${curto(a)}`,html,por:me||'',em:new Date().toISOString()};
+    const ref=db.collection('materiais').doc();materiais.push({id:ref.id,...m});serial('materiais/'+ref.id,()=>ref.set(m));
+    mat.busy='';render();abrirMaterial(ref.id);if(r.cortado)toast('O material ficou grande e o final pode ter sido cortado. Confira antes de imprimir.');
+  }catch(e){mat.busy='';render();toast(e&&e.message||'Não deu para gerar agora.')}
+  if($('#ficha').open&&edit)redesenhar();
+}
+function abrirMaterial(id){const m=materiais.find(x=>x.id===id);if(!m)return;mat.ver=id;const d=$('#material');
+  d.innerHTML=`<div class="dh"><h2 style="flex:1">${esc(m.titulo)}</h2><button class="btn sm pri" data-act="matimprimir">🖨️ Imprimir / PDF</button><button class="btn sm" data-act="matfechar">Fechar</button></div><div class="db"><p class="note" style="margin:12px 0 0">Gerado por ${esc(nomeDe(m.por)||'alguém da equipe')} em ${esc(dataBR(m.em.slice(0,10)))}. Confira as respostas antes de entregar ao aluno. O gabarito sai numa página separada.</p><div class="folha">${m.html}</div></div>`;
+  if(!d.open)d.showModal();d.scrollTop=0}
+function docImpressao(m){return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(m.titulo)}</title><style>@page{size:A4;margin:14mm 14mm 16mm}body{margin:0;padding:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{body{padding:0}}${CSS_MAT}</style></head><body><div class="folha"><div class="topo"><img src="${location.origin}/logo.png" alt="">Escolinha Tia Liri · reforço escolar</div>${m.html}</div><script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`}
+function imprimirMaterial(){const m=materiais.find(x=>x.id===mat.ver);if(!m)return;const doc=docImpressao(m),w=window.open('','_blank');
+  if(w){w.document.open();w.document.write(doc);w.document.close();return}
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+  f.contentDocument.open();f.contentDocument.write(doc.replace(/<script>[\s\S]*?<\/script>/,''));f.contentDocument.close();setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),2000)},600)}
+function materiaisHTML(id){const l=materiais.filter(m=>m.alunoId===id).sort((a,b)=>(b.em||'').localeCompare(a.em||''));if(!l.length)return '';
+  return `<details style="margin-top:10px" ${l.length<=3?'open':''}><summary class="sub3">Materiais já gerados (${l.length})</summary><ul class="mats">${l.slice(0,30).map(m=>`<li><span>${esc(m.titulo.split(' · ').slice(0,2).join(' · '))} <small>${esc(dataBR(m.em.slice(0,10)))}${m.por?' · '+esc(nomeDe(m.por)):''}</small></span><button class="btn sm" data-act="matabrir" data-id="${esc(m.id)}">Abrir</button>${isAdmin||m.por===me?`<button class="btn sm" data-act="matapagar" data-id="${esc(m.id)}" aria-label="Apagar">✕</button>`:''}</li>`).join('')}</ul></details>`}
+document.addEventListener('input',e=>{if(e.target.id==='mat-extra')mat.extra=e.target.value});
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act^="mat"]');if(!t)return;const a=t.dataset.act,id=t.dataset.id;
+  if(a==='matfechar'){$('#material').close();mat.ver=null}
+  else if(a==='matimprimir')imprimirMaterial();
+  else if(a==='matabrir')abrirMaterial(id);
+  else if(a==='matapagar'){if(confirm('Apagar este material?')){materiais=materiais.filter(x=>x.id!==id);render();serial('materiais/'+id,()=>db.doc('materiais/'+id).delete())}}
+  else if(a==='matprova'){const tr=tarefas.find(x=>x.id===id);if(!tr)return;const fim=tr.data&&tr.data<ymd(new Date())?tr.data:ymd(new Date());
+    gerarMaterial('prova',tr.alunoId,tr.materia,{chave:'t-'+id,de:menosDias(fim,60),ate:fim,data:tr.data,assunto:[tr.titulo,tr.conteudo].filter(Boolean).join(' · ')})}
+  else if(a==='matprovah'){const g=i=>(document.getElementById(i)||{}).value;prova.mat=g('prova-mat')||prova.mat;prova.de=g('prova-de')||prova.de;prova.ate=g('prova-ate')||prova.ate;
+    const pr=proximaProva(hAluno,prova.mat);gerarMaterial('prova',hAluno,prova.mat,{chave:'h-prova',de:prova.de,ate:prova.ate,data:pr&&pr.data,assunto:pr?[pr.titulo,pr.conteudo].filter(Boolean).join(' · '):'',extra:mat.extra})}
+  else if(a==='matdia'){const dt=t.dataset.date,x=histDe(hAluno).find(y=>y.data===dt);if(!x)return;const mt=x.materia||(linhasReg(x).find(l=>l.mat&&!l.escola)||{}).mat||t.dataset.mat||'';
+    if(!mt){toast('Esse registro está sem matéria. Escolha a matéria no registro do dia e tente de novo.');return}
+    gerarMaterial('diario',hAluno,mt,{chave:'d-'+dt,de:menosDias(dt,14),ate:dt,data:dt,assunto:[x.conteudo,x.revisar&&'Precisa revisar: '+x.revisar].filter(Boolean).join('\n'),extra:mat.extra})}
+});
 
 /* ===== Revisão a partir dos registros ===== */
 function linhasReg(x){const out=[];
@@ -1413,6 +1496,7 @@ TiaLiri.aoRecuperarSenha(()=>{if(!telaFora||!$('#f-ns'))telaNovaSenha()});
   if(isAdmin){$('#tab-nf').hidden=false;db.collection('privado').onSnapshot(s=>{priv={};s.docs.forEach(d=>priv[d.id]=JSON.parse(JSON.stringify(d.data())));precos=priv['tabela-precos']||{itens:[]};if((tab==='alunos'||tab==='nf')&&!$('#ficha').open)render()},()=>{})}
   db.collection('colonia').onSnapshot(s=>{colEds=s.docs.map(d=>({id:d.id,...JSON.parse(JSON.stringify(d.data()))}));if(tab==='colonia')render()},()=>{});
   db.collection('tarefas').onSnapshot(s=>{tarefas=s.docs.map(d=>({id:d.id,...JSON.parse(JSON.stringify(d.data()))}));if($('#ficha').open&&edit&&edit.id){}else render()},()=>{});
+  db.collection('materiais').onSnapshot(s=>{materiais=s.docs.map(d=>({id:d.id,...JSON.parse(JSON.stringify(d.data()))}));if(tab==='historico'&&!$('#ficha').open)render()},()=>{});
   db.collection('quadro').onSnapshot(s=>{cards=s.docs.map(d=>({id:d.id,...d.data()}));if(tab==='quadro')render()},()=>{});
   db.collection('dias').onSnapshot(s=>{diasMap={};s.docs.forEach(d=>{const v=d.data()||{};diasMap[d.id]={...v,data:v.data||d.id}});subDia();if(edit&&edit.id&&$('#ficha').open){hist=histDe(edit.id)}if(tab!=='alunos'||!$('#ficha').open)render()},()=>{});
   render();
