@@ -233,6 +233,11 @@ label input,label select,label textarea{margin-top:3px;color:var(--ink)}
 .hor{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}
 .hor label.ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px}
 .hor input[type=checkbox],.ckl input{width:20px;height:20px;margin:0}
+.ddt{display:grid;gap:6px}.ddr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:8px 14px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+.ddrec{display:grid;gap:6px;max-height:70vh;overflow:auto;padding-right:4px}.ddl{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,320px);gap:8px 12px;align-items:start;background:var(--bg);border-radius:12px;padding:8px 12px}.ddl.off{opacity:.55}.ddl input[type=checkbox]{width:20px;height:20px;margin-top:4px}
+.ddc{display:grid;gap:6px}.ddc2{display:flex;gap:6px;flex-wrap:wrap}.ddc2 select,.ddc2 input{width:auto;flex:1;min-width:110px}.ddab{margin:4px 0;padding-left:20px}.ddab li{margin:2px 0}
+.aviso{border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--sun) 25%,var(--bg))}.aviso ul{margin:6px 0;padding-left:20px}
+@media(max-width:640px){.ddr,.ddl{grid-template-columns:minmax(0,1fr)}.ddl{grid-template-columns:24px minmax(0,1fr)}.ddl .ddc{grid-column:1/-1}}
 .ckl{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px;font-weight:700}
 .notas{list-style:none;padding:0;margin:0 0 10px}
 .notas li{border-left:3px solid var(--sun);padding:4px 10px;margin-bottom:8px}
@@ -340,6 +345,7 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 <li><b>Receita de um aluno</b>: em <b>+ Receita</b> na Escolinha, escolha o aluno. Escolha a que se refere (mensalidade, diária, almoço…) e, se for mensalidade, o mês. O valor vai direto para a ficha dele, em Pagamentos, e conta nos meses pagos.</li>
 <li><b>Descrição e categoria</b>: o app lembra o que você já lançou. Ao escrever uma descrição que já usou (ex.: “banana, ovo”), ele sugere a lista e já escolhe a mesma categoria (ex.: Feira). Se as palavras forem parecidas, ele escolhe a categoria que mais combinou. Se não quiser, é só trocar. Para criar uma categoria na hora, escolha <b>+ Nova categoria…</b> na lista.</li>
 <li><b>Contas</b>: banco, dinheiro, cartão e poupança, com o saldo de cada uma. No cartão aparece a fatura do mês e o botão para pagar.</li>
+<li><b>📥 Importar do Dindin</b>: no Dindin, faça a cópia de segurança (planilha .xlsx). No Financeiro, toque em <b>📥 Importar do Dindin</b> e escolha a planilha. O app traz os lançamentos de 2026 da Escolinha (usuário Tia Liri) e da Casa e liga cada recebimento da escolinha a um aluno, pelo nome do aluno ou do responsável. Antes de lançar, você confere: para onde vai cada conta, as categorias, os recebimentos <b>Para conferir</b> e <b>Sem aluno</b>, e a lista de mensalidades que ficam em aberto. Ao trocar o aluno de um nome, os outros recebimentos com o mesmo nome mudam juntos. O que já estava lançado fica de fora, e importar de novo não duplica.</li>
 <li><b>Importar fatura</b>: em Cartões, toque em <b>📄 Importar fatura (PDF)</b> e escolha o PDF do banco. O app lê as compras e as parceladas; você confere, troca o nome (ex.: “Amazon” → o que comprou) e a categoria, e lança. Depois dá para editar qualquer compra tocando nela.</li>
 <li><b>Orçamento</b>: um limite por categoria; a barra fica rosa quando passa.</li>
 <li><b>Relatórios</b>: os últimos 6 meses e as despesas por categoria, comparando com o mês anterior.</li>
@@ -985,10 +991,11 @@ const barra=(v,max,cor)=>`<span class="fbar"><i style="width:${max?Math.min(100,
 
 function viewFin(){
   const k=carteira,m=nfMes,hoje=ymd(new Date());
-  let h=`<div class="bar"><h2>Financeiro</h2><span class="note">Só você e quem for dono veem esta aba.</span></div>
+  let h=`<div class="bar"><h2>Financeiro</h2><span class="note">Só você e quem for dono veem esta aba.</span>${dd?'':`<label class="btn sm" style="display:inline-flex;align-items:center;cursor:pointer">📥 Importar do Dindin<input type="file" id="ddfile" accept=".xlsx" hidden></label>`}</div>
   <div class="fintop"><div class="seg">${CARTEIRAS.map(([c,n])=>`<button data-act="fincart" data-v="${c}" aria-pressed="${k===c}">${n}</button>`).join('')}</div>
   <div class="mesnav"><button class="btn sm" data-act="finmes" data-n="-1" aria-label="Mês anterior">‹</button><b>${nomeMes(m)}</b><button class="btn sm" data-act="finmes" data-n="1" aria-label="Próximo mês">›</button></div></div>
   <div class="seg finabas">${[['geral','Visão geral'],['lanc','Lançamentos'],['contas','Contas'],['orc','Orçamento'],['cartoes','Cartões'],['rel','Relatórios'],['cats','Categorias'],...(k==='escolinha'?[['nf','Notas fiscais']]:[])].map(([v,n])=>`<button data-act="finver" data-v="${v}" aria-pressed="${finVer===v}">${n}</button>`).join('')}</div>`;
+  if(dd)return h+viewDD();
   if(finVer==='nf'&&k==='escolinha')return h+viewNF();
   if(finVer==='lanc')return h+finLanc(k,m);
   if(finVer==='contas')return h+finContas(k,m);
@@ -1496,6 +1503,209 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act^="ma
     if(!mt){toast('Esse registro está sem matéria. Escolha a matéria no registro do dia e tente de novo.');return}
     gerarMaterial('diario',hAluno,mt,{chave:'d-'+dt,de:menosDias(dt,14),ate:dt,data:dt,assunto:[x.conteudo,x.revisar&&'Precisa revisar: '+x.revisar].filter(Boolean).join('\n'),extra:mat.extra})}
 });
+
+/* ===== Importar do Dindin (cópia de segurança .xlsx) ===== */
+let dd=null;
+const DD_DESDE='2026-01-01';
+function hashTxt(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function carregarXlsx(){if(window.XLSX)return Promise.resolve(window.XLSX);return new Promise((ok,err)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>err(new Error('xlsx'));document.head.appendChild(s)})}
+const ddNorm=s=>semAc(s).replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w&&!['de','da','do','das','dos','e'].includes(w));
+function ddData(X,v){if(v==null||v==='')return '';if(typeof v==='number'){const d=X.SSF.parse_date_code(v);return `${d.y}-${p2(d.m)}-${p2(d.d)}`}if(v instanceof Date)return ymd(v);const m=String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?`${m[3]}-${p2(m[2])}-${p2(m[1])}`:String(v).slice(0,10)}
+const ddK=u=>/tia\s*liri/i.test(u)?'escolinha':'casa';
+const ddTipoConta=c=>c.cartao?'Cartão de crédito':/corrente/i.test(c.grupo)?'Conta bancária':/dinheiro/i.test(c.grupo)?'Dinheiro':'Poupança';
+const ddContrato=id=>({...((byId(id)||{}).contrato||{}),...((priv[id]||{}).contrato||{})});
+const ddDias=(a,b)=>Math.abs((pd(a)-pd(b))/864e5);
+const DD_CAT={
+  escolinha:{d:[[/^funcion/,'Equipe'],[/^aluguel/,'Aluguel'],[/^(luz|agua|internet|telefone|tv)/,'Contas (luz, água, internet, telefone)'],[/^contabil/,'Contabilidade'],[/^(iss|iptu|imposto)/,'Impostos'],[/^almoco/,'Almoço'],[/^lanche/,'Lanche'],[/^(supermercado|mercado|feira|acougue|padaria)/,'Mercado'],[/^plano de saude/,'Plano de saúde']],
+    r:[[/^colonia/,'Colônia de férias'],[/^servicos prestados/,'Outras receitas']]},
+  casa:{d:[[/^(aluguel|condominio|obra|mobiliario|eletrodomesticos|material de limpeza)/,'Moradia'],[/^(luz|agua|gas|internet|telefone|tv)/,'Contas da casa'],[/^(supermercado|feira|acougue|padaria)/,'Mercado'],[/^vestuario/,'Roupas'],[/^(drogaria|remedios|consultas|hospital)/,'Saúde'],[/^despesas diversas/,'Outros']],
+    r:[[/^salario/,'Salário'],[/^pro.?labore/,'Pró-labore da escolinha'],[/./,'Outras receitas']],
+    g:[[/^transporte/,'Transporte'],[/^saude/,'Saúde'],[/^filhos/,'Crianças'],[/^educacao/,'Educação'],[/^lazer/,'Lazer']]}};
+function ddCatPadrao(k,t,cat,gcat){const ex=(finCfg().categorias[k]||{})[t]||[],n=semAc(cat),g=semAc(gcat);
+  const igual=ex.find(x=>semAc(x)===n);if(igual)return igual;
+  for(const [re,v] of (DD_CAT[k][t]||[]))if(re.test(n))return v;
+  for(const [re,v] of (DD_CAT[k].g||[]))if(t==='d'&&re.test(g))return v;
+  return cat?'+'+cat:(t==='r'?'Outras receitas':ex[0])}
+
+/* Quem é quem: nome do aluno e dos responsáveis */
+function ddIndice(){const l=[];alunos.forEach(a=>{[[a.nome,'aluno'],...(a.responsaveis||[]).filter(r=>r.nome).map(r=>[r.nome,(r.parentesco||'responsável').toLowerCase()])].forEach(([n,q])=>l.push({id:a.id,t:ddNorm(n),q}))});return l}
+function ddScore(d,t){if(!d.length||!t.length)return 0;if(d.join(' ')===t.join(' '))return 100;const ov=d.filter(w=>t.includes(w)).length;
+  if(d.length>=2){if(d[0]===t[0]&&ov>=2)return 90;if(ov>=2)return 70;return 0}
+  return d[0]===t[0]?50:0}
+function ddAchar(desc,ix){const d=ddNorm(desc),best={};ix.forEach(e=>{const s=ddScore(d,e.t);if(s>((best[e.id]||{}).s||0))best[e.id]={s,q:e.q}});
+  return Object.entries(best).map(([id,o])=>({id,...o})).sort((a,b)=>b.s-a.s||(byId(a.id).status==='inativo')-(byId(b.id).status==='inativo'))}
+function ddTipoPag(r){const R=r.rec;if(/col[oô]nia/i.test(r.cat))return ['Colônia de férias',1];const v=num(ddContrato(R.alunoId).valor);if(!v)return ['Mensalidade',1];
+  const q=r.valor/v;for(let n=1;n<=6;n++)if(Math.abs(q-n)<=0.06*n)return ['Mensalidade',n];
+  if(q<0.6){const sv=semAc((byId(R.alunoId)||{}).servico||'');return [/^(reforco|acompanhamento|aula)/.test(sv)?'Aula extra':'Diária avulsa',1]}
+  return ['Mensalidade',1]}
+function ddLigar(r,id,como){const R=r.rec;R.alunoId=id;R.como=como||'';R.irmaos=null;if(!id){R.tipo='';R.dup='';R.entra=true;return}
+  const [t,n]=ddTipoPag(r);R.tipo=t;R.n=n;R.refMan='';
+  const pags=((priv[id]||{}).pagamentos||[]).filter(p=>!p.antigo);
+  R.dup=pags.find(p=>p.dd===r.key)?'importado':pags.some(p=>Math.abs(num(p.valor)-r.valor)<0.01&&p.data&&ddDias(p.data,r.data)<=10)?'já na ficha':'';
+  R.entra=!R.dup}
+/* Para quem vai cada parte do pagamento (irmãos dividem uma transferência só) */
+function ddAlvos(r){const R=r.rec;if(R.irmaos&&R.tipo==='Mensalidade')return R.irmaos.map(x=>({id:x.id,n:1,v:x.v}));const n=R.tipo==='Mensalidade'?(R.n||1):1;return [{id:R.alunoId,n,v:r.valor/n}]}
+/* Mês de cada mensalidade: o primeiro mês do contrato ainda sem pagamento (até o mês seguinte ao pagamento); senão, o mês do pagamento */
+function ddRefs(){const fila={};dd.rows.forEach(r=>{const R=r.rec;if(!R)return;R.refsPor={};R.aviso='';if(!R.entra||!R.alunoId||R.tipo!=='Mensalidade')return;ddAlvos(r).forEach(a=>(fila[a.id]=fila[a.id]||[]).push([r,a]))});
+  Object.entries(fila).forEach(([id,l])=>{const pagos=new Set(((priv[id]||{}).pagamentos||[]).filter(p=>!p.antigo&&ehMensal(p)&&p.ref).map(p=>p.ref)),ms=mesesContrato(ddContrato(id));
+    l.sort((x,y)=>x[0].data.localeCompare(y[0].data)).forEach(([r,a])=>{const R=r.rec,md=r.data.slice(0,7),lim=somaMes(md,1),refs=[];
+      for(let j=0;j<a.n;j++){let m;if(R.refMan&&!R.irmaos)m=somaMes(R.refMan,j);else{m=ms.find(x=>!pagos.has(x)&&x<=lim);if(!m){m=j?somaMes(refs[j-1],1):md;if(!j&&pagos.has(m)){if(!pagos.has(lim))m=lim;else R.aviso='esse mês já tinha mensalidade'}}}
+        pagos.add(m);refs.push(m)}
+      R.refsPor[id]=refs})})}
+function ddStatus(R){return !R.alunoId?'sem':R.dup?'dup':R.certo&&!R.aviso?'ok':'conf'}
+
+async function ddLer(file){
+  dd={fase:'lendo',arquivo:file.name};finVer='geral';render(true);
+  let X,wb;try{X=await carregarXlsx();wb=X.read(await file.arrayBuffer())}catch(e){dd=null;render(true);toast('Não consegui abrir essa planilha. Use a cópia de segurança do Dindin (.xlsx).');return}
+  const L=wb.Sheets['Lançamentos'],C=wb.Sheets['Contas'];
+  if(!L||!C){dd=null;render(true);toast('Essa planilha não parece a cópia de segurança do Dindin (falta a aba Lançamentos ou Contas).');return}
+  const vn=v=>typeof v==='number'?v:num(v),tx=v=>String(v==null?'':v).trim(),cont={};
+  const rows=X.utils.sheet_to_json(L,{defval:''}).map(r=>({data:ddData(X,r['Data']),user:tx(r['Usuário']),conta:tx(r['Conta']),grupo:tx(r['Grupo da conta']),tipo:tx(r['Tipo']),desc:tx(r['Descrição']),cat:tx(r['Categoria']),gcat:tx(r['Grupo da categoria']),contaT:tx(r['Conta transferência']),fat:tx(r['Fatura']).replace('/','-'),valor:vn(r['Valor'])}))
+    .filter(r=>r.data>=DD_DESDE&&r.valor&&r.user&&r.conta);
+  if(!rows.length){dd=null;render(true);toast('Não achei lançamentos de 2026 nessa planilha.');return}
+  rows.forEach(r=>{const b=[r.data,r.user,r.conta,r.tipo,r.desc,r.valor].join('|');cont[b]=(cont[b]||0)+1;r.key='dd-'+hashTxt(b+'|'+cont[b]);r.k=ddK(r.user);
+    r.t=/receita/i.test(r.tipo)?'r':/despesa/i.test(r.tipo)?'d':'';if(r.t)r.ckey=r.k+'|'+r.t+'|'+r.cat;});
+  const ci={};X.utils.sheet_to_json(C,{defval:''}).forEach(r=>ci[tx(r['Usuário'])+'|'+tx(r['Conta'])]={saldo:vn(r['Saldo atual']),cartao:/sim/i.test(tx(r['Cartão de crédito'])),fecha:tx(r['Dia fecha fatura']),vence:tx(r['Dia paga fatura']),grupo:tx(r['Grupo'])});
+  const ks=[];rows.forEach(r=>{[r.user+'|'+r.conta,r.contaT&&r.user+'|'+r.contaT].forEach(k=>{if(k&&!ks.includes(k))ks.push(k)})});
+  const contas=ks.map(key=>{const [user,nome]=key.split('|'),i=ci[key]||{},g=i.grupo||(rows.find(r=>r.user+'|'+r.conta===key)||{}).grupo||'';return {key,user,nome,k:ddK(user),saldo:i.saldo||0,cartao:!!i.cartao||/cart/i.test(g),fecha:i.fecha,vence:i.vence,grupo:g}});
+  const ordem=c=>({'Conta bancária':0,'Dinheiro':1,'Cartão de crédito':2,'Poupança':3})[ddTipoConta(c)];
+  const usados=new Set();contas.slice().sort((a,b)=>ordem(a)-ordem(b)).forEach(c=>{const ex=contasDe(c.k),tp=ddTipoConta(c);
+    if(/bens|d[ií]vida/i.test(c.grupo)){c.dest='pular';return}
+    const d=ex.find(x=>!usados.has(x.id)&&semAc(x.nome)===semAc(c.nome))||(['Conta bancária','Dinheiro'].includes(tp)&&ex.find(x=>!usados.has(x.id)&&x.tipo===tp));
+    c.dest=d?d.id:'novo';if(d)usados.add(d.id)});
+  const cats={};rows.forEach(r=>{if(!r.ckey)return;const c=cats[r.ckey]=cats[r.ckey]||{key:r.ckey,k:r.k,t:r.t,cat:r.cat,gcat:r.gcat,n:0};c.n++});
+  Object.values(cats).forEach(c=>c.dest=ddCatPadrao(c.k,c.t,c.cat,c.gcat));
+  // lançamentos que já estão no Painel (importados antes ou lançados à mão)
+  const reais=todosReais(),jaDd=new Set(reais.map(i=>i.dd).filter(Boolean));Object.values(priv).forEach(pv=>((pv&&pv.pagamentos)||[]).forEach(p=>p.dd&&jaDd.add(p.dd)));
+  const ix=ddIndice();
+  rows.forEach(r=>{
+    if(jaDd.has(r.key)){r.ja=true;return}
+    if(r.k==='escolinha'&&r.t==='r'&&!(ci[r.user+'|'+r.conta]||{}).cartao){r.rec={};const l=ddAchar(r.desc,ix),top=l[0];
+      if(top&&top.s>=50){const emp=l.filter(x=>x.s===top.s);ddLigar(r,top.id,emp.length>1?`mesmo nome em ${emp.length} alunos`:top.s>=90?'pelo nome '+(top.q==='aluno'?'do aluno':'de '+top.q):'só pelo primeiro nome');r.rec.certo=top.s>=90&&emp.length===1;
+        if(emp.length>1&&!/col[oô]nia/i.test(r.cat)){const vs=emp.filter(x=>byId(x.id).status!=='inativo').map(x=>({id:x.id,v:num(ddContrato(x.id).valor)})),sm=vs.reduce((a,x)=>a+x.v,0);
+          if(vs.length>1&&vs.every(x=>x.v)&&Math.abs(r.valor-sm)<=0.06*sm){const R=r.rec;R.irmaos=vs.map(x=>({...x,v:Math.round(r.valor*x.v/sm*100)/100}));R.tipo='Mensalidade';R.n=1;R.como='irmãos: '+vs.map(x=>curto(byId(x.id))).join(' e ');R.certo=top.s>=90}}}
+      else ddLigar(r,'');return}
+    if(!r.t)return;
+    const v=Math.abs(r.valor);r.dupFin=reais.some(i=>i.tipo===(r.t==='r'?'receita':'despesa')&&i.carteira===r.k&&Math.abs(valI(i)-v)<0.01&&i.data&&ddDias(i.dataCompra||i.data,r.data)<=3&&!i.auto);r.entra=!r.dupFin});
+  dd={fase:'conf',arquivo:file.name,rows,contas,cats:Object.values(cats).sort((a,b)=>a.k.localeCompare(b.k)||b.t.localeCompare(a.t)||b.n-a.n),ver:'conf',saldo:true,tirarAntigos:false};
+  ddRefs();render(true)}
+
+/* Meses marcados como pagos sem lançamento (presumidos) que o Dindin não confirmou */
+function ddAntigos(){const usados={};dd.rows.forEach(r=>{const R=r.rec;if(R&&R.entra&&R.refsPor)Object.entries(R.refsPor).forEach(([id,l])=>l.forEach(m=>(usados[id]=usados[id]||new Set()).add(m)))});
+  const l=[];Object.entries(priv).forEach(([id,pv])=>{const a=byId(id);if(!a||!pv||!pv.pagamentos)return;pv.pagamentos.forEach(p=>{if(p.antigo&&ehMensal(p)&&p.ref>=DD_DESDE.slice(0,7)&&!(usados[id]&&usados[id].has(p.ref)))l.push({id,a,ref:p.ref})})});
+  return l.sort((x,y)=>x.a.nome.localeCompare(y.a.nome)||x.ref.localeCompare(y.ref))}
+/* Mensalidades em aberto depois da importação (até este mês) */
+function ddAberto(){const add={};dd.rows.forEach(r=>{const R=r.rec;if(R&&R.entra&&R.refsPor)Object.entries(R.refsPor).forEach(([id,l])=>(add[id]=add[id]||[]).push(...l.map(ref=>({tipo:'Mensalidade',ref}))))});
+  const tira=new Set(dd.tirarAntigos?ddAntigos().map(x=>x.id+'|'+x.ref):[]);
+  return alunos.filter(a=>a.status!=='inativo').map(a=>{const c=ddContrato(a.id);const pags=[...((priv[a.id]||{}).pagamentos||[]).filter(p=>!(p.antigo&&tira.has(a.id+'|'+p.ref))),...(add[a.id]||[])];return {a,ms:emAberto(c,pags),v:num(c.valor)}}).filter(x=>x.ms.length)}
+
+function viewDD(){const D=dd;
+  if(D.fase==='lendo')return `<div class="msg" style="margin:10px 0">📥 Lendo a planilha do Dindin…</div>`;
+  if(D.fase==='salvando')return `<div class="msg" style="margin:10px 0">📥 Lançando no Painel… ${esc(D.prog||'')}<br><span class="note">Não feche esta tela.</span></div>`;
+  if(D.fase==='feito')return ddFeito();
+  const rec=D.rows.filter(r=>r.rec),cnt={conf:0,ok:0,dup:0,sem:0};rec.forEach(r=>cnt[ddStatus(r.rec)]++);
+  const outros=D.rows.filter(r=>!r.rec&&!r.ja&&(r.t||/sa[ií]da/i.test(r.tipo))),dups=outros.filter(r=>r.dupFin),ja=D.rows.filter(r=>r.ja).length;
+  const por={escolinha:0,casa:0};D.rows.forEach(r=>por[r.k]++);
+  const contasOpt=c=>`<option value="novo" ${c.dest==='novo'?'selected':''}>Criar conta “${esc(c.nome)}” (${esc(ddTipoConta(c))})</option>${contasDe(c.k).map(x=>`<option value="${esc(x.id)}" ${c.dest===x.id?'selected':''}>${esc(x.nome)}</option>`).join('')}<option value="pular" ${c.dest==='pular'?'selected':''}>Não trazer esta conta</option>`;
+  const catOpt=c=>{const ex=(finCfg().categorias[c.k]||{})[c.t]||[],novo='+'+c.cat;return `${c.cat&&!ex.some(x=>semAc(x)===semAc(c.cat))?`<option value="${esc(novo)}" ${c.dest===novo?'selected':''}>Criar “${esc(c.cat)}”</option>`:''}${ex.map(x=>`<option ${c.dest===x?'selected':''}>${esc(x)}</option>`).join('')}`};
+  const alOpt=id=>`<option value="">— Sem aluno (vai como receita) —</option>${alunos.slice().sort((a,b)=>(a.status==='inativo')-(b.status==='inativo')||a.nome.localeCompare(b.nome)).map(a=>`<option value="${esc(a.id)}" ${id===a.id?'selected':''}>${esc(a.nome)}${a.status==='inativo'?' (saiu)':''}</option>`).join('')}`;
+  const filtros=[['conf','Para conferir',cnt.conf],['sem','Sem aluno',cnt.sem],['ok','Ligados',cnt.ok],['dup','Já estavam na ficha',cnt.dup],['todos','Todos',rec.length]];
+  const vis=rec.filter(r=>D.ver==='todos'||ddStatus(r.rec)===D.ver).sort((a,b)=>a.rec.alunoId===b.rec.alunoId?a.data.localeCompare(b.data):semAc(a.desc).localeCompare(semAc(b.desc)));
+  const antigos=ddAntigos(),aberto=ddAberto();
+  let h=`<div class="msg finform ddbox" style="margin:10px 0"><div class="bar" style="margin-bottom:6px"><h2 style="font-size:22px">📥 Importar do Dindin</h2><button class="btn" data-act="ddcancel">Cancelar</button></div>
+  <p class="note" style="margin:0 0 10px">${esc(D.arquivo)} · ${D.rows.length} lançamentos de 2026 (Escolinha ${por.escolinha} · Casa ${por.casa}).${ja?` ${ja} já tinham sido importados e ficam de fora.`:''} Nada é lançado até você tocar em <b>Importar</b>.</p>
+  <h3 class="sub3">1. Contas</h3><p class="note" style="margin:0 0 6px">Para onde vai cada conta do Dindin.</p>
+  <div class="ddt">${D.contas.map((c,i)=>`<div class="ddr"><span><b>${esc(c.nome)}</b> <span class="chip">${c.k==='casa'?'Casa':'Escolinha'}</span><br><small class="note">${esc(c.grupo)}${c.cartao?'':' · saldo no Dindin '+brl(c.saldo)}</small></span><select data-dd="conta" data-i="${i}" aria-label="Conta no Painel">${contasOpt(c)}</select></div>`).join('')}</div>
+  <h3 class="sub3" style="margin-top:16px">2. Categorias</h3><p class="note" style="margin:0 0 6px">A categoria do Dindin e onde ela entra no Painel. As que não existem no Painel são criadas com o mesmo nome.</p>
+  <details ${D.abreCats?'open':''} data-dd-det="cats"><summary class="note" style="cursor:pointer">Ver as ${D.cats.length} categorias</summary><div class="ddt">${D.cats.map((c,i)=>`<div class="ddr"><span>${esc(c.cat||'(sem categoria)')} <span class="chip ${c.t==='r'?'ok':''}">${c.k==='casa'?'Casa':'Escolinha'} · ${c.t==='r'?'receita':'despesa'}</span> <small class="note">${c.n}×</small></span><select data-dd="cat" data-i="${i}" aria-label="Categoria no Painel">${catOpt(c)}</select></div>`).join('')}</div></details>
+  <h3 class="sub3" style="margin-top:16px">3. Recebimentos dos alunos (${rec.length})</h3>
+  <p class="note" style="margin:0 0 8px">Liguei cada recebimento da escolinha a um aluno, pelo nome do aluno ou do responsável. Mensalidade entra no primeiro mês do contrato que ainda estava sem pagamento. Confira os da lista <b>Para conferir</b> e os <b>Sem aluno</b>. Ao trocar o aluno de um nome, os outros recebimentos com o mesmo nome mudam juntos.</p>
+  <div class="seg" style="margin-bottom:10px">${filtros.map(([v,n,c])=>`<button data-act="ddver" data-v="${v}" aria-pressed="${D.ver===v}">${n} · ${c}</button>`).join('')}</div>
+  <div class="ddrec">${vis.length?vis.map(r=>{const R=r.rec,i=D.rows.indexOf(r),st=ddStatus(R);return `<div class="ddl ${R.entra?'':'off'}">
+    <input type="checkbox" data-dd="entra" data-i="${i}" ${R.entra?'checked':''} aria-label="Importar este recebimento">
+    <span class="ddi"><b>${esc(dataBR(r.data).slice(0,5))}</b> ${esc(r.desc||'(sem nome)')} <b>${brl(r.valor)}</b><br><span class="chips">${st==='dup'?`<span class="chip warn">${esc(R.dup)}</span>`:''}${R.como?`<span class="chip ${R.certo?'ok':'warn'}">${esc(R.como)}</span>`:''}${/col[oô]nia/i.test(r.cat)?'<span class="chip">colônia</span>':''}${R.aviso?`<span class="chip warn">${esc(R.aviso)}</span>`:''}${R.tipo==='Mensalidade'&&R.refsPor?Object.entries(R.refsPor).map(([id,l])=>`<span class="chip">${R.irmaos?esc(curto(byId(id)))+': ':''}${l.map(m=>MES[+m.slice(5)-1].slice(0,3)+'/'+m.slice(2,4)).join(' + ')}</span>`).join(''):''}</span></span>
+    <span class="ddc"><select data-dd="aluno" data-i="${i}" aria-label="Aluno">${alOpt(R.alunoId)}</select>
+    ${R.alunoId?`<span class="ddc2"><select data-dd="tipo" data-i="${i}" aria-label="Tipo">${TIPOS_PAG.map(x=>`<option ${R.tipo===x?'selected':''}>${x}</option>`).join('')}</select>${R.tipo==='Mensalidade'&&!R.irmaos?`<select data-dd="n" data-i="${i}" aria-label="Quantos meses">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${(R.n||1)===n?'selected':''}>${n} ${n>1?'meses':'mês'}</option>`).join('')}</select><input type="month" data-dd="ref" data-i="${i}" value="${esc(((R.refsPor||{})[R.alunoId]||[])[0]||'')}" aria-label="Mês da mensalidade">`:''}</span>`:''}</span></div>`}).join(''):'<p class="note">Nada nesta lista.</p>'}</div>
+  <h3 class="sub3" style="margin-top:16px">4. Despesas, outras receitas e transferências</h3>
+  <p class="note" style="margin:0">${outros.length-dups.length} lançamentos entram no Financeiro (Escolinha e Casa), com as compras dos cartões nas faturas certas.${dups.length?` ${dups.length} parecem já estar no Painel (mesmo valor e data parecida) e ficam de fora:`:''}</p>
+  ${dups.length?`<details style="margin-top:6px"><summary class="note" style="cursor:pointer">Ver os ${dups.length} que ficam de fora</summary>${dups.map(r=>`<label class="ckl"><input type="checkbox" data-dd="fin" data-i="${D.rows.indexOf(r)}" ${r.entra?'checked':''}>${esc(dataBR(r.data))} · ${esc(r.desc||r.cat)} · ${brl(Math.abs(r.valor))} <small class="note">(marque para lançar mesmo assim)</small></label>`).join('')}</details>`:''}
+  <h3 class="sub3" style="margin-top:16px">5. Cruzamento: o que fica em aberto</h3>
+  ${antigos.length?`<div class="aviso" style="margin:6px 0"><b>${antigos.length} ${antigos.length===1?'mês estava marcado':'meses estavam marcados'} como pago sem lançamento, e não achei o pagamento no Dindin:</b><ul>${antigos.map(x=>`<li>${esc(x.a.nome)} · ${esc(nomeMes(x.ref))}</li>`).join('')}</ul><label class="ckl"><input type="checkbox" data-dd="antigos" ${D.tirarAntigos?'checked':''}>Desmarcar esses meses (voltam a ficar em aberto)</label><p class="note" style="margin:0">Deixe sem marcar se foram pagos de outro jeito (em dinheiro, por exemplo).</p></div>`:''}
+  ${aberto.length?`<p class="note" style="margin:4px 0">Depois da importação, ficam <b>em aberto</b> até este mês:</p><ul class="ddab">${aberto.map(x=>`<li><b>${esc(x.a.nome)}</b>: ${x.ms.map(m=>esc(MES[+m.slice(5)-1].slice(0,3)+'/'+m.slice(2,4))).join(', ')}${x.v?` <small class="note">(${brl(x.v*x.ms.length)})</small>`:''}</li>`).join('')}</ul>`:'<p class="note">Depois da importação, nenhuma mensalidade fica em aberto até este mês. 🎉</p>'}
+  <h3 class="sub3" style="margin-top:16px">6. Saldos</h3>
+  <label class="ckl"><input type="checkbox" data-dd="saldo" ${D.saldo?'checked':''}>Deixar o saldo de cada conta igual ao do Dindin hoje</label>
+  <div class="chips" style="margin-top:14px"><button class="btn pri" data-act="ddok">Importar</button><button class="btn" data-act="ddcancel">Cancelar</button></div></div>`;
+  return h}
+
+function ddFeito(){const R=dd.res;return `<div class="msg finform" style="margin:10px 0"><div class="bar" style="margin-bottom:6px"><h2 style="font-size:22px">✅ Dindin importado</h2><button class="btn" data-act="ddcancel">Fechar</button></div>
+  <ul><li><b>${R.pags}</b> pagamentos lançados nas fichas de <b>${R.alunos}</b> alunos${R.antigos?` (${R.antigos} meses que estavam marcados como pagos sem lançamento foram trocados pelo pagamento de verdade)`:''}.</li>
+  <li><b>${R.itens}</b> lançamentos no Financeiro (Escolinha e Casa).</li>${R.contasNovas?`<li><b>${R.contasNovas}</b> contas novas e <b>${R.catsNovas}</b> categorias novas.</li>`:''}${R.tirados?`<li><b>${R.tirados}</b> meses desmarcados (voltaram a ficar em aberto).</li>`:''}</ul>
+  ${R.saldos.length?`<p class="note" style="margin:8px 0 4px">Saldos das contas agora:</p><ul>${R.saldos.map(s=>`<li>${esc(s.nome)}: <b>${brl(s.v)}</b></li>`).join('')}</ul>`:''}
+  ${R.aberto.length?`<p style="margin:10px 0 4px"><b>Mensalidades em aberto até este mês</b></p><ul class="ddab">${R.aberto.map(x=>`<li><b>${esc(x.a.nome)}</b>: ${x.ms.map(m=>esc(MES[+m.slice(5)-1].slice(0,3)+'/'+m.slice(2,4))).join(', ')}</li>`).join('')}</ul>`:'<p>Nenhuma mensalidade em aberto até este mês. 🎉</p>'}
+  <p class="note">Se precisar desfazer, cada lançamento importado continua editável no Financeiro e nas fichas.</p></div>`}
+
+async function ddSalvar(){const D=dd;if(!D||D.fase!=='conf')return;
+  D.fase='salvando';D.prog='';render(true);
+  try{
+    const cfg=JSON.parse(JSON.stringify(finCfg())),hoje=ymd(new Date()),lote=uid();let contasNovas=0,catsNovas=0;
+    const mapC={};D.contas.forEach(c=>{if(c.dest==='pular')return;let id=c.dest;
+      if(id==='novo'||!cfg.contas.some(x=>x.id===id)){id='dd-'+hashTxt(c.key);if(!cfg.contas.some(x=>x.id===id)){const x={id,carteira:c.k,nome:c.nome,tipo:ddTipoConta(c),saldoInicial:'0'};if(x.tipo==='Cartão de crédito'){x.fecha=c.fecha||'';x.vence=c.vence||''}cfg.contas.push(x);contasNovas++}}
+      else{const x=cfg.contas.find(x=>x.id===id);if(x.tipo==='Cartão de crédito'){if(!x.fecha&&c.fecha)x.fecha=c.fecha;if(!x.vence&&c.vence)x.vence=c.vence}}
+      mapC[c.key]=id});
+    const mapK={};D.cats.forEach(c=>{let v=c.dest||'';if(v.startsWith('+')){v=v.slice(1);const cs=cfg.categorias[c.k]=cfg.categorias[c.k]||{d:[],r:[]},l=cs[c.t]=cs[c.t]||[];if(!l.includes(v)){l.push(v);catsNovas++}}mapK[c.key]=v});
+    priv.financas=cfg;finCfgLocal=null;
+    const conta=id=>cfg.contas.find(x=>x.id===id),porMes={},add=it=>{const m=it.data.slice(0,7);(porMes[m]=porMes[m]||[]).push(it)};
+    D.rows.forEach(r=>{if(r.ja)return;const R=r.rec;
+      if(R&&(!R.entra||R.alunoId))return;
+      if(!R&&r.dupFin&&!r.entra)return;
+      const cid=mapC[r.user+'|'+r.conta];if(!cid)return;const c=conta(cid);
+      const base={id:uid(),carteira:c.carteira,desc:r.desc||r.cat||'(sem descrição)',valor:brlN(Math.abs(r.valor)),cat:'',sub:'',conta:cid,contaDest:'',forma:c.tipo==='Dinheiro'?'Dinheiro':'',obs:'',fatMes:'',juros:'',multa:'',por:me||'',dd:r.key,importado:lote,data:r.data,pago:r.data<=hoje};
+      if(/sa[ií]da/i.test(r.tipo)){const did=mapC[r.user+'|'+r.contaT];if(!did||did===cid)return;const cd=conta(did);
+        const it={...base,tipo:'transf',contaDest:did};if(cd.tipo==='Cartão de crédito'){it.fatMes=r.fat||r.data.slice(0,7);if(!r.desc)it.desc='Pagamento da fatura do cartão'}else if(!r.desc)it.desc='Transferência para '+cd.nome;add(it);return}
+      if(!r.t)return;
+      const it={...base,tipo:r.t==='r'?'receita':'despesa',cat:mapK[r.ckey]||''};
+      if(c.tipo==='Cartão de crédito'){const f=r.fat||fatDe(c,r.data);Object.assign(it,{fat:f,dataCompra:r.data,data:dataNaFat(f,r.data),forma:'Cartão de crédito',pago:true})}
+      add(it)});
+    // pagamentos nas fichas
+    const pags={};let nPags=0,nAnt=0,nTir=0;
+    D.rows.forEach(r=>{const R=r.rec;if(!R||!R.entra||!R.alunoId)return;const id=R.alunoId,pv=pags[id]=pags[id]||JSON.parse(JSON.stringify((priv[id]||{}).pagamentos||[]));
+      if(pv.some(p=>p.dd===r.key))return;const forma=/dinheiro|carteira/i.test(r.grupo+' '+r.conta)?'Dinheiro':'';
+      if(R.tipo==='Mensalidade')ddAlvos(r).forEach(a=>{const pa=a.id===id?pv:(pags[a.id]=pags[a.id]||JSON.parse(JSON.stringify((priv[a.id]||{}).pagamentos||[])));if(a.id!==id&&pa.some(p=>p.dd===r.key))return;
+        ((R.refsPor||{})[a.id]||[r.data.slice(0,7)]).forEach(ref=>{const ia=pa.findIndex(p=>p.antigo&&ehMensal(p)&&p.ref===ref);if(ia>=0){pa.splice(ia,1);nAnt++}pa.push({tipo:'Mensalidade',ref,data:r.data,valor:brlN(a.v),forma,dd:r.key});nPags++})});
+      else{pv.push({tipo:R.tipo,data:r.data,valor:brlN(r.valor),forma,dd:r.key});nPags++}});
+    if(D.tirarAntigos)ddAntigos().forEach(x=>{const pv=pags[x.id]=pags[x.id]||JSON.parse(JSON.stringify((priv[x.id]||{}).pagamentos||[]));const ia=pv.findIndex(p=>p.antigo&&ehMensal(p)&&p.ref===x.ref);if(ia>=0){pv.splice(ia,1);nTir++}});
+    const aberto=ddAberto();
+    const ms=Object.keys(porMes).sort();let n=0;const tot=ms.length+Object.keys(pags).length+1;
+    for(const m of ms){D.prog=`${++n} de ${tot}`;await salvarMes(m,[...itensMes(m),...porMes[m]])}
+    for(const [id,pv] of Object.entries(pags)){D.prog=`${++n} de ${tot}`;priv[id]={...(priv[id]||{}),pagamentos:pv};render(true);await serial('privado/'+id,()=>db.doc('privado/'+id).update({pagamentos:pv}))}
+    // saldo igual ao do Dindin
+    const saldos=[];if(D.saldo){const alvo={};D.contas.forEach(c=>{const id=mapC[c.key];if(!id||c.cartao)return;alvo[id]=(alvo[id]||0)+c.saldo});
+      Object.entries(alvo).forEach(([id,v])=>{const c=conta(id);if(!c||c.tipo==='Cartão de crédito')return;const dif=v-saldoConta(c);c.saldoInicial=brlN(Math.round((num(c.saldoInicial)+dif)*100)/100);saldos.push({nome:c.nome+' ('+(c.carteira==='casa'?'Casa':'Escolinha')+')',v})})}
+    D.prog=`${tot} de ${tot}`;await salvarCfg(cfg);
+    dd={fase:'feito',res:{pags:nPags,alunos:Object.keys(pags).length,antigos:nAnt,tirados:nTir,itens:ms.reduce((s,m)=>s+porMes[m].length,0),contasNovas,catsNovas,saldos,aberto}};render(true);toast('Importação do Dindin concluída.')
+  }catch(e){console.error(e);D.fase='conf';render(true);toast('Parou no meio por falta de internet ou de permissão. Toque em Importar de novo: o que já entrou não é lançado duas vezes.')}}
+
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.dd;
+  if(e.target.id==='ddfile'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';ddLer(f);return}
+  if(!k||!dd||dd.fase!=='conf')return;const i=+e.target.dataset.i,v=e.target.value,r=dd.rows[i];
+  if(k==='conta')dd.contas[i].dest=v;
+  else if(k==='cat'){dd.cats[i].dest=v;dd.abreCats=true}
+  else if(k==='saldo')dd.saldo=e.target.checked;
+  else if(k==='antigos')dd.tirarAntigos=e.target.checked;
+  else if(k==='fin')r.entra=e.target.checked;
+  else if(k==='entra')r.rec.entra=e.target.checked;
+  else if(k==='aluno'){const n=semAc(r.desc).trim();let outros=0;
+    dd.rows.forEach(x=>{if(x===r||(x.rec&&n&&semAc(x.desc).trim()===n&&!x.rec.manual&&!x.rec.dup)){ddLigar(x,v,v?'você escolheu':'');x.rec.certo=!!v;x.rec.manual=x===r;if(x!==r)outros++}});
+    if(outros)toast(`Liguei também ${outros} ${outros===1?'outro recebimento':'outros recebimentos'} de “${r.desc}”.`)}
+  else if(k==='tipo'){r.rec.tipo=v;r.rec.n=1;r.rec.refMan=''}
+  else if(k==='n')r.rec.n=+v||1;
+  else if(k==='ref')r.rec.refMan=v;
+  ddRefs();render(true)});
+document.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.ddDet==='cats'&&dd)dd.abreCats=e.target.open},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="dd"]');if(!t)return;const a=t.dataset.act;
+  if(a==='ddver'){dd.ver=t.dataset.v;render(true)}
+  else if(a==='ddcancel'){dd=null;render(true)}
+  else if(a==='ddok')ddSalvar()});
 
 /* ===== Revisão a partir dos registros ===== */
 function linhasReg(x){const out=[];
