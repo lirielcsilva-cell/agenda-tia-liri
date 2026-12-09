@@ -132,6 +132,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .somatipos{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--panel);border-radius:14px;padding:10px 14px;margin-bottom:18px}
 .somatipos span{font-weight:800}.somatipos b{font-size:24px;font-weight:900;color:var(--orange);margin-right:auto}
 .resumo b.falta{color:var(--pink)}
+.grp{display:flex;align-items:center;gap:10px;margin:22px 0 2px;padding:8px 4px;border-bottom:2px solid var(--line);font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}.grp b{margin-left:auto;min-width:28px;text-align:center;padding:2px 10px;border-radius:999px;background:var(--line);color:var(--ink,inherit);font-size:14px}.grp.esp{color:var(--blue)}.grp.pres{color:var(--ok)}.grpd>summary{list-style:none;cursor:pointer}.grpd>summary::-webkit-details-marker{display:none}.grpd>summary .grp span::before{content:'▸ ';}.grpd[open]>summary .grp span::before{content:'▾ ';}.grpd .day{opacity:.7}.grpok{padding:10px 4px}
 .lembra{border-radius:16px;padding:12px 16px;margin-bottom:16px;background:color-mix(in srgb,var(--teal) 12%,var(--bg));border:2px solid var(--teal);display:flex;flex-direction:column;gap:8px}
 .lembra>b{color:var(--blue)}
 .hor2{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:end;margin-bottom:6px}
@@ -363,7 +364,7 @@ function viewHoje(){
   if(an.length)h+=`<div class="aniv">${an.map(x=>`<p><b>${x.quando==='hoje'?'Hoje é aniversário':`${x.quando==='amanhã'?'Amanhã, sábado':'Domingo'} (${p2(x.data.getDate())}/${p2(x.data.getMonth()+1)}) é aniversário`} de ${esc(x.a.nome)}</b>${x.anos>0?`, que faz ${x.anos} ${x.anos===1?'ano':'anos'}`:''}.${x.quando==='hoje'?'':' Vamos parabenizar hoje!'}</p>`).join('')}</div>`;
   if(!l.length)h+=`<div class="empty"><b>Ninguém marcado para este dia</b>Os alunos aparecem aqui pelos dias da semana da ficha de cada um.</div>`;
   const qd=buscaDia.toLowerCase();
-  h+=l.filter(x=>!qd||x.a.nome.toLowerCase().includes(qd)).map(({a,h:hr,p})=>{
+  const card=({a,h:hr,p})=>{
     const st=p.falta?'gone':'';
     const tag=p.falta?`<span class="chip warn">faltou</span>`:(p.chegou?`<button class="chip ok chipbtn" data-act="edithora" data-id="${esc(a.id)}" title="Corrigir horário">chegou ${esc(p.chegou)} ✎</button>`:'')+(p.saiu?`<button class="chip chipbtn" data-act="edithora" data-id="${esc(a.id)}" title="Corrigir horário">saiu ${esc(p.saiu)} ✎</button>`:'');
     return `<div class="day ${st}">
@@ -387,7 +388,17 @@ function viewHoje(){
           ${p.escola||p.fez?`<p class="note full">Anotado antes: ${esc([p.escola,p.fez].filter(Boolean).join(' · '))}</p>`:''}
           ${p.por?`<p class="note full">Última anotação: ${esc(nomeDe(p.por))}, às ${esc(p.em||'')}</p>`:''}
         </div></details>
-    </div>`}).join('');
+    </div>`};
+  const vis=l.filter(x=>!qd||x.a.nome.toLowerCase().includes(qd));
+  const g={esp:vis.filter(x=>!x.p.falta&&!x.p.chegou&&!x.p.saiu),pres:vis.filter(x=>!x.p.falta&&x.p.chegou&&!x.p.saiu),foram:vis.filter(x=>!x.p.falta&&x.p.saiu),falt:vis.filter(x=>x.p.falta)};
+  g.foram.sort((x,y)=>(y.p.saiu||'').localeCompare(x.p.saiu||''));
+  const cab=(t,n,cls)=>`<div class="grp ${cls}"><span>${t}</span><b>${n}</b></div>`;
+  const dobra=(k,t,arr)=>arr.length?`<details class="grpd" data-det="grp-${k}" ${abertos.has('grp-'+k)?'open':''}><summary>${cab(t,arr.length,k)}</summary>${arr.map(card).join('')}</details>`:'';
+  if(l.length){
+    h+=cab('Aguardando chegada',g.esp.length,'esp')+(g.esp.length?g.esp.map(card).join(''):`<p class="note grpok">${qd?'Ninguém com esse nome aguardando.':'Todo mundo que era esperado já chegou ou foi marcado. 🎉'}</p>`);
+    if(g.pres.length)h+=cab('No espaço agora',g.pres.length,'pres')+g.pres.map(card).join('');
+    h+=dobra('foram','Já foram embora',g.foram)+dobra('falt','Faltaram',g.falt);
+  }
   if(fora.length)h+=`<div class="bar" style="margin-top:22px"><select id="avulso" style="max-width:320px"><option value="">Incluir alguém só neste dia…</option>${fora.map(a=>`<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('')}</select><button class="btn sm" data-act="avulso">Incluir</button></div>`;
   return h;
 }
