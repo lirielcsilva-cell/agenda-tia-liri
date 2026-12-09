@@ -136,6 +136,14 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .lembra{border-radius:16px;padding:12px 16px;margin-bottom:16px;background:color-mix(in srgb,var(--teal) 12%,var(--bg));border:2px solid var(--teal);display:flex;flex-direction:column;gap:8px}
 .lembra>b{color:var(--blue)}
 .hor2{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:end;margin-bottom:6px}
+.trabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.trab{border:1.5px solid var(--line);border-left:7px solid var(--c);border-radius:14px;padding:10px 12px;display:grid;gap:6px;background:var(--bg)}
+.trab.feito{opacity:.6}.trab.comecou{background:color-mix(in srgb,var(--c) 7%,var(--bg))}
+.trabh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.trabh .chip.al{color:#fff;font-weight:800}.trabq{margin-left:auto;font-size:14px}
+.trabt{margin:0;font-weight:800;font-size:17px}.trabb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.trabb .seg button{padding:6px 10px;font-size:14px}
+.rev{background:var(--panel);border-radius:12px;padding:10px 12px;margin-top:4px}.rev ul{margin:6px 0;padding-left:20px}.rev li{margin:3px 0}.rev small{color:var(--soft)}
+.revp{border-left:4px solid var(--pink);padding-left:10px;margin:8px 0}.revm{font-weight:900;margin:8px 0 0}
+.dica{background:color-mix(in srgb,var(--teal) 10%,transparent);border-radius:10px;padding:6px 10px;margin:0}
 .tarefa{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
 .tarefa .ckl{flex:1}.tarefa.feita span{text-decoration:line-through;color:var(--soft)}
 .fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
@@ -247,7 +255,7 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
       <button role="tab" data-tab="alunos" aria-selected="false">Alunos e famílias</button>
       <button role="tab" data-tab="historico" aria-selected="false">Histórico</button>
       <button role="tab" data-tab="colonia" aria-selected="false">Colônia</button>
-      <button role="tab" data-tab="quadro" aria-selected="false">Quadro</button>
+      <button role="tab" data-tab="quadro" aria-selected="false">Trabalhos e provas</button>
       <button role="tab" data-tab="nf" aria-selected="false" id="tab-nf" hidden>Financeiro</button>
     </nav>
   </div>
@@ -259,17 +267,27 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 <details open><summary>Dia: chegada, saída e registro</summary><ol>
 <li>Abra a aba <b>Dia</b>. Aparecem os alunos marcados para aquele dia da semana, na ordem de chegada.</li>
 <li>Toque em <b>Chegou</b> quando a criança chegar e em <b>Saiu</b> quando for embora. A hora fica gravada sozinha. Se marcou depois, corrija o horário em <b>Registrar o dia</b>, nos campos “Chegou às” e “Saiu às”. Se não veio, toque em <b>Faltou</b>.</li>
-<li>Durante ou logo depois do atendimento, toque em <b>Registrar o dia</b> e preencha: quem atendeu, o que estudou, como foi no conteúdo, comportamento e, se precisar, uma observação.</li>
+<li>Durante ou logo depois do atendimento, toque em <b>Registrar o dia</b> e preencha: quem atendeu, a <b>matéria</b>, o <b>tema</b> estudado, como foi, o que <b>precisa revisar</b>, comportamento e, se precisar, uma observação.</li>
 <li>Com muitos alunos, use a busca no topo da lista.</li>
 <li>Criança que veio num dia diferente do normal: use <b>Incluir alguém só neste dia</b>, no fim da lista.</li></ol></details>
-<details><summary>Como escrever um bom registro</summary><p>Escreva o <b>conteúdo</b>, não a página. Quem lê não tem o livro em mãos.</p>
-<p class="bom">Bom: “Frações com desenho de pizza. Entendeu bem. Tranquilo.”</p>
-<p class="ruim">Evite: “Fez as páginas 42 a 45.”</p>
+<details open><summary>Como escrever um bom registro (para a revisão da prova)</summary><p>O registro vira a matéria da prova depois. Por isso:</p><ol>
+<li><b>Matéria</b>: escolha sempre. É por ela que o app separa a revisão.</li>
+<li><b>O que estudou</b>: o <b>nome do conteúdo</b>, do jeito que vai cair na prova, e um exemplo curto. Não a página: quem lê não tem o livro.</li>
+<li>Estudou duas matérias no mesmo dia? Uma por linha, começando pela matéria: “Português: sinônimos e antônimos”.</li>
+<li><b>Precisa revisar</b>: o ponto exato que ainda não ficou claro. Isso aparece primeiro na revisão.</li></ol>
+<p class="bom">Bom: Matemática · “Frações equivalentes, com desenho de pizza (1/2 = 2/4)” · Como foi: com ajuda · Revisar: “simplificar frações”.</p>
+<p class="ruim">Evite: “Fez as páginas 42 a 45.” ou “Estudou matemática.”</p>
 <p>Na observação, só o que importa para os pais ou para a equipe: uma dificuldade, um avanço, um recado.</p></details>
-<details><summary>Tarefas, fotos e horário escolar</summary><p>Na ficha do aluno: em <b>Tarefas e trabalhos</b>, lance o que ele tem para entregar e a data. Na semana da entrega, o lembrete aparece no topo do Dia e ao lado do nome. Marque quando for entregue. Em <b>Horário escolar</b>, anote as aulas de cada dia; no registro do dia aparece o que ele teve na escola. Em <b>Fotos e documentos</b>, envie a foto do horário, de um bilhete ou da agenda.</p></details>
+<details><summary>Revisão para a prova</summary><p>Na aba <b>Trabalhos e provas</b>, toque em <b>📚 Revisão</b> numa prova: aparece o que foi estudado daquela matéria nas últimas semanas, com o que precisa revisar no topo. No <b>Histórico</b>, escolha a matéria e o período e toque em <b>📚 Ver revisão</b> (ou em <b>Gerar matéria para a prova</b> para montar a lista e copiar).</p></details>
+<details><summary>Trabalhos, fotos e horário escolar</summary><p>Na ficha do aluno: em <b>Trabalhos e provas</b>, lance o tipo, a matéria, o que é e a data (aparece também na aba Trabalhos e provas). Na semana da entrega, o lembrete aparece no topo do Dia e ao lado do nome. Marque quando for entregue. Em <b>Horário escolar</b>, anote as aulas de cada dia; no registro do dia aparece o que ele teve na escola. Em <b>Fotos e documentos</b>, envie a foto do horário, de um bilhete ou da agenda.</p></details>
 <details><summary>Histórico</summary><p>Escolha o aluno e o período. O calendário mostra os dias em que ele veio (verde), faltou (rosa) ou era dia dele e ficou sem registro (contorno laranja). Abaixo vem tudo o que foi registrado, dia a dia. O botão <b>Copiar para mandar aos pais</b> monta um resumo pronto para o WhatsApp.</p></details>
 <details><summary>Colônia de férias</summary><p>Só é usada em janeiro e julho. Escolha a edição e a semana. Inscreva cada criança marcando as semanas em que ela vai (ou um dia avulso). Cada semana mostra as vagas ocupadas. Em cada dia, marque a presença e anote a atividade.</p></details>
-<details><summary>Quadro</summary><p>Para tarefas e pendências: crie um cartão, ligue a um aluno se quiser e mova entre as colunas. O nome de quem mexeu aparece no cartão.</p></details>
+<details><summary>Trabalhos e provas</summary><p>Uma agenda de tudo o que os alunos têm para entregar, que toda a equipe vê ao mesmo tempo.</p><ol>
+<li>Toque em <b>+ Lançar trabalho ou prova</b>: escolha o aluno, o tipo (trabalho, prova, tarefa de casa), a matéria, o que é e a data. Em prova, anote o que cai.</li>
+<li>A lista vem em ordem de urgência: atrasados, hoje e amanhã, próximos 7 dias e mais pra frente. Cada aluno tem uma cor.</li>
+<li>Toque no nome de um aluno no topo para ver só os dele.</li>
+<li>Marque <b>Começou</b> quando ele começar e <b>Feito</b> quando terminar. Os feitos descem para o fim da página.</li>
+<li>Tudo aparece também na ficha do aluno, em <b>Trabalhos e provas</b>.</li></ol></details>
 <h3>Só para a Tia Liri</h3>
 <details><summary>Novo aluno e contrato</summary><p>Em <b>Alunos e famílias</b>, toque em <b>Novo contrato</b>. Preencha os dados do aluno, os responsáveis (com CPF, profissão e endereço), o contrato e os dias e horários. O botão <b>Copiar dados para contrato</b> junta os dados do responsável.</p></details>
 <details><summary>Tabela de preços</summary><p>Em <b>Alunos e famílias</b>, toque em <b>Tabela de preços</b> e cadastre o valor mensal de cada serviço por duração (por exemplo, reforço, 12 meses, R$ 540). No contrato, ao escolher o serviço e a duração, o valor entra sozinho. Se for diferente, é só mudar.</p></details>
@@ -350,7 +368,7 @@ function aniversarios(d){
 }
 const DESEMP=['Entendeu bem','Com ajuda','Com dificuldade'];
 const COMPORT=['Tranquilo','Agitado','Disperso','Precisou de atenção'];
-const temReg=p=>!!(p.conteudo||p.desempenho||p.comportamento||p.recado||p.fez||p.escola);
+const temReg=p=>!!(p.conteudo||p.materia||p.revisar||p.desempenho||p.comportamento||p.recado||p.fez||p.escola);
 function seg(id,p,campo,rot,ops,dt){return `<div class="segw"><span class="lbl">${rot}</span><div class="seg">${ops.map(o=>`<button type="button" data-act="seg" data-id="${esc(id)}" data-campo="${campo}" data-v="${o}"${dt?` data-date="${dt}"`:''} aria-pressed="${p[campo]===o}">${o}</button>`).join('')}</div></div>`}
 function viewHoje(){
   const l=esperados(),isHoje=ymd(cur)===ymd(new Date());
@@ -384,8 +402,11 @@ function viewHoje(){
           <div class="horas full"><label>Chegou às<input type="time" id="hc-${esc(a.id)}" data-reg="chegou" data-id="${esc(a.id)}" value="${esc(p.chegou||'')}"></label><label>Saiu às<input type="time" id="hs-${esc(a.id)}" data-reg="saiu" data-id="${esc(a.id)}" value="${esc(p.saiu||'')}"></label><span class="note">Corrija aqui se marcou depois.</span></div>
           <label>Quem atendeu<select id="at-${esc(a.id)}" data-reg="atendeu" data-id="${esc(a.id)}"><option value="">—</option>${Object.keys(PROF).map(n=>`<option ${p.atendeu===n?'selected':''}>${n}</option>`).join('')}</select></label>
           ${((a.horarioEscolar||{})[WK[cur.getDay()]]||'')?`<p class="note full">Na escola hoje: ${esc(a.horarioEscolar[WK[cur.getDay()]])}</p>`:''}
-          <label>O que estudou (conteúdo)<input id="cont-${esc(a.id)}" data-reg="conteudo" data-id="${esc(a.id)}" placeholder="Ex.: frações, tabuada do 7, leitura" value="${esc(p.conteudo||'')}"></label>
+          <p class="note full dica">Para a revisão da prova ficar boa: escolha a <b>matéria</b>, escreva o <b>tema com o nome do conteúdo</b> (não a página) e anote o que <b>precisa revisar</b>.</p>
+          <label>Matéria<select id="mat-${esc(a.id)}" data-reg="materia" data-id="${esc(a.id)}"><option value="">—</option>${MATS.map(m=>`<option ${p.materia===m?'selected':''}>${m}</option>`).join('')}</select></label>
+          <label class="full">O que estudou (tema)<textarea id="cont-${esc(a.id)}" data-reg="conteudo" data-id="${esc(a.id)}" rows="3" placeholder="Ex.: Frações equivalentes, com desenho (1/2 = 2/4). Duas matérias? Uma por linha: “Português: sinônimos”">${esc(p.conteudo||'')}</textarea></label>
           ${seg(a.id,p,'desempenho','Como foi no conteúdo',DESEMP)}
+          <label class="full">Precisa revisar<input id="revi-${esc(a.id)}" data-reg="revisar" data-id="${esc(a.id)}" placeholder="O que ainda não entendeu. Ex.: simplificar frações" value="${esc(p.revisar||'')}"></label>
           ${seg(a.id,p,'comportamento','Comportamento',COMPORT)}
           <label class="full">Observação<textarea id="rec-${esc(a.id)}" data-reg="recado" data-id="${esc(a.id)}" rows="2" placeholder="Algo que os pais ou a equipe precisam saber">${esc(p.recado||'')}</textarea></label>
           ${p.escola||p.fez?`<p class="note full">Anotado antes: ${esc([p.escola,p.fez].filter(Boolean).join(' · '))}</p>`:''}
@@ -430,18 +451,6 @@ function viewAlunos(){
   const at=l.filter(a=>a.status!=='inativo'),ex=l.filter(a=>a.status==='inativo');
   return h+(at.length?`<div class="cards">${at.map(card).join('')}</div>`:'')+(ex.length?`<h3 class="mes">Ex-alunos (${ex.length})</h3><div class="cards ex" style="margin-top:12px">${ex.map(card).join('')}</div>`:'');
 }
-function viewQuadro(){
-  let h=`<div class="bar"><h2>Quadro</h2><span class="note">Arraste os cartões ou use as setas para mudar de coluna.</span></div><div class="board">`;
-  h+=COLS.map(([k,n],i)=>{
-    const cs=cards.filter(c=>(c.coluna||'afazer')===k).sort((a,b)=>(a.criado||'').localeCompare(b.criado||''));
-    return `<section class="col" data-col="${k}"><h3>${n}<span class="chip">${cs.length}</span></h3>
-    ${cs.map(c=>{const a=byId(c.alunoId);return `<div class="tcard" draggable="true" data-card="${esc(c.id)}"><p>${esc(c.titulo)}</p>
-      <div class="row">${a?`<span class="chip">${esc(curto(a))}</span>`:''}${c.prazo?`<span class="chip warn">${esc(dataBR(c.prazo))}</span>`:''}${c.movidoPor||c.criadoPor?`<span class="note" style="margin:0">${esc(nomeDe(c.movidoPor||c.criadoPor))}</span>`:''}
-      <span class="sp">${i>0?`<button class="btn sm" data-act="mover" data-id="${esc(c.id)}" data-to="${COLS[i-1][0]}" aria-label="Voltar coluna">‹</button>`:''}${i<COLS.length-1?`<button class="btn sm" data-act="mover" data-id="${esc(c.id)}" data-to="${COLS[i+1][0]}" aria-label="Avançar coluna">›</button>`:''}<button class="btn sm" data-act="apagar" data-id="${esc(c.id)}" aria-label="Apagar">✕</button></span></div></div>`}).join('')}
-    <div class="add"><input id="novo-${k}" placeholder="Novo cartão"><button class="btn sm" data-act="addcard" data-col="${k}">+</button></div>
-    ${k==='afazer'?`<select id="al-${k}" style="font-size:14px;padding:6px"><option value="">Ligar a um aluno (opcional)</option>${alunos.map(a=>`<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('')}</select><input type="date" id="pz-${k}" style="font-size:14px;padding:6px" aria-label="Prazo">`:''}</section>`}).join('');
-  return h+'</div>';
-}
 function histDe(id){
   return Object.values(diasMap).map(v=>{const p=(v.presenca||{})[id];return p?{data:v.data,...p}:null}).filter(Boolean).sort((x,y)=>y.data.localeCompare(x.data));
 }
@@ -461,7 +470,8 @@ function viewHist(){
   h+=`<div class="resumo"><div><b>${pres}</b><span>dias presente</span></div><div><b>${fal}</b><span>faltas</span></div><div><b>${reg}</b><span>dias registrados</span></div>${Object.entries(por).map(([n,c])=>`<div><b>${c}</b><span>atendido por ${esc(n)}</span></div>`).join('')}</div>`;
   {const hj=ymd(new Date()),d30=ymd(new Date(Date.now()-30*864e5));if(!prova.de)prova.de=d30;if(!prova.ate)prova.ate=hj;
   h+=`<div class="msg" style="margin-bottom:16px"><b>Matéria para a prova</b><p class="note" style="margin:4px 0 8px">Escolha a matéria e o período. O app junta o que foi anotado nesses dias e monta a lista de conteúdos.</p>
-  <div class="add" style="flex-wrap:wrap;align-items:flex-end"><label style="max-width:200px">Matéria<select id="prova-mat">${MATERIAS.map(x=>`<option ${prova.mat===x?'selected':''}>${x}</option>`).join('')}</select></label><label style="max-width:170px">De<input type="date" id="prova-de" value="${esc(prova.de)}"></label><label style="max-width:170px">Até<input type="date" id="prova-ate" value="${esc(prova.ate)}"></label><button class="btn pri" data-act="gerarprova" ${prova.busy?'disabled':''}>${prova.busy?'Gerando…':'Gerar matéria para a prova'}</button></div>
+  <div class="add" style="flex-wrap:wrap;align-items:flex-end"><label style="max-width:200px">Matéria<select id="prova-mat">${MATERIAS.map(x=>`<option ${prova.mat===x?'selected':''}>${x}</option>`).join('')}</select></label><label style="max-width:170px">De<input type="date" id="prova-de" value="${esc(prova.de)}"></label><label style="max-width:170px">Até<input type="date" id="prova-ate" value="${esc(prova.ate)}"></label><button class="btn pri" data-act="gerarprova" ${prova.busy?'disabled':''}>${prova.busy?'Gerando…':'Gerar matéria para a prova'}</button><button class="btn" data-act="trabrevh">${prova.rev?'Fechar revisão':'📚 Ver revisão'}</button></div>
+  ${prova.rev?revisaoHTML(a.id,prova.mat,prova.de,prova.ate):''}
   ${prova.res&&prova.aluno===a.id?`<textarea id="prova-res" rows="10" style="margin-top:10px">${esc(prova.res)}</textarea><div class="chips" style="margin-top:6px"><button class="btn sm" data-act="copiaprova">Copiar</button></div>`:''}</div>`;}
   h+=calendario(a);
   const ne=(a.notasEscola||[]).filter(n=>n.materia||n.nota);
@@ -474,7 +484,7 @@ function viewHist(){
     const pr=x.falta?'Faltou':[x.chegou&&'chegou '+x.chegou,x.saiu&&'saiu '+x.saiu,x.almoco&&'almoçou'].filter(Boolean).join(', ')||'—';
     h+=`<div class="ent"><div class="dt">${esc(dataBR(x.data).slice(0,5))}<small>${wd}</small></div><dl>
       <dt>Presença</dt><dd>${esc(pr)}</dd>${x.atendeu?`<dt>Atendeu</dt><dd>${esc(x.atendeu)}</dd>`:''}
-      ${x.conteudo?`<dt>Estudou</dt><dd>${esc(x.conteudo)}</dd>`:''}${x.desempenho?`<dt>Como foi</dt><dd>${esc(x.desempenho)}</dd>`:''}${x.comportamento?`<dt>Comportamento</dt><dd>${esc(x.comportamento)}</dd>`:''}${x.escola?`<dt>Na escola</dt><dd>${esc(x.escola)}</dd>`:''}${x.fez?`<dt>Na escolinha</dt><dd>${esc(x.fez)}</dd>`:''}${x.recado?`<dt>Observação</dt><dd>${esc(x.recado)}</dd>`:''}${x.por?`<dt>Registrado por</dt><dd>${esc(nomeDe(x.por))}${x.em?', às '+esc(x.em):''}</dd>`:''}</dl></div>`;
+      ${x.conteudo?`<dt>Estudou</dt><dd>${x.materia?`<b>${esc(x.materia)}:</b> `:''}${esc(x.conteudo)}</dd>`:''}${x.revisar?`<dt>Revisar</dt><dd>${esc(x.revisar)}</dd>`:''}${x.desempenho?`<dt>Como foi</dt><dd>${esc(x.desempenho)}</dd>`:''}${x.comportamento?`<dt>Comportamento</dt><dd>${esc(x.comportamento)}</dd>`:''}${x.escola?`<dt>Na escola</dt><dd>${esc(x.escola)}</dd>`:''}${x.fez?`<dt>Na escolinha</dt><dd>${esc(x.fez)}</dd>`:''}${x.recado?`<dt>Observação</dt><dd>${esc(x.recado)}</dd>`:''}${x.por?`<dt>Registrado por</dt><dd>${esc(nomeDe(x.por))}${x.em?', às '+esc(x.em):''}</dd>`:''}</dl></div>`;
   });
   return h;
 }
@@ -548,15 +558,15 @@ async function marcarNF(id,i,v){
   await serial('privado/'+id,()=>db.doc('privado/'+id).update({pagamentos:pv.pagamentos}));
 }
 const MATERIAS=['Português','Matemática','Ciências','História','Geografia','Inglês','Redação','Arte','Ensino religioso','Todas as matérias'];
-const prova={mat:'Português',de:'',ate:'',res:'',aluno:'',busy:false};
+const prova={rev:false,mat:'Português',de:'',ate:'',res:'',aluno:'',busy:false};
 const semAc=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 async function gerarProva(){
   const a=byId(hAluno);if(!a)return;const g=id=>(document.getElementById(id)||{}).value;prova.mat=g('prova-mat')||prova.mat;prova.de=g('prova-de')||prova.de;prova.ate=g('prova-ate')||prova.ate;
   const dias=histDe(a.id).filter(x=>x.data>=prova.de&&x.data<=prova.ate).sort((x,y)=>x.data.localeCompare(y.data));
-  const txt=dias.map(x=>[x.conteudo,x.escola,x.fez,x.recado].filter(Boolean).join('\n')?`${dataBR(x.data)}:\n${[x.conteudo,x.escola,x.fez,x.recado].filter(Boolean).join('\n')}`:'').filter(Boolean).join('\n\n');
+  const txt=dias.map(x=>[x.materia&&'Matéria: '+x.materia,x.conteudo,x.revisar&&'Precisa revisar: '+x.revisar,x.escola,x.fez,x.recado].filter(Boolean).join('\n')?`${dataBR(x.data)}:\n${[x.materia&&'Matéria: '+x.materia,x.conteudo,x.revisar&&'Precisa revisar: '+x.revisar,x.escola,x.fez,x.recado].filter(Boolean).join('\n')}`:'').filter(Boolean).join('\n\n');
   if(!txt){toast('Não tem anotação nesse período.');return}
   const todas=prova.mat==='Todas as matérias',chave=semAc(prova.mat).slice(0,5);
-  const linhas=()=>dias.flatMap(x=>[x.conteudo,x.escola].filter(Boolean).join('\n').split('\n').filter(l=>todas||semAc(l).includes(chave)).map(l=>`- ${dataBR(x.data).slice(0,5)}: ${l.replace(/^\s*(Liriel|Diely|Thayssa|Isabella):\s*/,'').trim()}`)).join('\n');
+  const linhas=()=>dias.flatMap(x=>linhasReg(x).filter(l=>todas||l.mat===prova.mat||(!l.mat&&semAc(l.txt).includes(chave))).map(l=>`- ${dataBR(x.data).slice(0,5)}: ${l.txt.replace(/^\s*(Liriel|Diely|Thayssa|Isabella):\s*/,'').trim()}`)).join('\n');
   prova.busy=true;prova.aluno=a.id;render();
   let sample=null;try{sample=await window.claude?.use?.('sample')}catch(_){}
   try{
@@ -576,7 +586,7 @@ function histPeriodo(id){
 }
 function textoHist(a,l){
   let t=`${a.nome}\n`;
-  l.slice().reverse().forEach(x=>{const partes=[x.falta?'Faltou.':'',x.conteudo&&'Estudou: '+x.conteudo+(x.desempenho?' ('+x.desempenho.toLowerCase()+')':'')+'.',x.comportamento&&'Comportamento: '+x.comportamento.toLowerCase()+'.',x.escola&&'Na escola: '+x.escola+'.',x.fez&&'Na escolinha: '+x.fez+'.',x.recado].filter(Boolean);if(partes.length)t+=`\n${dataBR(x.data).slice(0,5)}${x.atendeu?' (com '+x.atendeu+')':''}: ${partes.join(' ')}`});
+  l.slice().reverse().forEach(x=>{const partes=[x.falta?'Faltou.':'',x.conteudo&&'Estudou: '+(x.materia?x.materia+', ':'')+x.conteudo+(x.desempenho?' ('+x.desempenho.toLowerCase()+')':'')+'.',x.revisar&&'Para revisar: '+x.revisar+'.',x.comportamento&&'Comportamento: '+x.comportamento.toLowerCase()+'.',x.escola&&'Na escola: '+x.escola+'.',x.fez&&'Na escolinha: '+x.fez+'.',x.recado].filter(Boolean);if(partes.length)t+=`\n${dataBR(x.data).slice(0,5)}${x.atendeu?' (com '+x.atendeu+')':''}: ${partes.join(' ')}`});
   const ne=(a.notasEscola||[]).filter(n=>n.materia&&n.nota);if(ne.length)t+=`\n\nNotas da escola: ${ne.map(n=>n.materia+' '+n.nota+(n.etapa?' ('+n.etapa+')':'')).join(', ')}.`;
   return t+'\n\nQualquer dúvida, estou à disposição. Tia Liri';
 }
@@ -681,13 +691,13 @@ function fichaHTML(){
   <fieldset><legend>Dias e horários</legend>${DIAS.map(([k,n])=>`<div class="hor"><label class="ck"><input type="checkbox" data-f="horarios.${k}.on" ${e.horarios&&e.horarios[k]&&e.horarios[k].on?'checked':''}>${n}</label>${inp(`horarios.${k}.entra`,'Entrada','time')}${inp(`horarios.${k}.sai`,'Saída','time')}</div>`).join('')}</fieldset>
   <fieldset><legend>Horário escolar</legend><p class="note">As aulas da escola em cada dia. Se preferir, mande a foto do horário em “Fotos e documentos”.</p><div class="g">${inp('escolaTurno','Turno na escola (manhã ou tarde)')}</div>
   ${DIAS.slice(0,5).map(([k,n])=>`<div class="hor2"><b>${n}</b>${inp(`horarioEscolar.${k}`,'Aulas','text')}</div>`).join('')}</fieldset>
-  <fieldset><legend>Tarefas e trabalhos</legend>${!e.id?'<p class="note">Salve a ficha primeiro para lançar tarefas.</p>':`${tarefasDe(e.id).map(t=>`<div class="tarefa ${t.feito?'feita':''}"><label class="ckl"><input type="checkbox" class="tck" data-id="${esc(t.id)}" ${t.feito?'checked':''}><span>${esc(t.titulo)}</span></label><span class="chip ${t.feito?'ok':'warn'}">${esc(dataBR(t.data))}</span><button class="btn sm" data-act="apagartarefa" data-id="${esc(t.id)}" aria-label="Apagar tarefa">✕</button></div>`).join('')||'<p class="note">Nenhuma tarefa lançada.</p>'}
-  <div class="add" style="margin-top:8px"><input id="nt-tit" placeholder="Ex.: trabalho de ciências"><input type="date" id="nt-data" style="max-width:170px" aria-label="Data de entrega"><button class="btn sm pri" data-act="addtarefa">Lançar</button></div>`}</fieldset>
+  <fieldset><legend>Trabalhos e provas</legend>${!e.id?'<p class="note">Salve a ficha primeiro para lançar trabalhos e provas.</p>':`${tarefasDe(e.id).sort((x,y)=>(statusT(x)==='feito')-(statusT(y)==='feito')||(x.data||'').localeCompare(y.data||'')).map(t=>`<div class="tarefa ${statusT(t)==='feito'?'feita':''}"><label class="ckl"><input type="checkbox" class="tck" data-id="${esc(t.id)}" ${statusT(t)==='feito'?'checked':''}><span>${esc(t.tipo||'Trabalho')}${t.materia?' de '+esc(t.materia):''}: ${esc(t.titulo)}</span></label><span class="chip ${statusT(t)==='feito'?'ok':statusT(t)==='comecou'?'':'warn'}">${statusT(t)==='comecou'?'começou · ':''}${esc(dataBR(t.data))}</span><button class="btn sm" data-act="apagartarefa" data-id="${esc(t.id)}" aria-label="Apagar">✕</button></div>`).join('')||'<p class="note">Nada lançado.</p>'}
+  <div class="add" style="margin-top:8px;flex-wrap:wrap"><select id="nt-tipo" style="max-width:150px">${TIPOS_TRAB.map(x=>`<option>${x}</option>`).join('')}</select><select id="nt-mat" style="max-width:160px">${MATS.map(x=>`<option>${x}</option>`).join('')}</select><input id="nt-tit" placeholder="Ex.: maquete do ciclo da água"><input type="date" id="nt-data" style="max-width:170px" aria-label="Data de entrega"><button class="btn sm pri" data-act="addtarefa">Lançar</button></div><p class="note" style="margin:6px 0 0">Aparece também na aba Trabalhos e provas, onde dá para marcar “Começou” e ver a revisão.</p>`}</fieldset>
   <fieldset><legend>Fotos e documentos</legend>${!e.id?'<p class="note">Salve a ficha primeiro para enviar fotos.</p>':`<div class="fotos">${(e.imagens||[]).map((im,i)=>`<figure><a href="${blob(im.id)}" target="_blank" rel="noopener"><img src="${blob(im.id)}" alt="${esc(im.legenda||'Foto')}" loading="lazy"></a><figcaption>${esc(im.legenda||'')}${im.por?` · ${esc(nomeDe(im.por))}`:''}</figcaption>${isAdmin||im.por===me?`<button class="btn sm" data-act="tirarfoto" data-i="${i}">Remover</button>`:''}</figure>`).join('')}</div>
   ${assetsApi?`<div class="add" style="margin-top:8px"><input id="foto-leg" placeholder="Legenda (ex.: horário escolar 2027)"><label class="btn sm pri" style="display:inline-flex;align-items:center;cursor:pointer">Enviar foto<input type="file" id="foto-up" accept="image/*" hidden></label></div>`:'<p class="note">Envio de fotos não disponível nesta conta.</p>'}`}</fieldset>
   <fieldset><legend>Notas da escola</legend>${(e.notasEscola||[]).map((n,i)=>`<div class="nota-row">${inp(`notasEscola.${i}.materia`,'Matéria')}${inp(`notasEscola.${i}.nota`,'Nota')}${inp(`notasEscola.${i}.etapa`,'Prova / etapa')}${inp(`notasEscola.${i}.data`,'Data','date')}<button class="btn sm" data-act="tirarnota" data-i="${i}" aria-label="Remover nota">✕</button></div>`).join('')||'<p class="note">Nenhuma nota lançada.</p>'}
   <button class="btn sm" data-act="maisnota">+ Lançar nota</button></fieldset>
-  <fieldset><legend>Atendimentos</legend>${!e.id?'<p class="note">Aparece depois que a ficha for salva e o aluno tiver dias registrados.</p>':hist===null?'<p class="note">Carregando os atendimentos…</p>':!hist.length?'<p class="note">Nenhum dia registrado ainda.</p>':`<div class="scroll"><table class="hist"><thead><tr><th>Dia</th><th>Presença</th><th>Atendeu</th><th>Estudou</th><th>Como foi</th><th>Observação</th></tr></thead><tbody>${hist.slice(0,60).map(h=>`<tr><td>${esc(dataBR(h.data))}</td><td>${h.falta?'faltou':esc([h.chegou&&'chegou '+h.chegou,h.saiu&&'saiu '+h.saiu].filter(Boolean).join(', ')||'—')}${h.almoco?', almoçou':''}</td><td>${esc(h.atendeu||'—')}</td><td>${esc(h.conteudo||h.escola||'')}</td><td>${esc([h.desempenho,h.comportamento].filter(Boolean).join(', ')||h.fez||'')}</td><td>${esc(h.recado||'')}</td></tr>`).join('')}</tbody></table></div>
+  <fieldset><legend>Atendimentos</legend>${!e.id?'<p class="note">Aparece depois que a ficha for salva e o aluno tiver dias registrados.</p>':hist===null?'<p class="note">Carregando os atendimentos…</p>':!hist.length?'<p class="note">Nenhum dia registrado ainda.</p>':`<div class="scroll"><table class="hist"><thead><tr><th>Dia</th><th>Presença</th><th>Atendeu</th><th>Estudou</th><th>Como foi</th><th>Observação</th></tr></thead><tbody>${hist.slice(0,60).map(h=>`<tr><td>${esc(dataBR(h.data))}</td><td>${h.falta?'faltou':esc([h.chegou&&'chegou '+h.chegou,h.saiu&&'saiu '+h.saiu].filter(Boolean).join(', ')||'—')}${h.almoco?', almoçou':''}</td><td>${esc(h.atendeu||'—')}</td><td>${h.materia?`<b>${esc(h.materia)}:</b> `:''}${esc(h.conteudo||h.escola||'')}${h.revisar?`<br><small>Revisar: ${esc(h.revisar)}</small>`:''}</td><td>${esc([h.desempenho,h.comportamento].filter(Boolean).join(', ')||h.fez||'')}</td><td>${esc(h.recado||'')}</td></tr>`).join('')}</tbody></table></div>
   <button class="btn sm" style="margin-top:10px" data-act="resumo">Montar resumo para os pais</button><textarea id="resumo" rows="7" style="margin-top:8px" ${resumo?'':'hidden'}>${esc(resumo)}</textarea>`}</fieldset>
   <fieldset><legend>Como está o aluno</legend><ul class="notas">${(e.notas||[]).slice().reverse().map(n=>`<li><small>${esc(dataBR(n.data))}</small><div>${esc(n.texto)}</div></li>`).join('')||'<li class="note">Nenhuma anotação ainda.</li>'}</ul>
   <div class="add"><input id="novanota" placeholder="Anotar: avanço, prova, conversa com os pais…"><button class="btn sm" data-act="nota">Anotar</button></div></fieldset>
@@ -748,7 +758,7 @@ document.addEventListener('click',async ev=>{
   if(a==='dia'){const n=+t.dataset.n;cur=n===0?new Date():new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);subDia();render()}
   else if(['chegou','saiu','almoco','falta'].includes(a)){const dt=t.dataset.date||ymd(cur);const p=((diasMap[dt]||{}).presenca||{})[id]||{};salvarEm(dt,id,a==='chegou'?{chegou:p.chegou?'':agora(),falta:false}:a==='saiu'?{saiu:p.saiu?'':agora()}:a==='almoco'?{almoco:!p.almoco}:{falta:!p.falta,chegou:''})}
   else if(a==='copianf'){const pv=priv[id]||{},x=byId(id),p=(pv.pagamentos||[])[+t.dataset.i]||{},r=(x.responsaveis||[])[0]||{},rp=(pv.responsaveis||[])[0]||{};const txt=[`Responsável: ${r.nome||''}`,`CPF: ${rp.cpf||''}`,`Aluno: ${x.nome}`,`Data do pagamento: ${dataBR(p.data)}`,`Valor: ${brl(num(p.valor))}`,`Forma de pagamento: ${p.forma||''}`,`Referente a: ${p.tipo||'Mensalidade'}`].join('\n');try{await navigator.clipboard.writeText(txt);toast('Dados da nota copiados.')}catch(_){toast('Não deu para copiar aqui.')}}
-  else if(a==='addtarefa'){const tit=$('#nt-tit').value.trim(),d=$('#nt-data').value;if(!tit||!d){toast('Escreva a tarefa e a data de entrega.');return}lerFicha();const ref=db.collection('tarefas').doc();const t={alunoId:edit.id,titulo:tit,data:d,feito:false,por:me||'',criado:ymd(new Date())};tarefas.push({id:ref.id,...t});redesenhar();serial('tarefas/'+ref.id,()=>ref.set(t))}
+  else if(a==='addtarefa'){const tit=$('#nt-tit').value.trim(),d=$('#nt-data').value;if(!tit||!d){toast('Escreva a tarefa e a data de entrega.');return}lerFicha();novaTarefa({alunoId:edit.id,tipo:($('#nt-tipo')||{}).value||'Trabalho',materia:($('#nt-mat')||{}).value||'',titulo:tit,data:d});redesenhar()}
   else if(a==='apagartarefa'){lerFicha();tarefas=tarefas.filter(x=>x.id!==id);redesenhar();serial('tarefas/'+id,()=>db.doc('tarefas/'+id).delete())}
   else if(a==='tirarfoto'){lerFicha();edit.imagens.splice(+t.dataset.i,1);const aid=edit.id,lst=edit.imagens;redesenhar();serial('alunos/'+aid,()=>db.doc('alunos/'+aid).update({imagens:lst}))}
   else if(a==='precos'){verPrecos=!verPrecos;render()}
@@ -807,7 +817,7 @@ document.addEventListener('change',e=>{
   if(e.target.dataset&&(e.target.dataset.f==='servico'||e.target.dataset.f==='contrato.meses'||e.target.dataset.f==='contrato.plano'))autoPreco();
   if(e.target.dataset&&e.target.dataset.f==='contrato.inicio'&&isAdmin&&edit){lerFicha();if(edit.contrato)edit.contrato.presumido=false;edit.pagamentos=(edit.pagamentos||[]).filter(p=>!p.antigo);if(presumirAntigos(edit)){redesenhar();toast('Os meses antes deste mês ficaram como pagos. Toque num mês para desmarcar o que não foi pago.')}}
   if(e.target.id==='foto-up'&&e.target.files[0])enviarFoto(e.target.files[0]);
-  if(e.target.classList&&e.target.classList.contains('tck')){const id=e.target.dataset.id,v=e.target.checked;const t=tarefas.find(x=>x.id===id);if(t){t.feito=v;render();if($('#ficha').open)redesenhar()}serial('tarefas/'+id,()=>db.doc('tarefas/'+id).update({feito:v,feitoPor:me||''}))}
+  if(e.target.classList&&e.target.classList.contains('tck')){const id=e.target.dataset.id,v=e.target.checked;const t=tarefas.find(x=>x.id===id);if(t){t.feito=v;t.status=v?'feito':'afazer';render();if($('#ficha').open)redesenhar()}serial('tarefas/'+id,()=>db.doc('tarefas/'+id).update({feito:v,status:v?'feito':'afazer',feitoPor:me||''}))}
   if(e.target.dataset.reg){const r=e.target.dataset.reg,v=e.target.value.trim();clearTimeout(tmHora[e.target.dataset.id+r]);salvarEm(e.target.dataset.date||ymd(cur),e.target.dataset.id,r==='chegou'&&v?{chegou:v,falta:false}:{[r]:v});if(r==='chegou'||r==='saiu')toast('Horário corrigido.')}
   if(e.target.classList&&e.target.classList.contains('nfck')){marcarNF(e.target.dataset.id,+e.target.dataset.i,e.target.checked)}
   if(e.target.id==='nfmes'&&e.target.value){nfMes=e.target.value;render()}
@@ -1250,6 +1260,78 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="fini
   if(a==='finimpcancel'){finImp=null;render(true)}
   else if(a==='finimpok')salvarImp();
   else if(a==='finimpadd'){finImp.itens.push({manual:true,d:0,mo:0,desc:'',descFatura:'',valor:'',k:0,n:0,sel:true,cat:catImp('',finCfg().categorias[carteira].d)});render(true);const l=document.querySelectorAll('[data-imp="desc"]');if(l.length)l[l.length-1].focus()}});
+
+/* ===== Trabalhos e provas ===== */
+const TIPOS_TRAB=['Trabalho','Prova','Tarefa de casa'];
+const ST_TRAB=[['afazer','A fazer'],['comecou','Começou'],['feito','Feito']];
+const MATS=MATERIAS.filter(m=>m!=='Todas as matérias');
+const CORES_AL=['#128f8c','#d8386a','#f59a36','#2346d6','#8a3ffc','#2e9d4f','#c0392b','#b5651d','#0e7ab8','#a3299c','#6b7d1a','#e0567a','#4a5568','#d4a017'];
+function corAluno(id){const a=byId(id);if(a&&a.cor)return a.cor;const l=alunos.slice().sort((x,y)=>(x.nome||'').localeCompare(y.nome||''));const i=l.findIndex(x=>x.id===id);return CORES_AL[(i<0?0:i)%CORES_AL.length]}
+const statusT=t=>t.status||(t.feito?'feito':'afazer');
+const diasAte=d=>Math.round((new Date(d+'T12:00')-new Date(ymd(new Date())+'T12:00'))/864e5);
+function quandoT(t){if(!t.data)return 'sem data';const n=diasAte(t.data),wd=['dom','seg','ter','qua','qui','sex','sáb'][new Date(t.data+'T12:00').getDay()];
+  return n<0?`atrasado ${-n} dia${n<-1?'s':''}`:n===0?'hoje':n===1?'amanhã':`em ${n} dias · ${wd} ${dataBR(t.data).slice(0,5)}`}
+let trabAl='',trabRev='',trabNovo=false;
+function cardTrab(t){const a=byId(t.alunoId),cor=corAluno(t.alunoId),st=statusT(t),n=t.data?diasAte(t.data):99;
+  return `<div class="trab ${st}" style="--c:${cor}">
+  <div class="trabh"><span class="chip al" style="background:${cor}">${esc(curto(a))}</span><span class="chip ${t.tipo==='Prova'?'lunch':''}">${esc(t.tipo||'Trabalho')}</span>${t.materia?`<span class="chip cat">${esc(t.materia)}</span>`:''}<b class="trabq ${st!=='feito'&&n<=1?'falta':''}">${esc(quandoT(t))}</b></div>
+  <p class="trabt">${esc(t.titulo)}</p>${t.conteudo?`<p class="note" style="margin:0">${t.tipo==='Prova'?'O que cai':'Detalhes'}: ${esc(t.conteudo)}</p>`:''}
+  <div class="trabb"><div class="seg">${ST_TRAB.map(([k,nm])=>`<button data-act="trabst" data-id="${esc(t.id)}" data-v="${k}" aria-pressed="${st===k}">${nm}</button>`).join('')}</div>
+  <span class="chips">${t.materia?`<button class="btn sm" data-act="trabrev" data-id="${esc(t.id)}">${trabRev===t.id?'Fechar revisão':'📚 Revisão'}</button>`:''}<button class="btn sm" data-act="trabdel" data-id="${esc(t.id)}" aria-label="Apagar">✕</button></span></div>
+  ${trabRev===t.id?revisaoHTML(t.alunoId,t.materia,ymd(new Date(new Date((t.data||ymd(new Date()))+'T12:00')-45*864e5)),t.data||ymd(new Date())):''}
+  ${st==='feito'&&t.feitoPor?`<p class="note" style="margin:0">Marcado por ${esc(nomeDe(t.feitoPor))}</p>`:''}</div>`}
+function viewQuadro(){
+  const ativos=alunos.filter(a=>a.status!=='inativo').sort((a,b)=>a.nome.localeCompare(b.nome));
+  let l=tarefas.filter(t=>byId(t.alunoId));
+  const comItens=ativos.filter(a=>l.some(t=>t.alunoId===a.id&&statusT(t)!=='feito'));
+  if(trabAl)l=l.filter(t=>t.alunoId===trabAl);
+  const ab=l.filter(t=>statusT(t)!=='feito').sort((a,b)=>(a.data||'9999').localeCompare(b.data||'9999')||(statusT(a)==='comecou'?-1:1));
+  const fe=l.filter(t=>statusT(t)==='feito').sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  let h=`<div class="bar"><h2>Trabalhos e provas</h2><span class="note">Do mais urgente para o mais distante. Toda a equipe vê e atualiza.</span><button class="btn pri" data-act="trabnovo">${trabNovo?'Fechar':'+ Lançar trabalho ou prova'}</button></div>`;
+  if(trabNovo)h+=`<div class="msg" style="margin-bottom:14px"><div class="g3">
+    <label>Aluno<select id="tr-al">${ativos.map(a=>`<option value="${esc(a.id)}" ${trabAl===a.id?'selected':''}>${esc(a.nome)}</option>`).join('')}</select></label>
+    <label>Tipo<select id="tr-tipo">${TIPOS_TRAB.map(x=>`<option>${x}</option>`).join('')}</select></label>
+    <label>Matéria<select id="tr-mat">${MATS.map(x=>`<option>${x}</option>`).join('')}</select></label>
+    <label class="full">O que é<input id="tr-tit" placeholder="Ex.: maquete do ciclo da água"></label>
+    <label>Entrega / dia da prova<input type="date" id="tr-data"></label>
+    <label class="full">O que cai ou detalhes (opcional)<input id="tr-cont" placeholder="Ex.: capítulos 3 e 4, ciclo da água e estados físicos"></label></div>
+    <div class="chips" style="margin-top:10px"><button class="btn pri" data-act="trabadd">Lançar</button></div></div>`;
+  if(comItens.length)h+=`<div class="chips" style="margin-bottom:12px"><button class="btn sm" data-act="trabal" data-id="" aria-pressed="${!trabAl}">Todos</button>${comItens.map(a=>`<button class="btn sm" data-act="trabal" data-id="${esc(a.id)}" aria-pressed="${trabAl===a.id}"><span class="dot" style="background:${corAluno(a.id)}"></span>${esc(curto(a))} · ${tarefas.filter(t=>t.alunoId===a.id&&statusT(t)!=='feito').length}</button>`).join('')}</div>`;
+  const grupos=[['Atrasados',t=>t.data&&diasAte(t.data)<0],['Hoje e amanhã',t=>t.data&&diasAte(t.data)>=0&&diasAte(t.data)<=1],['Próximos 7 dias',t=>t.data&&diasAte(t.data)>=2&&diasAte(t.data)<=7],['Mais pra frente',t=>!t.data||diasAte(t.data)>7]];
+  if(!ab.length)h+=`<div class="empty"><b>Nada pendente${trabAl?' para '+esc(curto(byId(trabAl))):''}</b>Use “+ Lançar trabalho ou prova”. Também dá para lançar pela ficha do aluno.</div>`;
+  grupos.forEach(([n,f])=>{const g=ab.filter(f);if(g.length)h+=`<h3 class="sub3" style="margin:14px 0 6px">${n} <span class="chip">${g.length}</span></h3><div class="trabs">${g.map(cardTrab).join('')}</div>`});
+  if(fe.length)h+=`<details style="margin-top:18px"><summary class="sub3">Feitos (${fe.length})</summary><div class="trabs" style="margin-top:8px">${fe.slice(0,40).map(cardTrab).join('')}</div></details>`;
+  if(cards.length)h+=`<details style="margin-top:18px"><summary class="note">Cartões do quadro antigo (${cards.length})</summary>${cards.map(c=>`<div class="tarefa"><span style="flex:1">${esc(c.titulo)}${byId(c.alunoId)?' · '+esc(curto(byId(c.alunoId))):''}${c.prazo?' · '+esc(dataBR(c.prazo)):''}</span><button class="btn sm" data-act="apagar" data-id="${esc(c.id)}" aria-label="Apagar">✕</button></div>`).join('')}</details>`;
+  return h;
+}
+function salvarTrab(id,campos){const t=tarefas.find(x=>x.id===id);if(t)Object.assign(t,campos);render();if($('#ficha').open)redesenhar();return serial('tarefas/'+id,()=>db.doc('tarefas/'+id).update(campos))}
+function novaTarefa(t){const ref=db.collection('tarefas').doc(),o={feito:false,status:'afazer',por:me||'',criado:ymd(new Date()),...t};tarefas.push({id:ref.id,...o});return serial('tarefas/'+ref.id,()=>ref.set(o))}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act^="trab"]');if(!t)return;const a=t.dataset.act,id=t.dataset.id;
+  if(a==='trabrevh'){const g=i=>(document.getElementById(i)||{}).value;prova.mat=g('prova-mat')||prova.mat;prova.de=g('prova-de')||prova.de;prova.ate=g('prova-ate')||prova.ate;prova.rev=!prova.rev;render()}
+  else if(a==='trabnovo'){trabNovo=!trabNovo;render(true)}
+  else if(a==='trabal'){trabAl=id;render()}
+  else if(a==='trabrev'){trabRev=trabRev===id?'':id;render()}
+  else if(a==='trabst'){const v=t.dataset.v;salvarTrab(id,{status:v,feito:v==='feito',feitoPor:v==='feito'?me||'':''})}
+  else if(a==='trabdel'){if(confirm('Apagar este trabalho/prova?')){tarefas=tarefas.filter(x=>x.id!==id);render();serial('tarefas/'+id,()=>db.doc('tarefas/'+id).delete())}}
+  else if(a==='trabadd'){const g=i=>($('#'+i)||{}).value||'',tit=g('tr-tit').trim(),d=g('tr-data');if(!g('tr-al')){toast('Escolha o aluno.');return}if(!tit||!d){toast('Escreva o que é e a data de entrega.');return}
+    novaTarefa({alunoId:g('tr-al'),tipo:g('tr-tipo'),materia:g('tr-mat'),titulo:tit,data:d,conteudo:g('tr-cont').trim()});trabNovo=false;render(true);toast('Lançado.')}});
+
+/* ===== Revisão a partir dos registros ===== */
+function linhasReg(x){const out=[];
+  String(x.conteudo||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{const m=MATS.find(mt=>semAc(s).startsWith(semAc(mt)+':')||semAc(s).startsWith(semAc(mt)+' -'));out.push({mat:m||x.materia||'',txt:m?s.slice(m.length+1).replace(/^\s*-?\s*/,''):s})});
+  if(x.escola)String(x.escola).split('\n').filter(Boolean).forEach(s=>{const m=MATS.find(mt=>semAc(s).includes(semAc(mt).slice(0,5)));out.push({mat:m||'',txt:s.trim(),escola:true})});
+  return out}
+function revisaoHTML(id,mat,de,ate){const a=byId(id);if(!a)return '';const todas=!mat||mat==='Todas as matérias';
+  const dias=histDe(id).filter(x=>x.data>=de&&x.data<=ate).sort((x,y)=>x.data.localeCompare(y.data));
+  const it=[];dias.forEach(x=>{const ls=linhasReg(x).filter(l=>todas||l.mat===mat||(!l.mat&&semAc(l.txt).includes(semAc(mat).slice(0,5))));
+    ls.forEach(l=>it.push({data:x.data,mat:l.mat||'Sem matéria',txt:l.txt,desemp:l.escola?'':x.desempenho,revisar:''}));
+    if(x.revisar&&(ls.length||todas||x.materia===mat))it.push({data:x.data,mat:x.materia||(ls[0]||{}).mat||'Sem matéria',txt:'',revisar:x.revisar})});
+  if(!it.length)return `<div class="rev"><p class="note" style="margin:0">Nenhum registro ${todas?'':'de '+esc(mat)+' '}entre ${esc(dataBR(de))} e ${esc(dataBR(ate))}. Na próxima vez, escolha a matéria no registro do dia.</p></div>`;
+  const pontos=it.filter(i=>i.revisar||i.desemp==='Com dificuldade');
+  const grupos={};it.filter(i=>i.txt).forEach(i=>(grupos[i.mat]=grupos[i.mat]||[]).push(i));
+  return `<div class="rev"><b>📚 Revisão${todas?'':' de '+esc(mat)} · ${esc(curto(a))}</b><span class="note"> ${esc(dataBR(de).slice(0,5))} a ${esc(dataBR(ate).slice(0,5))}</span>
+  ${pontos.length?`<div class="revp"><b>Revisar primeiro</b><ul>${pontos.map(i=>`<li>${i.revisar?esc(i.revisar):esc(i.txt)+' (teve dificuldade)'} <small>${esc(dataBR(i.data).slice(0,5))}</small></li>`).join('')}</ul></div>`:''}
+  ${Object.entries(grupos).map(([m,l])=>`${todas?`<p class="revm">${esc(m)}</p>`:''}<ul>${l.map(i=>`<li>${esc(i.txt)}${i.desemp?` <span class="chip ${i.desemp==='Entendeu bem'?'ok':i.desemp==='Com dificuldade'?'lunch':'warn'}">${esc(i.desemp)}</span>`:''} <small>${esc(dataBR(i.data).slice(0,5))}</small></li>`).join('')}</ul>`).join('')}</div>`}
 
 async function importarDados(f){
   if(!isAdmin||!db)return;let d;try{d=JSON.parse(await f.text())}catch(_){toast('Esse arquivo não é um backup da agenda.');return}
