@@ -139,7 +139,14 @@ create policy docs_apagar on public.docs for delete to authenticated
 drop policy if exists historico_ler on public.historico;
 create policy historico_ler on public.historico for select to authenticated using (public.is_admin());
 
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.docs to authenticated;
+grant select, update on public.perfis to authenticated;
+grant select on public.historico to authenticated;
 grant execute on function public.doc_merge(text, text, jsonb) to authenticated;
+grant execute on function public.jsonb_merge(jsonb, jsonb) to authenticated;
+grant execute on function public.is_admin() to authenticated;
+grant execute on function public.is_membro() to authenticated;
 
 -- Atualização ao vivo (o que uma professora marca aparece na hora para as outras)
 do $$ begin
