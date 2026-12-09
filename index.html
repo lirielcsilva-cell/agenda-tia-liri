@@ -217,6 +217,8 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 .fatbox{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}.fatbox h3{margin:0 0 4px;font-size:20px;font-weight:900}
 .frow{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:6px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .frow.pend .fd{color:var(--orange)}.fd{font-weight:900;font-size:15px}.fdesc{font-weight:700;overflow-wrap:anywhere}.fdesc small{color:var(--soft);font-weight:600}
+.improw{display:grid;grid-template-columns:24px 48px minmax(0,1fr) 170px 100px;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.improw.off{opacity:.5}.improw input[type=checkbox]{width:20px;height:20px;margin:0}.impd{display:grid;gap:4px}.impd .chips{gap:4px}.impd small{display:block}.impv{text-align:right}
+@media(max-width:640px){.improw{grid-template-columns:24px 44px minmax(0,1fr)}.improw select{grid-column:2/4}.improw .impv{grid-column:2/4}}
 .fv{font-size:17px;font-weight:900;white-space:nowrap}.facts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .facts .btn.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .fcat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-weight:700}
@@ -279,6 +281,7 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 <li><b>Lançamentos</b>: lance despesas, receitas e transferências (por exemplo, o pró-labore da Escolinha para a Casa, ou o pagamento da fatura). Pode repetir todo mês (conta fixa) ou parcelar. Toque em <b>Paguei</b> ou <b>Recebi</b> quando acontecer.</li>
 <li>Os pagamentos lançados nas fichas dos alunos entram sozinhos como receita da Escolinha. Em dinheiro, vão para o Caixa; o resto, para a conta da escolinha.</li>
 <li><b>Contas</b>: banco, dinheiro, cartão e poupança, com o saldo de cada uma. No cartão aparece a fatura do mês e o botão para pagar.</li>
+<li><b>Importar fatura</b>: em Cartões, toque em <b>📄 Importar fatura (PDF)</b> e escolha o PDF do banco. O app lê as compras e as parceladas; você confere, troca o nome (ex.: “Amazon” → o que comprou) e a categoria, e lança. Depois dá para editar qualquer compra tocando nela.</li>
 <li><b>Orçamento</b>: um limite por categoria; a barra fica rosa quando passa.</li>
 <li><b>Relatórios</b>: os últimos 6 meses e as despesas por categoria, comparando com o mês anterior.</li>
 <li><b>Categorias</b>: crie ou tire categorias de cada carteira.</li>
@@ -920,8 +923,8 @@ function linhaFin(i,m,curta){
   const sinal=i.tipo==='receita'?'ok':i.tipo==='despesa'?'falta':'';
   const im=(i.data||'').slice(0,7)||m,ccard=c&&c.tipo==='Cartão de crédito'&&i.tipo==='despesa';
   return `<div class="frow ${i.pago?'':'pend'}" ${i.auto?'':`data-rowedit="1" data-id="${esc(i.id)}" data-m="${im}"`}>
-    <span class="fd">${esc((i.data||'').slice(8,10))}/${esc((i.data||'').slice(5,7))}</span>
-    <span class="fdesc">${i.tipo!=='transf'?`<span class="chip cat ${i.tipo==='receita'?'r':''}">${esc(catNome(i))}</span> `:''}${esc(i.desc||'(sem descrição)')}${i.parcela?` <span class="chip">${esc(i.parcela)}</span>`:''}${i.recId?' <span class="chip">todo mês</span>':''}${jmI(i)?` <span class="chip warn">juros/multa ${brl(jmI(i))}</span>`:''}${i.auto?' <span class="chip ok">da agenda</span>':''}${ccard?` <span class="chip">💳 fatura ${esc(nomeMes(fatDe(c,i.data)).split(' de ')[0].slice(0,3).toLowerCase())}</span>`:''}${i.tipo==='transf'&&i.fatMes?' <span class="chip ok">pagamento de fatura</span>':''}${atras?' <span class="chip lunch">atrasada</span>':''}<br><small>${i.tipo==='transf'?`${esc(c?c.nome:'?')} → ${esc(cd?cd.nome:'?')}`:`${c?esc(c.nome):''}${i.forma?' · '+esc(i.forma):''}${i.obs?' · '+esc(i.obs):''}`}</small></span>
+    <span class="fd">${esc((i.dataCompra||i.data||'').slice(8,10))}/${esc((i.dataCompra||i.data||'').slice(5,7))}</span>
+    <span class="fdesc">${i.tipo!=='transf'?`<span class="chip cat ${i.tipo==='receita'?'r':''}">${esc(catNome(i))}</span> `:''}${esc(i.desc||'(sem descrição)')}${i.parcela?` <span class="chip">${esc(i.parcela)}</span>`:''}${i.recId?' <span class="chip">todo mês</span>':''}${jmI(i)?` <span class="chip warn">juros/multa ${brl(jmI(i))}</span>`:''}${i.auto?' <span class="chip ok">da agenda</span>':''}${ccard?` <span class="chip">💳 fatura ${esc(nomeMes(i.fat||fatDe(c,i.data)).split(' de ')[0].slice(0,3).toLowerCase())}</span>`:''}${i.tipo==='transf'&&i.fatMes?' <span class="chip ok">pagamento de fatura</span>':''}${atras?' <span class="chip lunch">atrasada</span>':''}<br><small>${i.tipo==='transf'?`${esc(c?c.nome:'?')} → ${esc(cd?cd.nome:'?')}`:`${c?esc(c.nome):''}${i.forma?' · '+esc(i.forma):''}${i.obs?' · '+esc(i.obs):''}`}</small></span>
     <b class="fv ${sinal}">${i.tipo==='despesa'?'−':i.tipo==='receita'?'+':''}${brl(valI(i))}</b>
     ${i.auto?`<button class="btn sm" data-act="abrir" data-id="${esc(i.alunoId)}">Ficha</button>`:`<span class="facts">${ccard?'':`<button class="btn sm ${i.pago?'on':''}" data-act="finpago" data-id="${esc(i.id)}" data-m="${m}" title="${i.pago?'Desmarcar':'Marcar como pago'}">${i.pago?'Pago ✓':i.tipo==='receita'?'Recebi':'Paguei'}</button>`}${curta?'':`<button class="btn sm" data-act="finedit" data-id="${esc(i.id)}" data-m="${m}" aria-label="Editar">✎</button><button class="btn sm" data-act="findel" data-id="${esc(i.id)}" data-m="${m}" aria-label="Apagar">✕</button>`}</span>`}
   </div>`;
@@ -954,7 +957,7 @@ function finForm(){
   ${f.tipo==='transf'?`<label>Entra na conta<select id="ff-dest">${outras.map(c=>`<option value="${c.id}" ${f.contaDest===c.id?'selected':''}>${esc(c.nome)} (${c.carteira==='casa'?'Casa':'Escolinha'})</option>`).join('')}</select></label>`:`<label>Forma<select id="ff-forma"><option value="">—</option>${FORMAS.map(x=>`<option ${f.forma===x?'selected':''}>${x}</option>`).join('')}</select></label>`}
   ${f.recId||f.id?'':`<label>Repetir<select id="ff-rep"><option value="nao">Não repete</option><option value="fixa" ${f.rep==='fixa'?'selected':''}>Todo mês (fixa)</option><option value="parc" ${f.rep==='parc'?'selected':''}>Parcelado</option></select></label>${f.rep==='parc'?`<label>Parcelas<input id="ff-parc" inputmode="numeric" value="${esc(f.parcelas||'2')}"></label>`:''}`}
   ${f.tipo==='despesa'?`<label>Juros (R$)<input id="ff-juros" inputmode="decimal" placeholder="0" value="${esc(f.juros||'')}"></label><label>Multa (R$)<input id="ff-multa" inputmode="decimal" placeholder="0" value="${esc(f.multa||'')}"></label>`:''}
-  <label class="full">Observação<input id="ff-obs" value="${esc(f.obs||'')}"></label></div>
+  <label class="full">Observação<input id="ff-obs" value="${esc(f.obs||'')}"></label>${f.dataCompra&&f.id?`<span class="note full">Compra feita em ${esc(f.dataCompra.split('-').reverse().join('/'))}${f.fat?' · fatura de '+esc(nomeMes(f.fat)):''}${f.descFatura&&f.descFatura!==f.desc?' · na fatura aparece como “'+esc(f.descFatura)+'”':''}${f.grupo?' · mudar nome ou categoria muda todas as parcelas':''}</span>`:f.grupo&&f.id?'<span class="note full">Mudar nome ou categoria muda todas as parcelas desta compra.</span>':''}</div>
   <div class="chips" style="margin-top:10px;align-items:center"><label class="ckl"><input type="checkbox" id="ff-pago" ${f.pago?'checked':''}>${f.tipo==='receita'?'Já recebi':'Já paguei'}</label>
   ${f.rep==='parc'?'<span class="note">O valor é o total; ele é dividido nas parcelas, uma por mês.</span>':''}${f.rep==='fixa'?'<span class="note">Aparece todo mês como pendente, até você encerrar.</span>':''}</div>
   <div class="chips" style="margin-top:12px"><button class="btn pri" data-act="finsalvar">Salvar</button><button class="btn" data-act="fincancel">Cancelar</button>${f.recId?'<button class="btn" data-act="finencerrar">Parar de repetir a partir deste mês</button>':''}</div></div>`;
@@ -970,8 +973,11 @@ async function salvarFinF(){
   if(f.tipo==='transf'&&(!f.contaDest||f.contaDest===f.conta)){toast('Escolha a conta de destino.');return}
   const subs=((cfg.categorias[carteira].sub||{})[f.cat]||[]);const base={tipo:f.tipo,carteira,desc:f.desc,valor:f.valor,cat:f.tipo==='transf'?'Transferência':f.cat,sub:f.tipo!=='transf'&&subs.includes(f.sub)?f.sub:'',conta:f.conta,contaDest:f.tipo==='transf'?f.contaDest:'',forma:f.forma||'',obs:f.obs||'',fatMes:f.tipo==='transf'&&f.fatMes?f.fatMes:'',juros:f.tipo==='despesa'?(f.juros||''):'',multa:f.tipo==='despesa'?(f.multa||''):'',pago:!!f.pago,por:me||''};
   const m=f.data.slice(0,7);
-  if(f.id&&!f.virt){const om=f.mes;let l=itensMes(om).filter(i=>i.id!==f.id);const it={...itensMes(om).find(i=>i.id===f.id),...base,data:f.data};
-    if(om===m){l.push(it);await salvarMes(m,l)}else{await salvarMes(om,l);await salvarMes(m,[...itensMes(m),it])}}
+  if(f.id&&!f.virt){const om=f.mes,old=itensMes(om).find(i=>i.id===f.id)||{};let l=itensMes(om).filter(i=>i.id!==f.id);const it={...old,...base,data:f.data};
+    if(it.fat&&f.data.slice(0,7)!==(old.data||'').slice(0,7))delete it.fat;
+    if(om===m){l.push(it);await salvarMes(m,l)}else{await salvarMes(om,l);await salvarMes(m,[...itensMes(m),it])}
+    if(old.grupo&&(old.desc!==it.desc||old.cat!==it.cat||old.sub!==it.sub))for(const key of Object.keys(priv).filter(x=>x.startsWith('fin-'))){const mm=key.slice(4),li=itensMes(mm);
+      if(li.some(x=>x.grupo===old.grupo&&x.id!==f.id))await salvarMes(mm,li.map(x=>x.grupo===old.grupo&&x.id!==f.id?{...x,desc:it.desc,cat:it.cat,sub:it.sub}:x))}}
   else if(f.virt){await salvarMes(m,[...itensMes(m),{...base,id:uid(),data:f.data,recId:f.recId}])}
   else if(f.rep==='fixa'){const r={...base,id:uid(),dia:f.data.slice(8,10),inicio:m,fim:'',pulados:[]};delete r.pago;cfg.recorrentes.push(r);
     await salvarCfg(cfg);if(f.pago)await salvarMes(m,[...itensMes(m),{...base,id:uid(),data:f.data,recId:r.id}])}
@@ -991,7 +997,7 @@ async function finDel(id,m){const i=acharItem(id,m);if(!i)return;
 let finCard='';
 function fatDe(c,data){const mm=(data||'').slice(0,7),d=+(data||'').slice(8,10),f=+(c.fecha||0);return f&&d>f?somaMes(mm,1):mm}
 function fatura(c,m){const ms=[somaMes(m,-1),m],seen=new Set(),l=[];
-  ms.forEach(x=>[...itensMes(x),...virtuais(x)].forEach(i=>{if(i.tipo==='despesa'&&i.conta===c.id&&fatDe(c,i.data)===m&&!seen.has(i.id)){seen.add(i.id);l.push(i)}}));
+  ms.forEach(x=>[...itensMes(x),...virtuais(x)].forEach(i=>{if(i.tipo==='despesa'&&i.conta===c.id&&(i.fat||fatDe(c,i.data))===m&&!seen.has(i.id)){seen.add(i.id);l.push(i)}}));
   l.sort((a,b)=>a.data.localeCompare(b.data));return {l,tot:l.reduce((s,i)=>s+valI(i),0)}}
 function fatPaga(c,m){return [m,somaMes(m,1)].some(x=>itensMes(x).some(i=>i.tipo==='transf'&&i.contaDest===c.id&&i.fatMes===m&&i.pago))}
 function finCartoes(k,m){
@@ -1003,10 +1009,11 @@ function finCartoes(k,m){
     const porCat={};f.l.forEach(i=>porCat[i.cat||'Sem categoria']=(porCat[i.cat||'Sem categoria']||0)+valI(i));
     h+=`<div class="fatbox"><h3>💳 ${esc(c.nome)} · fatura de ${esc(nomeMes(m))}</h3>
     <div class="resumo" style="margin:10px 0"><div><b class="${pg?'ok':'falta'}">${brl(f.tot)}</b><span>${pg?'fatura paga':'total da fatura'}</span></div><div><b>${f.l.length}</b><span>compras</span></div>${venc?`<div><b>${venc}</b><span>vencimento</span></div>`:''}<div><b>${brl(f.l.filter(i=>i.recId).reduce((s,i)=>s+valI(i),0))}</b><span>em assinaturas</span></div><div><b>${brl(f.l.filter(i=>i.parcela).reduce((s,i)=>s+valI(i),0))}</b><span>em parcelas</span></div></div>
-    <div class="bar"><button class="btn pri" data-act="fincompra" data-id="${esc(c.id)}">+ Compra no cartão</button>${pg?'':`<button class="btn" data-act="finpagfat" data-id="${esc(c.id)}" data-v="${f.tot}">Pagar esta fatura</button>`}</div>
+    <div class="bar"><button class="btn pri" data-act="fincompra" data-id="${esc(c.id)}">+ Compra no cartão</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">📄 Importar fatura (PDF)<input type="file" id="fatpdf" data-id="${esc(c.id)}" accept="application/pdf,.pdf" hidden></label>${pg?'':`<button class="btn" data-act="finpagfat" data-id="${esc(c.id)}" data-v="${f.tot}">Pagar esta fatura</button>`}</div>
+    ${finImp&&finImp.conta===c.id?finImpView():''}
     ${finF?finForm():''}
     ${Object.keys(porCat).length?`<div class="chips" style="margin-bottom:8px">${Object.entries(porCat).sort((a,b)=>b[1]-a[1]).map(([x,v])=>`<span class="chip cat">${esc(x)}: ${brl(v)}</span>`).join('')}</div>`:''}
-    ${f.l.length?f.l.map(i=>linhaFin(i,i.data.slice(0,7))).join(''):'<p class="note">Nenhuma compra nesta fatura. Use “+ Compra no cartão”. Para compra parcelada, escolha “Parcelado”; para assinatura, “Todo mês (fixa)”.</p>'}
+    ${f.l.length?f.l.map(i=>linhaFin(i,i.data.slice(0,7))).join(''):'<p class="note">Nenhuma compra nesta fatura. Use “📄 Importar fatura (PDF)” para lançar tudo de uma vez, ou “+ Compra no cartão”. Para compra parcelada, escolha “Parcelado”; para assinatura, “Todo mês (fixa)”.</p>'}
     <p class="note" style="margin-top:10px">Toque em qualquer compra para mudar valor, categoria, parcelas ou apagar.</p>
     <div class="g" style="margin-top:10px;max-width:520px"><label>Dia que a fatura fecha<input data-cc="${c.id}" data-k="fecha" inputmode="numeric" value="${esc(c.fecha||'')}" placeholder="ex.: 2"></label><label>Dia que vence<input data-cc="${c.id}" data-k="vence" inputmode="numeric" value="${esc(c.vence||'')}"></label></div>
     <p class="note">Compra feita depois do dia que fecha vai para a fatura do mês seguinte.</p></div>`}
@@ -1079,7 +1086,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('click',async ev=>{
   const t=ev.target.closest('[data-act]');if(!t||!t.dataset.act.startsWith('fin')||t.dataset.act==='finlt'&&!finF||t.dataset.act==='fintipo')return;
   const a=t.dataset.act,v=t.dataset.v,id=t.dataset.id,m=t.dataset.m||nfMes;
-  if(a==='fincart'){carteira=v;finF=null;if(finVer==='nf'&&v!=='escolinha')finVer='geral';render()}
+  if(a==='fincart'){carteira=v;finF=null;finImp=null;if(finVer==='nf'&&v!=='escolinha')finVer='geral';render()}
   else if(a==='finver'){finVer=v;render()}
   else if(a==='fincatf'){finFiltro=finFiltro===v?'':v;render()}
   else if(a==='finpdf')gerarPDF(carteira,nfMes);
@@ -1112,6 +1119,137 @@ document.addEventListener('change',async e=>{
   if(el.dataset&&el.dataset.orc!==undefined){const cfg=JSON.parse(JSON.stringify(finCfg()));cfg.orcamento[carteira]=cfg.orcamento[carteira]||{};cfg.orcamento[carteira][el.dataset.orc]=el.value.trim();await salvarCfg(cfg)}
 });
 document.addEventListener('input',e=>{if(e.target.id==='finbusca'){finBusca=e.target.value;render()}});
+
+/* ===== Importar fatura do cartão (PDF) ===== */
+let finImp=null;
+const nzF=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const MES3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const IMP_DATA='(\\d{1,2})\\s?[\\/.-]\\s?(\\d{1,2})(?:[\\/.-](\\d{2,4}))?|(\\d{1,2})\\s?(?:de\\s)?(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-zç]*\\.?(?:\\s?(?:de\\s)?(\\d{4}))?';
+const IMP_VAL='(-|−|–)?\\s?(?:R\\$\\s?)?(-|−|–)?\\s?(\\d{1,3}(?:\\.\\d{3})*,\\d{2})(\\s?(?:-|−|–)(?=\\s|$))?';
+const IMP_FORA=/\b(total|subtotal|saldo|pagamento minimo|valor minimo|limite|vencimento|fechamento|melhor dia|fatura anterior|proxima fatura|proximas faturas|valor da fatura|resumo|parcele|parcelamento da fatura|opcoes de|cet|taxa de juros|juros maximo|encargos maximos|cotacao|dolar|credito rotativo)\b/;
+const IMP_CRED=/\b(pagamento|pagto|pgto|estorno|credito|devolucao|reembolso|cashback|desconto)\b/;
+function lerLinhasFatura(linhas,fat){
+  const re=new RegExp(`(?:^|\\s)(?:${IMP_DATA})\\s+(.+?)\\s+${IMP_VAL}(?=\\s|$)`,'gi'),out=[];
+  linhas.forEach(ln=>{re.lastIndex=0;let x;
+    while((x=re.exec(ln))){
+      let d,mo,yy;
+      if(x[1]){d=+x[1];mo=+x[2];yy=x[3]}else{d=+x[4];mo=MES3.indexOf(x[5].toLowerCase())+1;yy=x[6]}
+      if(!(d>=1&&d<=31&&mo>=1&&mo<=12))continue;
+      let desc=x[7].replace(/[•*·]{2,}\s?\d{4}/g,' ').replace(/\s+/g,' ').trim();
+      const n0=nzF(desc);if(!n0||IMP_FORA.test(n0)||!/[a-z]/i.test(n0))continue;
+      let neg=!!(x[8]||x[9]||x[11]),v=num(x[10]),y;
+      while((y=ln.slice(re.lastIndex).match(/^\s+(?:R\$\s?)?(-|−|–)?\s?(\d{1,3}(?:\.\d{3})*,\d{2})(\s?(?:-|−|–))?(?=\s|$)/))){desc+=' '+x[10];x[10]=y[2];v=num(y[2]);neg=!!(y[1]||y[3]);re.lastIndex+=y[0].length}
+      if(!v)continue;
+      let k=0,n=0,pm=desc.match(/parc(?:ela)?\.?\s*(\d{1,2})\s*(?:\/|de)\s*(\d{1,2})/i)||desc.match(/(?:^|\s|-)(\d{1,2})\s?\/\s?(\d{1,2})\s*$/);
+      if(pm&&+pm[1]>=1&&+pm[2]>=2&&+pm[2]<=48&&+pm[1]<=+pm[2]){k=+pm[1];n=+pm[2];desc=desc.replace(pm[0],' ').replace(/\s*[-–]\s*$/,'').replace(/\s+/g,' ').trim()}
+      const cred=neg||IMP_CRED.test(nzF(desc));
+      out.push({d,mo,yy:yy?(yy.length===2?'20'+yy:yy):'',desc,descFatura:desc,valor:(cred?'-':'')+brlN(v),k,n,cred});
+    }});
+  return out;
+}
+const brlN=v=>v.toFixed(2).replace('.',',');
+function infoFatura(txt){
+  let fat='',tot=0,m;
+  if((m=txt.match(/venc[a-zç]*\D{0,25}?(\d{2})\/(\d{2})\/(\d{2,4})/i)))fat=(m[3].length===2?'20'+m[3]:m[3])+'-'+m[2];
+  else if((m=txt.match(/venc[a-zç]*\D{0,25}?(\d{1,2})\s?(?:de\s)?(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-zç]*\.?\s?(?:de\s)?(\d{4})/i)))fat=m[3]+'-'+p2(MES3.indexOf(m[2].toLowerCase())+1);
+  if((m=txt.match(/total\s+(?:da|desta|a pagar da)?\s*fatura[^\d]{0,30}?(\d{1,3}(?:\.\d{3})*,\d{2})/i))||(m=txt.match(/valor\s+(?:total\s+)?(?:da|desta)\s+fatura[^\d]{0,30}?(\d{1,3}(?:\.\d{3})*,\d{2})/i)))tot=num(m[1]);
+  return {fat,tot};
+}
+function dataCompraImp(i,fat){const fy=+fat.slice(0,4),fm=+fat.slice(5);const y=i.yy?+i.yy:(i.mo>fm?fy-1:fy);return `${y}-${p2(i.mo)}-${p2(i.d)}`}
+const dataNaFat=(mm,dc)=>`${mm}-${p2(Math.min(28,+dc.slice(8,10)||5))}`;
+const centsI=v=>Math.round(Math.abs(num(v))*100);
+function chaveImp(desc,parc,valor,dc){return nzF(desc)+'|'+(parc||'')+'|'+centsI(valor)+'|'+(dc||'')}
+function parecido(a,b){const pa=nzF(a).split(' ').filter(w=>w.length>=3),pb=new Set(nzF(b).split(' ').filter(w=>w.length>=3));return pa.length&&pa.some(w=>pb.has(w))}
+function marcarDupImp(){const I=finImp,c=contaById(I.conta);if(!c)return;
+  const ex=fatura(c,I.fat).l;
+  I.itens.forEach(i=>{if(i.manual)return;const dc=dataCompraImp(i,I.fat),parc=i.k?`${i.k}/${i.n}`:'',ch=chaveImp(i.descFatura,parc,i.valor,dc);
+    const d=ex.find(e=>chaveImp(e.descFatura||e.desc,e.parcela,e.valor,e.dataCompra||e.data)===ch||(centsI(e.valor)===centsI(i.valor)&&(e.parcela||'')===parc&&parecido(e.descFatura||e.desc,i.descFatura)));
+    const era=i.dup;i.dup=d?(d.desc||d.descFatura||'já lançada'):'';if(i.dup)i.sel=false;else if(era)i.sel=!i.cred})}
+const CAT_PISTAS=[
+  [/supermerc|mercado|atacad|assai|carrefour|hortifruti|sacolao|padaria|acougue|mart\b|epa\b|bretas|coelho diniz|villefort/,['Mercado']],
+  [/posto|combust|shell|ipiranga|petrobras|\bbr\b|uber|99 ?app|\b99\b|cabify|estaciona|pedagio|sem parar|veloe|auto ?pecas|oficina/,['Transporte']],
+  [/drogaria|farmac|droga|pague menos|araujo|raia|panvel|hospital|clinica|laborat|odonto|medic|otica/,['Saúde','Plano de saúde']],
+  [/ifood|rappi|restaurante|lanchonete|pizza|burger|mc ?donald|bk\b|subway|sorvet|cinema|ingresso|sympla|netflix|spotify|disney|prime ?video|hbo|max\b|globoplay|youtube|deezer|steam|playstation|xbox/,['Lazer']],
+  [/renner|riachuelo|c ?& ?a\b|\bcea\b|shein|zara|hering|marisa|pernambucanas|calcado|sapat|centauro|netshoes|havaianas/,['Roupas']],
+  [/escola|livrar|papelar|kalunga|curso|unopar|faculdade|udemy|hotmart|kiwify/,['Educação']],
+  [/cemig|copasa|energia|claro|vivo|\btim\b|\boi\b|internet|telefon|net ?servicos|sky\b|gas\b|ultragaz|liquigas/,['Contas da casa','Contas (luz, água, internet, telefone)']],
+  [/bebe|infantil|kids|brinq|ri happy|pbkids|fralda|pampers|huggies/,['Crianças']],
+  [/iof|anuidade|juros|encargo|multa|tarifa|seguro cartao|protecao/,['Cartão de crédito']]];
+function catImp(desc,cats){const n=nzF(desc);
+  const ant=todosReais().filter(i=>i.descFatura&&nzF(i.descFatura)===n&&cats.includes(i.cat)).pop();if(ant)return ant.cat;
+  for(const [re,l] of CAT_PISTAS)if(re.test(n)){const c=l.find(x=>cats.includes(x));if(c)return c}
+  return cats.includes('Outros')?'Outros':cats.includes('Cartão de crédito')?'Cartão de crédito':cats[0]}
+function carregarPdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  return new Promise((ok,err)=>{const s=document.createElement('script');s.src=B+'pdf.min.js';s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.js';ok(window.pdfjsLib)};s.onerror=()=>err(new Error('pdfjs'));document.head.appendChild(s)})}
+async function linhasPdf(file){
+  const lib=await carregarPdfJs(),task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer())});
+  task.onPassword=(cb,motivo)=>{const p=prompt(motivo===2?'Senha errada. Tente de novo:':'Essa fatura tem senha (muitos bancos usam os primeiros números do CPF). Digite a senha:');if(p===null)task.destroy();else cb(p)};
+  const pdf=await task.promise,linhas=[];
+  for(let p=1;p<=pdf.numPages;p++){const tc=await (await pdf.getPage(p)).getTextContent(),rows=[];
+    tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=it.transform[5],x=it.transform[4];let r=rows.find(r=>Math.abs(r.y-y)<3);if(!r){r={y,its:[]};rows.push(r)}r.its.push({x,s:it.str})});
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>{r.its.sort((a,b)=>a.x-b.x);linhas.push(r.its.map(i=>i.s).join(' ').replace(/\s+/g,' ').trim())})}
+  return linhas;
+}
+async function importarFatura(file,contaId){
+  const c=contaById(contaId);if(!c)return;finF=null;finImp={conta:contaId,lendo:true,itens:[]};render(true);
+  let linhas;try{linhas=await linhasPdf(file)}catch(e){finImp=null;render(true);toast(/password|senha/i.test(e&&(e.name+e.message))?'Sem a senha não dá para abrir a fatura.':'Não consegui abrir esse PDF. Confira se é a fatura do cartão.');return}
+  const info=infoFatura(linhas.join('\n')),fat=info.fat||nfMes,cats=finCfg().categorias[carteira].d;
+  const itens=lerLinhasFatura(linhas,fat).map(i=>({...i,sel:!i.cred,cat:catImp(i.descFatura,cats)}));
+  finImp={conta:contaId,fat,lida:!!info.fat,totalPdf:info.tot,futuras:true,itens,arquivo:file.name};
+  if(!itens.length){finImp=null;render(true);toast(linhas.length?'Não achei compras nesse PDF. Lance pelo “+ Compra no cartão”.':'Esse PDF parece ser uma foto; não dá para ler o texto. Baixe a fatura em PDF pelo app do banco.');return}
+  marcarDupImp();nfMes=fat;finVer='cartoes';finCard=contaId;render(true);
+}
+function finImpView(){
+  const I=finImp,cats=finCfg().categorias[carteira].d;
+  if(I.lendo)return `<div class="msg" style="margin:10px 0">📄 Lendo a fatura…</div>`;
+  const sel=I.itens.filter(i=>i.sel),tot=sel.reduce((s,i)=>s+num(i.valor),0),dif=I.totalPdf?Math.round((I.totalPdf-tot)*100)/100:0;
+  return `<div class="msg finform" style="margin:10px 0"><b style="font-size:18px">📄 Conferir fatura importada</b>
+  <p class="note" style="margin:4px 0 10px">Achei ${I.itens.length} lançamentos${I.arquivo?' em '+esc(I.arquivo):''}. Troque o nome que quiser (ex.: “Amazon” → o que você comprou), a categoria ou o valor. Desmarque o que não deve entrar.</p>
+  <div class="g" style="max-width:520px"><label>Entra na fatura de<input type="month" data-imp="fat" value="${esc(I.fat)}"></label></div>
+  ${I.lida?'':'<p class="note">Não achei o vencimento no PDF; confira o mês acima.</p>'}
+  <div class="impl">${I.itens.map((i,n)=>`<div class="improw ${i.sel?'':'off'}">
+    <input type="checkbox" data-imp="sel" data-i="${n}" ${i.sel?'checked':''} aria-label="Lançar esta compra">
+    <span class="fd">${i.manual?'':`${p2(i.d)}/${p2(i.mo)}`}</span>
+    <span class="impd"><input data-imp="desc" data-i="${n}" value="${esc(i.desc)}" placeholder="Descrição" aria-label="Descrição">
+      <span class="chips">${i.k?`<span class="chip">parcela ${i.k}/${i.n}</span>`:''}${i.cred?'<span class="chip ok">pagamento/crédito</span>':''}${i.dup?`<span class="chip warn">já lançada: ${esc(i.dup)}</span>`:''}${i.desc!==i.descFatura&&!i.manual?`<small class="note">na fatura: ${esc(i.descFatura)}</small>`:''}</span></span>
+    <select data-imp="cat" data-i="${n}" aria-label="Categoria">${cats.map(x=>`<option ${i.cat===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+    <input data-imp="valor" data-i="${n}" inputmode="decimal" value="${esc(i.valor)}" aria-label="Valor" class="impv">
+  </div>`).join('')}</div>
+  <button class="btn sm" data-act="finimpadd" style="margin-top:8px">+ Linha que faltou</button>
+  ${I.itens.some(i=>i.k&&i.k<i.n)?`<label class="ckl" style="margin-top:10px"><input type="checkbox" data-imp="futuras" ${I.futuras?'checked':''}>Lançar também as próximas parcelas nas faturas seguintes</label>`:''}
+  <p style="margin:12px 0 0;font-weight:800">${sel.length} marcadas · total ${brl(tot)}</p>
+  ${I.totalPdf?`<p class="note" style="margin:2px 0 0">Total impresso na fatura: <b>${brl(I.totalPdf)}</b> ${Math.abs(dif)<0.05?'<span class="chip ok">bateu ✓</span>':`<span class="chip warn">diferença de ${brl(dif)}</span> (pode ser saldo anterior, pagamento ou linha que não li)`}</p>`:''}
+  <div class="chips" style="margin-top:12px"><button class="btn pri" data-act="finimpok">Lançar na fatura</button><button class="btn" data-act="finimpcancel">Cancelar</button></div></div>`;
+}
+async function salvarImp(){
+  const I=finImp,c=contaById(I.conta);if(!I||!c)return;
+  const sel=I.itens.filter(i=>i.sel&&num(i.valor));if(!sel.length){toast('Marque pelo menos uma compra.');return}
+  const porMes={},add=(mm,it)=>(porMes[mm]=porMes[mm]||[]).push(it),lote=uid(),cats=finCfg().categorias[carteira].d;let fut=0;
+  sel.forEach(i=>{const dc=i.manual?dataNaFat(I.fat,'0000-00-'+p2(+(c.fecha||5))):dataCompraImp(i,I.fat),desc=(i.desc||'').trim()||i.descFatura||'Compra no cartão';
+    const base={tipo:'despesa',carteira,desc,descFatura:i.descFatura||desc,valor:i.valor,cat:cats.includes(i.cat)?i.cat:cats[0],sub:'',conta:c.id,contaDest:'',forma:'Cartão de crédito',obs:'',fatMes:'',juros:'',multa:'',pago:true,por:me||'',dataCompra:dc,importado:lote};
+    const grupo=i.k?uid():'';
+    add(I.fat,{...base,id:uid(),fat:I.fat,data:dataNaFat(I.fat,dc),...(i.k?{parcela:`${i.k}/${i.n}`,grupo}:{})});
+    if(i.k&&I.futuras)for(let j=1;i.k+j<=i.n;j++){const mm=somaMes(I.fat,j),parc=`${i.k+j}/${i.n}`,ch=chaveImp(base.descFatura,parc,i.valor,dc);
+      if(fatura(c,mm).l.some(e=>chaveImp(e.descFatura||e.desc,e.parcela,e.valor,e.dataCompra||e.data)===ch))continue;
+      add(mm,{...base,id:uid(),fat:mm,data:dataNaFat(mm,dc),parcela:parc,grupo});fut++}});
+  for(const [mm,l] of Object.entries(porMes))await salvarMes(mm,[...itensMes(mm),...l]);
+  nfMes=I.fat;finImp=null;render(true);toast(`${sel.length} lançamentos na fatura`+(fut?` e ${fut} parcelas futuras.`:'.'));
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='fatpdf'&&e.target.files[0]){const f=e.target.files[0],cid=e.target.dataset.id;e.target.value='';importarFatura(f,cid);return}
+  const k=e.target.dataset&&e.target.dataset.imp;if(!k||!finImp)return;const i=finImp.itens[+e.target.dataset.i];
+  if(k==='fat'){if(/^\d{4}-\d{2}$/.test(e.target.value)){finImp.fat=e.target.value;nfMes=finImp.fat;marcarDupImp()}render(true)}
+  else if(k==='futuras'){finImp.futuras=e.target.checked}
+  else if(k==='sel'){i.sel=e.target.checked;render(true)}
+  else if(k==='cat'){i.cat=e.target.value}
+  else if(k==='valor'){i.valor=e.target.value.trim();render(true)}
+  else if(k==='desc'){i.desc=e.target.value}
+});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.imp;if(k==='desc'&&finImp){const i=finImp.itens[+e.target.dataset.i];if(i)i.desc=e.target.value}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="finimp"]');if(!t||!finImp)return;const a=t.dataset.act;
+  if(a==='finimpcancel'){finImp=null;render(true)}
+  else if(a==='finimpok')salvarImp();
+  else if(a==='finimpadd'){finImp.itens.push({manual:true,d:0,mo:0,desc:'',descFatura:'',valor:'',k:0,n:0,sel:true,cat:catImp('',finCfg().categorias[carteira].d)});render(true);const l=document.querySelectorAll('[data-imp="desc"]');if(l.length)l[l.length-1].focus()}});
 
 async function importarDados(f){
   if(!isAdmin||!db)return;let d;try{d=JSON.parse(await f.text())}catch(_){toast('Esse arquivo não é um backup da agenda.');return}
