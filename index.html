@@ -279,10 +279,10 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
     </div>
     <nav role="tablist">
       <button role="tab" data-tab="hoje" aria-selected="true">Dia</button>
-      <button role="tab" data-tab="alunos" aria-selected="false">Alunos e famílias</button>
-      <button role="tab" data-tab="historico" aria-selected="false">Histórico</button>
       <button role="tab" data-tab="colonia" aria-selected="false" id="tab-col">Colônia</button>
       <button role="tab" data-tab="quadro" aria-selected="false">Trabalhos e provas</button>
+      <button role="tab" data-tab="alunos" aria-selected="false">Alunos e famílias</button>
+      <button role="tab" data-tab="historico" aria-selected="false">Histórico</button>
       <button role="tab" data-tab="nf" aria-selected="false" id="tab-nf" hidden>Financeiro</button>
     </nav>
   </div>
@@ -318,7 +318,7 @@ b.ok,td.ok,span.ok{color:var(--ok)}td.falta,span.falta{color:var(--pink)}
 <li>No topo aparecem os números do período (presença, faltas, dias registrados) e o quadro <b>Notas da escola</b>: a última nota de cada matéria, a média quando tem mais de uma e uma setinha mostrando se subiu ▲ ou caiu ▼. Matéria com média abaixo de 6 fica marcada em rosa. Em <b>Ver todas as notas</b> está a lista completa.</li>
 <li><b>📚 Prova e materiais</b> e <b>📅 Calendário de presença</b> ficam fechados; toque para abrir.</li>
 <li>Os registros vêm separados por mês. O mês mais recente já aparece aberto e os mais antigos ficam fechados. Cada dia mostra só uma linha (o que foi estudado); toque no dia para ver tudo o que foi anotado e o botão <b>📄 Material do dia</b>.</li></ol><p>O botão <b>💬 Enviar para…</b> (um para cada responsável com telefone na ficha) abre o WhatsApp já na conversa daquela pessoa, com o resumo do período escrito. É só conferir e apertar enviar. O botão <b>Copiar para mandar aos pais</b> continua lá, para colar onde quiser.</p></details>
-<details><summary>Colônia de férias</summary><p>Só é usada em janeiro e julho. Para a equipe, a aba Colônia só aparece nesses meses; para a Tia Liri, aparece sempre (dá para fazer as inscrições antes). Escolha a edição e a semana. Inscreva cada criança marcando as semanas em que ela vai (ou um dia avulso). Cada semana mostra as vagas ocupadas. Em cada dia, marque a presença e anote a atividade.</p></details>
+<details><summary>Colônia de férias</summary><p>Só é usada em janeiro e julho. Nesses meses, a aba Colônia fica logo depois do Dia. Fora deles, a equipe não vê a aba, e para a Tia Liri ela fica no fim do menu (dá para fazer as inscrições antes). Escolha a edição e a semana. Inscreva cada criança marcando as semanas em que ela vai (ou um dia avulso). Cada semana mostra as vagas ocupadas. Em cada dia, marque a presença e anote a atividade.</p></details>
 <details><summary>Trabalhos e provas</summary><p>Uma agenda de tudo o que os alunos têm para entregar, que toda a equipe vê ao mesmo tempo.</p><ol>
 <li>Toque em <b>+ Lançar trabalho ou prova</b>: escolha o aluno, o tipo (trabalho, prova, tarefa de casa), a matéria, o que é e a data. Em prova, anote o que cai.</li>
 <li>A lista vem em ordem de urgência: atrasados, hoje e amanhã, próximos 7 dias e mais pra frente. Cada aluno tem uma cor.</li>
@@ -652,7 +652,8 @@ function histPeriodo(id){
   return histDe(id).filter(x=>x.data.startsWith(f));
 }
 // Colônia: a Tia Liri vê sempre; a equipe só em janeiro e julho.
-function colVisivel(){const m=new Date().getMonth();return isAdmin||m===0||m===6}
+function colTemporada(){const m=new Date().getMonth();return m===0||m===6}
+function colVisivel(){return isAdmin||colTemporada()}
 // Botões de WhatsApp: um por responsável com telefone.
 function foneWa(t){let d=String(t||'').replace(/\D/g,'');if(!d)return '';d=d.replace(/^0+/,'');if(d.length===10||d.length===11)d='55'+d;return d.length>=12?d:''}
 function botoesWa(a){return (a.responsaveis||[]).map((r,i)=>foneWa(r.telefone)?`<button class="btn sm wa" data-act="wahist" data-i="${i}">💬 Enviar para ${esc(r.parentesco?(/^(m[ãa]e|madrasta|av[óo]|tia|irm[ãa]|madrinha)$/i.test(r.parentesco)?'a ':'o ')+r.parentesco.toLowerCase():(r.nome||'responsável').split(' ')[0])}</button>`:'').join('')}
@@ -670,7 +671,9 @@ function render(force){
   adiado=false;
   nomes();
   stats();
-  {const v=colVisivel();$('#tab-col').hidden=!v;if(tab==='colonia'&&!v)tab='hoje'}
+  {const v=colVisivel(),c=$('#tab-col'),nav=c.parentNode;c.hidden=!v;if(tab==='colonia'&&!v)tab='hoje';
+   // Na temporada, a Colônia vem logo depois do Dia; fora dela, vai para o fim.
+   if(colTemporada())nav.children[1]!==c&&nav.insertBefore(c,nav.children[1]);else nav.lastElementChild!==c&&nav.appendChild(c)}
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
   if(telaFora)return;
   if(!db){$('#app').innerHTML=`<div class="msg">${loaded?'Não deu para abrir os dados da escolinha agora. Confira a internet e recarregue a página.':'Carregando a agenda…'}</div>`;return}
