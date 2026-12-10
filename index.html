@@ -285,6 +285,21 @@ nav button{display:inline-flex;align-items:center;gap:8px}nav button .ti{display
 .rcard{background:var(--panel);border-radius:16px;padding:14px 16px}
 .rcard h3{margin:0 0 10px;font-size:18px;font-weight:900}.rcard h3 small{font-size:14px;color:var(--soft);margin-left:6px}
 .rcard.rwarn{background:color-mix(in srgb,var(--sun) 25%,var(--bg))}
+.gbox{margin-top:14px}.gtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}.gtop h3{margin:0}
+.gnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.gnav b{font-size:16px;min-width:150px;text-align:center}.gnav select{width:auto;max-width:220px}
+.ggrid{display:flex;flex-direction:column;gap:6px}.grow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;background:var(--bg);border-radius:12px;padding:8px 10px}
+.gh{font-weight:900;font-size:18px;color:var(--blue);line-height:1.1}.gh small{display:block;font-size:12px;font-weight:700;color:var(--soft)}
+.gcel{display:flex;flex-wrap:wrap;gap:6px}
+.gch{font:inherit;font-size:14px;font-weight:800;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:34px;text-align:left}
+.gch small{font-size:12px;font-weight:700;color:var(--soft)}.gch .gtag{color:inherit}
+.gch.grep{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--bg))}
+.gch.gfal{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 10%,var(--bg));color:var(--pink)}
+.gch.gtroc{border-style:dashed;color:var(--soft);text-decoration:line-through}.gch.gtroc .gtag{text-decoration:none}
+.gch.sw{cursor:default;min-height:0;font-size:12px;padding:1px 8px}
+.gscroll{overflow-x:auto}.gweek{border-collapse:separate;border-spacing:4px;min-width:640px;width:100%}.gweek th{font-size:14px;color:var(--soft);vertical-align:top;text-align:left}.gweek tbody th{color:var(--blue);font-size:16px;font-weight:900;width:40px}
+.gweek td{background:var(--bg);border-radius:10px;padding:6px;vertical-align:top}.gweek td .gch{display:block;width:100%;margin-bottom:4px;font-size:13px;padding:3px 8px;min-height:30px}.gnum{float:right;font-size:11px;font-weight:800;color:var(--soft)}
+.glink{font:inherit;font-weight:900;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left}.glink small{display:block;font-size:12px;color:var(--soft)}.ghoje .glink{color:var(--blue)}
+@media(max-width:640px){.grow{grid-template-columns:58px minmax(0,1fr)}.gh{font-size:16px}.gnav b{min-width:0;flex:1}}
 .rl{list-style:none;margin:0;padding:0}.rl li{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.rl li:last-child{border-bottom:0}
 .segsel{width:auto;min-height:38px;padding:6px 10px;border-radius:999px;font-size:14px;font-weight:800}
 @media(max-width:640px){nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 1px 10px;font-size:11px;line-height:1.1}nav button .ti svg{width:22px;height:22px}.bgw{width:100%}.topr{align-items:stretch;width:100%}.rgrid{grid-template-columns:minmax(0,1fr)}}
@@ -353,7 +368,8 @@ nav button{display:inline-flex;align-items:center;gap:8px}nav button .ti{display
 <li>Marque <b>Começou</b> quando ele começar e <b>Feito</b> quando terminar. Os feitos descem para o fim da página.</li>
 <li>Tudo aparece também na ficha do aluno, em <b>Trabalhos e provas</b>.</li></ol></details>
 <h3>Só para a Tia Liri</h3>
-<details><summary>Resumo (sua tela inicial)</summary><p>Quando você entra, a agenda abre no <b>Resumo</b>: quantos alunos são esperados hoje, as <b>mensalidades em aberto</b>, as <b>provas e trabalhos da semana</b>, as <b>contas para pagar</b> nos próximos 7 dias (Escolinha e Casa, com as faturas dos cartões), os <b>aniversários</b> das próximas 2 semanas e a data da última <b>cópia de segurança</b>. A equipe não vê o Resumo: para ela, a agenda abre no Dia.</p></details>
+<details><summary>Resumo (sua tela inicial)</summary><p>Quando você entra, a agenda abre no <b>Resumo</b>: quantos alunos são esperados hoje, as <b>mensalidades em aberto</b>, as <b>provas e trabalhos da semana</b>, as <b>contas para pagar</b> nos próximos 7 dias (Escolinha e Casa, com as faturas dos cartões), os <b>aniversários</b> das próximas 2 semanas, a data da última <b>cópia de segurança</b> e, no fim, a <b>grade de horário</b>. A equipe não vê o Resumo: para ela, a agenda abre no Dia.</p></details>
+<details><summary>Grade de horário (reposição, falta e troca)</summary><p>No fim do <b>Resumo</b> fica a <b>Grade de horário</b>, que só você vê. Em <b>Dia</b>, aparece cada horário (7h, 8h, 9h…) com os alunos que estão na escolinha naquela hora e quantos são. Em <b>Semana</b>, aparece a semana inteira, de segunda a sexta (toque no nome do dia para abrir só ele). Use as setas para ir a outro dia ou semana e escolha o serviço para ver, por exemplo, só o reforço.</p><p>Toque no nome do aluno para mudar só aquele dia:</p><ol><li><b>Reposição</b>: a aula é para repor outra.</li><li><b>Faltou</b>: se já souber quando vai repor, escolha o dia e o horário. A reposição aparece sozinha na grade desse dia.</li><li><b>Trocou de dia</b>: a aula sai deste dia e vai para o dia que você escolher (aparece lá como reposição).</li><li><b>Entrada e saída neste dia</b>: para quando o aluno vem num horário diferente só naquele dia.</li><li><b>Observação</b>: ex.: “faltou porque estava doente, vamos repor na terça às 15h”.</li></ol><p>Para pôr um aluno num dia que não é o dele (reposição ou aula avulsa), toque em <b>Pôr aluno num dia</b>. Tudo isso aparece também no <b>Dia</b> para a equipe: a reposição com a etiqueta laranja, a falta com o dia em que vai repor e a observação embaixo do nome. Quem trocou de dia não aparece no dia antigo.</p></details>
 <details><summary>Cópia de segurança</summary><p>No <b>Resumo</b>, toque em <b>Baixar cópia agora</b>. Baixa um arquivo com tudo (alunos, fichas, contratos, pagamentos, dias, provas, materiais e o Financeiro). Guarde no computador e no Google Drive. Faça <b>uma vez por semana</b>: o Resumo avisa quando passar de 7 dias.</p><p>Para trazer de volta o que se perdeu: em <b>Alunos e famílias</b>, toque em <b>Restaurar cópia</b> e escolha o arquivo. Só volta o que estiver faltando; nada do que está no app é apagado ou trocado.</p><p>O banco de dados (Supabase) no plano grátis pode pausar se ficar uma semana sem ninguém entrar, por exemplo nas férias. Se a agenda não abrir, entre no site do Supabase e toque em <b>Restore project</b>.</p></details>
 <details><summary>Novo aluno e contrato</summary><p>Em <b>Alunos e famílias</b>, toque em <b>Novo contrato</b>. Preencha os dados do aluno, os responsáveis (com CPF, profissão e endereço), o contrato e os dias e horários. O botão <b>Copiar dados para contrato</b> junta os dados do responsável.</p></details>
 <details><summary>Tabela de preços</summary><p>Em <b>Alunos e famílias</b>, toque em <b>Tabela de preços</b> e cadastre o valor mensal de cada serviço por duração (por exemplo, reforço, 12 meses, R$ 540). No contrato, ao escolher o serviço e a duração, o valor entra sozinho. Se for diferente, é só mudar.</p></details>
@@ -378,6 +394,7 @@ nav button{display:inline-flex;align-items:center;gap:8px}nav button .ti{display
 <details><summary>Atalho no celular</summary><p>Android: abra o link no Chrome, toque nos três pontinhos e em “Adicionar à tela inicial”. iPhone e iPad: abra no Safari, toque em compartilhar e em “Adicionar à Tela de Início”. No computador, salve nos favoritos.</p></details>
 </div></dialog>
 <dialog id="material"></dialog>
+<dialog id="gradedlg"></dialog>
 <div id="toast" hidden></div>
 
 <script>
@@ -421,8 +438,8 @@ function vence(a){const c=(priv[a.id]||{}).contrato||a.contrato,v=fimContrato(c)
 
 function esperados(){
   const wk=WK[cur.getDay()],pres=dia.presenca||{};
-  return alunos.filter(a=>!saiu(a,ymd(cur))&&((a.horarios&&a.horarios[wk]&&a.horarios[wk].on)||(pres[a.id]&&pres[a.id].avulso)))
-    .map(a=>({a,h:(a.horarios&&a.horarios[wk])||{},p:pres[a.id]||{}}))
+  return alunos.filter(a=>!saiu(a,ymd(cur))&&!(pres[a.id]&&pres[a.id].trocou)&&((a.horarios&&a.horarios[wk]&&a.horarios[wk].on)||(pres[a.id]&&pres[a.id].avulso)))
+    .map(a=>{const h0=(a.horarios&&a.horarios[wk])||{},p=pres[a.id]||{};return {a,h:p.hEntra||p.hSai?{...h0,entra:p.hEntra||h0.entra,sai:p.hSai||h0.sai}:h0,p}})
     .sort((x,y)=>(x.h.entra||'99').localeCompare(y.h.entra||'99')||x.a.nome.localeCompare(y.a.nome));
 }
 function stats(){
@@ -465,10 +482,10 @@ function viewHoje(){
   const qd=buscaDia.toLowerCase();
   const card=({a,h:hr,p})=>{
     const st=p.falta?'gone':'';
-    const tag=p.falta?`<span class="chip warn">faltou</span>`:(p.chegou?`<button class="chip ok chipbtn" data-act="edithora" data-id="${esc(a.id)}" title="Corrigir horário">chegou ${esc(p.chegou)} ✎</button>`:'')+(p.saiu?`<button class="chip chipbtn" data-act="edithora" data-id="${esc(a.id)}" title="Corrigir horário">saiu ${esc(p.saiu)} ✎</button>`:'');
+    const tag=p.falta?`<span class="chip warn">faltou${p.repPara?' · repõe '+esc(dataBR(p.repPara).slice(0,5)):''}</span>`:(p.chegou?`<button class="chip ok chipbtn" data-act="edithora" data-id="${esc(a.id)}" title="Corrigir horário">chegou ${esc(p.chegou)} ✎</button>`:'')+(p.saiu?`<button class="chip chipbtn" data-act="edithora" data-id="${esc(a.id)}" title="Corrigir horário">saiu ${esc(p.saiu)} ✎</button>`:'');
     return `<div class="day ${st}">
       <div class="time">${esc(hr.entra||'—')}${hr.sai?`<small>até ${esc(hr.sai)}</small>`:''}</div>
-      <div class="who"><button class="nome" data-act="abrirnome" data-id="${esc(a.id)}" title="Abrir a ficha">${esc(a.nome)}</button><div class="chips">${tag}${an.some(x=>x.a.id===a.id)?'<span class="chip bday">aniversário</span>':''}${a.servico?`<span class="chip">${esc(a.servico)}</span>`:''}${(()=>{const t=tarefasDe(a.id).find(t=>!t.feito&&t.data>=ymd(cur));return t?`<span class="chip warn">entrega ${esc(dataBR(t.data).slice(0,5))}</span>`:''})()}${a.almoco?'<span class="chip lunch">almoço</span>':''}${p.avulso?'<span class="chip warn">avulso</span>':''}${profChips(a)}</div>${a.obs?`<div class="note">${esc(a.obs.split('\n')[0])}</div>`:''}</div>
+      <div class="who"><button class="nome" data-act="abrirnome" data-id="${esc(a.id)}" title="Abrir a ficha">${esc(a.nome)}</button><div class="chips">${tag}${an.some(x=>x.a.id===a.id)?'<span class="chip bday">aniversário</span>':''}${a.servico?`<span class="chip">${esc(a.servico)}</span>`:''}${(()=>{const t=tarefasDe(a.id).find(t=>!t.feito&&t.data>=ymd(cur));return t?`<span class="chip warn">entrega ${esc(dataBR(t.data).slice(0,5))}</span>`:''})()}${a.almoco?'<span class="chip lunch">almoço</span>':''}${p.reposicao?`<span class="chip warn">reposição${p.repDe?' da aula de '+esc(dataBR(p.repDe).slice(0,5)):''}</span>`:p.avulso?'<span class="chip warn">avulso</span>':''}${profChips(a)}</div>${p.obsGrade?`<div class="note"><b>Hoje:</b> ${esc(p.obsGrade)}</div>`:''}${a.obs?`<div class="note">${esc(a.obs.split('\n')[0])}</div>`:''}</div>
       <div class="acts">
         <button class="btn sm ${p.chegou?'on':''}" data-act="chegou" data-id="${esc(a.id)}">${p.chegou?'Chegou ✓':'Chegou'}</button>
         <button class="btn sm ${p.saiu?'on':''}" data-act="saiu" data-id="${esc(a.id)}">${p.saiu?'Saiu ✓':'Saiu'}</button>
@@ -699,7 +716,7 @@ function textoHist(a,l){
   return t+'\n\nQualquer dúvida, estou à disposição. Tia Liri';
 }
 let adiado=false;
-function editando(){const el=document.activeElement;return el&&el.closest&&el.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=='checkbox'&&!['busca','buscadia','haluno','filtro','hper','colsel','nfso','nfmes','avulso','col-add','col-dia','finbusca','finfiltro','prova-mat','mat-extra'].includes(el.id)}
+function editando(){const el=document.activeElement;return el&&el.closest&&el.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=='checkbox'&&!['busca','buscadia','haluno','filtro','hper','colsel','nfso','nfmes','avulso','col-add','col-dia','finbusca','finfiltro','prova-mat','mat-extra','gdserv'].includes(el.id)}
 document.addEventListener('focusout',()=>{if(adiado)setTimeout(()=>{if(adiado&&!editando()){adiado=false;render()}},60)});
 function render(force){
   if(!force&&editando()){adiado=true;stats();return}
@@ -1565,8 +1582,91 @@ function viewResumo(){const agoraD=new Date(),hoje=ymd(agoraD),m=hoje.slice(0,7)
   <section class="rcard"><h3>Contas para pagar ${cp.length?`<small>${brl(totCp)}</small>`:''}</h3>${cp.length?`<ul class="rl">${cp.slice(0,8).map(i=>`<li><span>${esc(i.desc||i.cat||'Conta')} <span class="chip">${i.k==='casa'?'Casa':'Escolinha'}</span></span><span><span class="${i.data<hoje?'falta':''}">${esc(quando(i.data))}</span> · <b>${brl(valI(i))}</b></span></li>`).join('')}</ul>${mais(cp,8)}`:'<p class="note">Nada para pagar nos próximos 7 dias.</p>'}<button class="btn sm" data-tab="nf" style="margin-top:8px">Abrir o Financeiro</button></section>
   <section class="rcard"><h3>Aniversários</h3>${an.length?`<ul class="rl">${an.map(x=>`<li><span><b>${esc(x.a.nome)}</b>${x.anos>0&&x.anos<30?` · ${x.anos} anos`:''}</span><span>${x.b===hoje?'hoje':esc(dataBR(x.b).slice(0,5))}</span></li>`).join('')}</ul>`:'<p class="note">Nenhum nas próximas 2 semanas.</p>'}</section>
   <section class="rcard ${dCop===null||dCop>7?'rwarn':''}"><h3>Cópia de segurança</h3><p style="margin:0 0 8px">${dCop===null?'Você ainda não baixou nenhuma cópia.':dCop===0?'Última cópia: hoje.':`Última cópia: há ${dCop} ${dCop===1?'dia':'dias'} (${esc(dataBR(cop.ultima))}).`}${dCop===null||dCop>7?' Baixe uma agora e guarde no computador ou no Google Drive.':''}</p><button class="btn sm pri" data-act="copia">Baixar cópia agora</button></section>
-  </div>`;
+  </div>`+viewGrade();
   return h}
+/* ===== Grade de horário (no Resumo, só a Tia Liri) ===== */
+let gradeDt=ymd(new Date()),gradeVer='dia',gradeServ='',gEd=null;
+const SEMN=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const hm=s=>{if(!/^\d{1,2}:\d{2}/.test(s||''))return null;const[h,m]=s.split(':').map(Number);return h*60+m};
+const ddmm=s=>s?dataBR(s).slice(0,5):'';
+const hFicha=(a,dt)=>((a.horarios||{})[WK[pd(dt).getDay()]])||{};
+function gradeDia(dt){const pres=((diasMap[dt]||{}).presenca)||{};
+  return alunos.filter(a=>{const p=pres[a.id]||{};return !saiu(a,dt)&&(hFicha(a,dt).on||p.avulso||p.trocou)&&(!gradeServ||a.servico===gradeServ)})
+    .map(a=>{const h=hFicha(a,dt),p=pres[a.id]||{};return {a,p,entra:p.hEntra||h.entra||'',sai:p.hSai||h.sai||''}})
+    .sort((x,y)=>(x.entra||'99').localeCompare(y.entra||'99')||x.a.nome.localeCompare(y.a.nome))}
+function noSlot(x,H){const e=hm(x.entra);if(e===null)return false;let s=hm(x.sai);if(s===null||s<=e)s=e+60;return e<(H+1)*60&&s>H*60}
+function gHoras(ls){let a=7,b=17;ls.forEach(x=>{const e=hm(x.entra),s=hm(x.sai);if(e!==null)a=Math.min(a,Math.floor(e/60));if(s!==null)b=Math.max(b,Math.ceil(s/60))});const r=[];for(let H=a;H<b;H++)r.push(H);return r}
+const vem=x=>!x.p.falta&&!x.p.trocou;
+function gChip(x,dt,H){const p=x.p,cls=p.trocou?'gtroc':p.falta?'gfal':p.reposicao?'grep':'';
+  const tag=p.trocou?'trocou'+(p.repPara?' p/ '+ddmm(p.repPara):''):p.falta?'faltou'+(p.repPara?' · repõe '+ddmm(p.repPara):''):p.reposicao?'reposição':'';
+  const pri=H===undefined||Math.floor(hm(x.entra)/60)===H;
+  return `<button type="button" class="gch ${cls}" data-act="gdabrir" data-id="${esc(x.a.id)}" data-date="${dt}" title="${esc(x.a.nome)}: ${esc(x.entra||'?')} às ${esc(x.sai||'?')}"><span class="dot" style="background:${corAluno(x.a.id)}"></span>${esc(curto(x.a))}${pri&&x.entra?` <small>${esc(x.entra)}–${esc(x.sai||'?')}</small>`:''}${tag?` <small class="gtag">${esc(tag)}</small>`:''}${p.obsGrade?' <small class="gtag">obs</small>':''}</button>`}
+function segunda(dt){const d=pd(dt),w=d.getDay();d.setDate(d.getDate()-(w===0?6:w-1));return d}
+function viewGrade(){const hoje=ymd(new Date()),d=pd(gradeDt);
+  const servs=[...new Set(alunos.filter(a=>a.status!=='inativo').map(a=>a.servico).filter(Boolean))].sort();
+  let rot,corpo;
+  if(gradeVer==='semana'){const s0=segunda(gradeDt),ds=[];for(let i=0;i<6;i++){const x=new Date(s0);x.setDate(s0.getDate()+i);ds.push(ymd(x))}
+    const cols=ds.map(dt=>({dt,l:gradeDia(dt)})).filter((c,i)=>i<5||c.l.length);
+    rot=`Semana de ${ddmm(ds[0])} a ${ddmm(ds[4])}`;
+    const hs=gHoras(cols.flatMap(c=>c.l));
+    corpo=`<div class="gscroll"><table class="gweek"><thead><tr><th></th>${cols.map(c=>`<th class="${c.dt===hoje?'ghoje':''}"><button type="button" class="glink" data-act="gddia" data-date="${c.dt}">${SEMN[pd(c.dt).getDay()]}<small>${ddmm(c.dt)}</small></button></th>`).join('')}</tr></thead><tbody>
+      ${hs.map(H=>`<tr><th>${H}h</th>${cols.map(c=>{const l=c.l.filter(x=>noSlot(x,H));return `<td>${l.length?`<small class="gnum">${l.filter(vem).length}</small>`:''}${l.map(x=>gChip(x,c.dt,H)).join('')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }else{const l=gradeDia(gradeDt),hs=gHoras(l),sem=l.filter(x=>hm(x.entra)===null);
+    rot=`${gradeDt===hoje?'Hoje, ':''}${SEMN[d.getDay()]} ${ddmm(gradeDt)}`;
+    corpo=!l.length?`<p class="note">Ninguém marcado para este dia${gradeServ?' neste serviço':''}.</p>`:`<div class="ggrid">${hs.map(H=>{const n=l.filter(x=>noSlot(x,H));return `<div class="grow"><div class="gh">${H}h<small>${n.filter(vem).length} ${n.filter(vem).length===1?'aluno':'alunos'}</small></div><div class="gcel">${n.map(x=>gChip(x,gradeDt,H)).join('')||'<span class="note">ninguém</span>'}</div></div>`}).join('')}
+      ${sem.length?`<div class="grow"><div class="gh">Sem horário</div><div class="gcel">${sem.map(x=>gChip(x,gradeDt)).join('')}</div></div>`:''}</div>`}
+  return `<section class="rcard gbox"><div class="gtop"><h3>Grade de horário</h3><div class="seg"><button type="button" data-act="gdver" data-v="dia" aria-pressed="${gradeVer==='dia'}">Dia</button><button type="button" data-act="gdver" data-v="semana" aria-pressed="${gradeVer==='semana'}">Semana</button></div></div>
+    <div class="gnav"><button class="btn sm" data-act="gdnav" data-n="-1" aria-label="Anterior">‹</button><b>${esc(rot)}</b><button class="btn sm" data-act="gdnav" data-n="1" aria-label="Próximo">›</button>${(gradeVer==='dia'?gradeDt!==hoje:ymd(segunda(gradeDt))!==ymd(segunda(hoje)))?'<button class="btn sm" data-act="gdnav" data-n="0">Hoje</button>':''}
+    <select id="gdserv" aria-label="Serviço"><option value="">Todos os serviços</option>${servs.map(s=>`<option ${s===gradeServ?'selected':''}>${esc(s)}</option>`).join('')}</select>
+    <button class="btn sm pri" data-act="gdnovo">Pôr aluno num dia</button></div>
+    <p class="note" style="margin:0 0 10px">Toque no nome para marcar reposição, falta, troca de dia ou escrever uma observação.</p>${corpo}
+    <div class="leg"><span><span class="gch grep sw">reposição</span></span><span><span class="gch gfal sw">faltou</span></span><span><span class="gch gtroc sw">trocou de dia</span></span></div></section>`}
+
+const GST=[['normal','Normal'],['rep','Reposição'],['falta','Faltou'],['troc','Trocou de dia']];
+function gAbrir(id,dt,novo){gEd={id:id||'',dt,novo:!!novo};gDesenha()}
+function gDesenha(){const {id,dt,novo}=gEd,a=byId(id),p=(((diasMap[dt]||{}).presenca)||{})[id]||{},h=a?hFicha(a,dt):{};
+  const st=novo?'rep':p.trocou?'troc':p.falta?'falta':p.reposicao?'rep':'normal',ops=novo?GST.slice(0,2):GST;
+  const lista=alunos.filter(x=>!saiu(x,dt)).sort((x,y)=>x.nome.localeCompare(y.nome));
+  const d=$('#gradedlg');
+  d.innerHTML=`<div class="dh"><h2>${novo?'Pôr aluno num dia':esc(a?a.nome:'Aluno')}</h2><button class="btn sm" data-act="gdfechar">Fechar</button></div><div class="db">
+    ${novo?`<div class="g" style="margin-top:12px"><label>Aluno<select id="gd-al"><option value="">Escolha…</option>${lista.map(x=>`<option value="${esc(x.id)}" ${x.id===id?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></label><label>Dia<input type="date" id="gd-dt" value="${dt}"></label></div>`
+      :`<p class="note" style="margin:12px 0 0">${SEMN[pd(dt).getDay()]}, ${esc(dataBR(dt))}${h.on?` · na ficha: ${esc(h.entra||'?')} às ${esc(h.sai||'?')}`:' · fora dos dias da ficha'}</p>
+      ${p.repDe?`<p class="msg" style="margin:10px 0 0">Esta aula é a reposição da aula de <b>${esc(dataBR(p.repDe))}</b>.</p>`:''}`}
+    <div class="segw" style="margin-top:14px"><span class="lbl">Esta aula</span><div class="seg" id="gd-st">${ops.map(([k,n])=>`<button type="button" data-act="gdst" data-v="${k}" aria-pressed="${st===k}">${n}</button>`).join('')}</div></div>
+    <div class="horas" style="margin-top:12px"><label>Entrada neste dia<input type="time" id="gd-en" value="${esc(p.hEntra||h.entra||'')}"></label><label>Saída neste dia<input type="time" id="gd-sa" value="${esc(p.hSai||h.sai||'')}"></label></div>
+    ${novo?'':`<fieldset id="gd-rep" ${st==='falta'||st==='troc'?'':'hidden'}><legend id="gd-replg">${st==='troc'?'Para qual dia a aula vai':'Vai repor em (se já souber)'}</legend><div class="horas"><label>Dia<input type="date" id="gd-rdt" value="${esc(p.repPara||'')}"></label><label>Entrada<input type="time" id="gd-ren" value="${esc(p.repPara?((((diasMap[p.repPara]||{}).presenca||{})[id]||{}).hEntra||''):'')}"></label><label>Saída<input type="time" id="gd-rsa" value="${esc(p.repPara?((((diasMap[p.repPara]||{}).presenca||{})[id]||{}).hSai||''):'')}"></label></div><p class="note">A aula aparece sozinha na grade desse dia, marcada como reposição.</p></fieldset>`}
+    <label style="margin-top:12px">Observação<textarea id="gd-obs" rows="3" placeholder="Ex.: faltou porque estava doente, vamos repor na terça às 15h">${esc(p.obsGrade||'')}</textarea></label>
+    <div class="chips" style="margin-top:14px"><button class="btn pri" data-act="gdsalvar">Salvar</button>${!novo&&a?`<button class="btn" data-act="gdficha" data-id="${esc(id)}">Abrir a ficha</button>`:''}</div></div>`;
+  if(!d.open)d.showModal()}
+async function gSalvar(){const d=$('#gradedlg'),v=s=>(d.querySelector(s)||{}).value||'',st=(d.querySelector('#gd-st [aria-pressed=true]')||{}).dataset?.v||'normal';
+  const en=v('#gd-en'),sa=v('#gd-sa'),obs=v('#gd-obs').trim();
+  if(gEd.novo){const id=v('#gd-al'),dt=v('#gd-dt');if(!id||!dt){toast('Escolha o aluno e o dia.');return}
+    const h=hFicha(byId(id),dt);salvarEm(dt,id,{avulso:true,reposicao:st==='rep',falta:false,trocou:false,hEntra:en&&en!==h.entra?en:'',hSai:sa&&sa!==h.sai?sa:'',obsGrade:obs});
+    gradeDt=dt;d.close();toast(st==='rep'?'Reposição marcada.':'Aluno incluído neste dia.');return}
+  const {id,dt}=gEd,a=byId(id),h=hFicha(a,dt),p=(((diasMap[dt]||{}).presenca)||{})[id]||{};
+  const rdt=st==='falta'||st==='troc'?v('#gd-rdt'):'';
+  if(st==='troc'&&!rdt){toast('Escolha para qual dia a aula vai.');return}
+  if(rdt&&rdt===dt){toast('Escolha um dia diferente para repor.');return}
+  const fal=st==='falta'||st==='troc';
+  const c={hEntra:en&&en!==h.entra?en:'',hSai:sa&&sa!==h.sai?sa:'',obsGrade:obs,reposicao:st==='rep',falta:fal,trocou:st==='troc',repPara:rdt};
+  if(fal&&!p.falta)c.chegou='';
+  if(p.repPara&&p.repPara!==rdt){const q=(((diasMap[p.repPara]||{}).presenca)||{})[id]||{};if(q.repDe===dt)salvarEm(p.repPara,id,{avulso:false,reposicao:false,repDe:'',hEntra:'',hSai:''})}
+  if(rdt){const h2=hFicha(a,rdt),ren=v('#gd-ren')||(h2.on?h2.entra:'')||en||h.entra||'',rsa=v('#gd-rsa')||(h2.on?h2.sai:'')||sa||h.sai||'';
+    salvarEm(rdt,id,{avulso:true,reposicao:true,repDe:dt,falta:false,trocou:false,hEntra:ren&&ren!==h2.entra?ren:'',hSai:rsa&&rsa!==h2.sai?rsa:''})}
+  salvarEm(dt,id,c);d.close();toast(rdt?`Salvo. A aula aparece em ${ddmm(rdt)} como reposição.`:'Salvo.')}
+document.addEventListener('change',e=>{if(e.target.id==='gdserv'){gradeServ=e.target.value;render()}
+  if(e.target.id==='gd-al'&&gEd&&gEd.novo){const a=byId(e.target.value),h=a?hFicha(a,($('#gd-dt')||{}).value||gEd.dt):{};if(h.on){$('#gd-en').value=h.entra||'';$('#gd-sa').value=h.sai||''}}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="gd"]');if(!t)return;const a=t.dataset.act;
+  if(a==='gdver'){gradeVer=t.dataset.v;render()}
+  else if(a==='gdnav'){const n=+t.dataset.n,s=gradeVer==='semana'?7:1;if(n===0)gradeDt=ymd(new Date());else{const x=pd(gradeDt);x.setDate(x.getDate()+n*s);if(gradeVer==='dia'&&x.getDay()===0)x.setDate(x.getDate()+n);gradeDt=ymd(x)}render()}
+  else if(a==='gddia'){gradeDt=t.dataset.date;gradeVer='dia';render()}
+  else if(a==='gdabrir')gAbrir(t.dataset.id,t.dataset.date);
+  else if(a==='gdnovo')gAbrir('',gradeDt,true);
+  else if(a==='gdfechar'){$('#gradedlg').close();gEd=null}
+  else if(a==='gdficha'){$('#gradedlg').close();gEd=null;abrir(byId(t.dataset.id))}
+  else if(a==='gdst'){t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));const f=$('#gd-rep');if(f){const v=t.dataset.v;f.hidden=!(v==='falta'||v==='troc');$('#gd-replg').textContent=v==='troc'?'Para qual dia a aula vai':'Vai repor em (se já souber)'}}
+  else if(a==='gdsalvar'){if(!canWrite){toast('Sem permissão para salvar aqui.');return}gSalvar()}});
+
 
 /* ===== Cópia de segurança (tudo num arquivo só) ===== */
 async function baixarCopia(){if(!isAdmin||!db)return;
@@ -1578,7 +1678,7 @@ async function baixarCopia(){if(!isAdmin||!db)return;
   priv.copia={ultima:hoje};render();try{await serial('privado/copia',()=>db.doc('privado/copia').set({ultima:hoje,por:me||''}))}catch(_){}}
 
 /* ===== Ajuda de cada tela ===== */
-const AJ={resumo:['Resumo (sua tela inicial)','Cópia de segurança'],hoje:['Dia: chegada, saída e registro','Como escrever um bom registro (para a revisão da prova)','Busca e ajuda'],
+const AJ={resumo:['Resumo (sua tela inicial)','Grade de horário (reposição, falta e troca)','Cópia de segurança'],hoje:['Dia: chegada, saída e registro','Como escrever um bom registro (para a revisão da prova)','Busca e ajuda'],
   quadro:['Trabalhos e provas','Revisão para a prova','Pré-prova, estudar para a prova e material do dia (para imprimir)'],
   alunos:['Novo aluno e contrato','Trabalhos, fotos e horário escolar','Tabela de preços','Pagamentos','Saída da escolinha','Dar acesso à equipe','Cópia de segurança'],
   historico:['Histórico','Revisão para a prova','Pré-prova, estudar para a prova e material do dia (para imprimir)'],colonia:['Colônia de férias'],nf:['Financeiro (Escolinha e Casa)','Créditos do material de estudo']};
