@@ -1067,7 +1067,7 @@ const contaById=id=>finCfg().contas.find(c=>c.id===id);
 function contaAgenda(forma){const cs=contasDe('escolinha');return ((forma||'').toLowerCase()==='dinheiro'&&cs.find(c=>c.tipo==='Dinheiro'))||cs.find(c=>c.tipo==='Conta bancária')||cs[0]}
 function autoAgenda(m){
   const r=[];Object.entries(priv).forEach(([id,pv])=>{const a=byId(id);if(!a||!pv||!pv.pagamentos)return;
-    pv.pagamentos.forEach((p,i)=>{if(p.antigo||!(p.data||'').startsWith(m)||!num(p.valor))return;const c=contaAgenda(p.forma);
+    pv.pagamentos.forEach((p,i)=>{if(p.antigo||p.semCaixa||!(p.data||'').startsWith(m)||!num(p.valor))return;const c=contaAgenda(p.forma);
       const cs=catServ(a,p);r.push({id:'ag-'+id+'-'+i,auto:true,alunoId:id,tipo:'receita',carteira:'escolinha',desc:tipoDe(p)+' · '+a.nome,valor:p.valor,data:p.data,cat:cs[0],sub:cs[1],conta:c&&c.id,pago:true,forma:p.forma||''})})});
   return r;
 }
