@@ -397,13 +397,13 @@ details.sec[open]{padding-bottom:14px}
 <details><summary>Dar acesso à equipe</summary><ol><li>No site do Supabase, abra o projeto e vá em <b>Authentication → Users → Add user → Create new user</b>.</li><li>Coloque o e-mail da professora e uma senha provisória, e marque <b>Auto Confirm User</b>.</li><li>Mande o link da agenda, o e-mail e a senha para ela. No primeiro acesso, a agenda pergunta o nome dela.</li></ol><p>A equipe não vê CPF, endereço, contrato nem pagamentos. Para tirar o acesso de alguém, apague o usuário na mesma tela do Supabase.</p></details>
 <details><summary>Categorias só da Casa ou só da Escolinha</summary><p>Em Financeiro, escolha <b>Casa</b> ou <b>Escolinha</b> e abra <b>Categorias</b>. Cada categoria mostra quantos lançamentos tem naquela carteira (ou “não usada aqui”). <b>Só na Casa</b> (ou <b>Só na Escolinha</b>) tira a categoria desta carteira e deixa só na outra. <b>Tirar daqui</b> só tira desta carteira. Os lançamentos antigos não mudam.</p></details>
 <details><summary>Financeiro (Escolinha e Casa)</summary><p>A aba <b>Financeiro</b> só aparece para você. No topo, escolha <b>Escolinha</b> ou <b>Casa</b> e o mês.</p><ol>
-<li><b>Visão geral</b>: saldo das contas, <b>recebido no mês</b> (só o que já entrou), <b>a receber no mês</b> (receitas lançadas que ainda não foram marcadas como recebidas e, na Escolinha, as mensalidades em aberto daquele mês), despesas, resultado e o previsto para o fim do mês. Mostra o que falta pagar e receber e para onde foi o dinheiro.</li>
+<li><b>Visão geral</b>: saldo das contas, <b>recebido no mês</b> (só o que já entrou), <b>a receber no mês</b> (receitas lançadas que ainda não foram marcadas como recebidas e, na Escolinha, as mensalidades em aberto daquele mês), despesas, resultado e o previsto para o fim do mês. Mostra o que falta pagar e receber e para onde foi o dinheiro. Os <b>investimentos</b> ficam no fim da página, separados, e não entram no saldo: o valor só aparece quando você toca em <b>Ver valor</b>.</li>
 <li><b>Lançamentos</b>: lance despesas, receitas e transferências (por exemplo, o pró-labore da Escolinha para a Casa, ou o pagamento da fatura). Pode repetir todo mês (conta fixa) ou parcelar. Toque em <b>Paguei</b> ou <b>Recebi</b> quando acontecer.</li>
 <li>Os pagamentos lançados nas fichas dos alunos entram sozinhos como receita da Escolinha. Em dinheiro, vão para o Caixa; o resto, para a conta da escolinha.</li>
 <li><b>Categorias de receita da Escolinha</b>: Reforço escolar (mensalidade ou aula avulsa), Hotelzinho (mensalidade ou diária avulsa), Colônia de férias, Almoço e Outras receitas. O app escolhe sozinho pelo tipo do pagamento: “Aula extra” na ficha entra como Reforço escolar · Aula avulsa, mesmo para criança da colônia ou do hotelzinho.</li>
 <li><b>Receita de um aluno</b>: em <b>+ Receita</b> na Escolinha, escolha o aluno. Escolha a que se refere (mensalidade, diária, almoço…) e, se for mensalidade, o mês. O valor vai direto para a ficha dele, em Pagamentos, e conta nos meses pagos.</li>
 <li><b>Descrição e categoria</b>: o app lembra o que você já lançou. Ao escrever uma descrição que já usou (ex.: “banana, ovo”), ele sugere a lista e já escolhe a mesma categoria (ex.: Feira). Se as palavras forem parecidas, ele escolhe a categoria que mais combinou. Se não quiser, é só trocar. Para criar uma categoria na hora, escolha <b>+ Nova categoria…</b> na lista.</li>
-<li><b>Contas</b>: banco, dinheiro, cartão e poupança, com o saldo de cada uma. No cartão aparece a fatura do mês e o botão para pagar.</li>
+<li><b>Contas</b>: banco, dinheiro, cartão, poupança e investimento, com o saldo de cada uma. No cartão aparece a fatura do mês e o botão para pagar. Para separar a conta de investimento, mude o <b>Tipo</b> dela para <b>Investimento</b> (conta com “investimento” no nome já fica separada sozinha). Ela vai para o fim, com o valor escondido até você tocar em <b>Ver valor</b>.</li>
 <li><b>Importar do Dindin</b>: no Dindin, faça a cópia de segurança (planilha .xlsx). No Financeiro, toque em <b>Importar do Dindin</b> e escolha a planilha. O app traz os lançamentos de 2026 da Escolinha (usuário Tia Liri) e da Casa e liga cada recebimento da escolinha a um aluno, pelo nome do aluno ou do responsável. Antes de lançar, você confere: para onde vai cada conta, as categorias, os recebimentos <b>Para conferir</b> e <b>Sem aluno</b>, e a lista de mensalidades que ficam em aberto. Ao trocar o aluno de um nome, os outros recebimentos com o mesmo nome mudam juntos. O que já estava lançado fica de fora, e importar de novo não duplica.</li>
 <li><b>Importar fatura</b>: em Cartões, toque em <b>Importar fatura (PDF)</b> e escolha o PDF do banco. O app lê as compras e as parceladas; você confere, troca o nome (ex.: “Amazon” → o que comprou) e a categoria, e lança. Depois dá para editar qualquer compra tocando nela.</li>
 <li><b>Orçamento</b>: um limite por categoria; a barra fica rosa quando passa.</li>
@@ -1058,13 +1058,14 @@ document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest(
 
 /* ===== Financeiro completo: carteiras Escolinha e Casa ===== */
 const CARTEIRAS=[['escolinha','Escolinha'],['casa','Casa']];
-const TIPOS_CONTA=['Conta bancária','Dinheiro','Cartão de crédito','Poupança'];
+const TIPOS_CONTA=['Conta bancária','Dinheiro','Cartão de crédito','Poupança','Investimento'];
+const ehInvest=c=>c.tipo==='Investimento'||/invest/i.test(c.nome||'');
 const FORMAS=['Pix','Dinheiro','Boleto','Cartão de crédito','Cartão de débito','Transferência'];
 const CATS_PADRAO={
   escolinha:{d:['Aluguel','Equipe','Plano de saúde','Lanche','Mercado','Almoço','Contas (luz, água, internet, telefone)','Contabilidade','Impostos','Cartão de crédito'],r:['Reforço escolar','Hotelzinho','Colônia de férias','Almoço','Outras receitas'],sub:{'Reforço escolar':['Mensalidade','Aula avulsa'],'Hotelzinho':['Mensalidade','Diária avulsa']}},
   casa:{d:['Moradia','Mercado','Contas da casa','Cartão de crédito','Transporte','Saúde','Crianças','Educação','Lazer','Roupas','Outros'],r:['Salário','Pró-labore da escolinha','Outras receitas']}
 };
-let carteira='escolinha',finVer='geral',finF=null,finBusca='',finFiltro='',finCfgLocal=null;
+let carteira='escolinha',finVer='geral',finVerInv=false,finF=null,finBusca='',finFiltro='',finCfgLocal=null;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const mesesAte=(m,n)=>{const[y,mo]=m.split('-').map(Number);return Array.from({length:n},(_,i)=>{const d=new Date(y,mo-1-(n-1-i),1);return `${d.getFullYear()}-${p2(d.getMonth()+1)}`})};
 const somaMes=(m,k)=>{const[y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+k,1);return `${d.getFullYear()}-${p2(d.getMonth()+1)}`};
@@ -1136,7 +1137,7 @@ function viewFin(){
   if(finVer==='rel')return h+finRel(k,m);
   if(finVer==='cats')return h+finCats(k);
   if(finVer==='cartoes')return h+finCartoes(k,m);
-  const t=totais(m,k),cs=contasDe(k),saldo=cs.filter(c=>c.tipo!=='Cartão de crédito').reduce((s,c)=>s+saldoConta(c),0);
+  const t=totais(m,k),cs=contasDe(k),saldo=cs.filter(c=>c.tipo!=='Cartão de crédito'&&!ehInvest(c)).reduce((s,c)=>s+saldoConta(c),0);
   const fim=`${m}-31`,prev=saldo+doMes(m,k).filter(i=>!i.pago&&i.carteira===k&&i.data<=fim).reduce((s,i)=>s+(i.tipo==='receita'?valI(i):i.tipo==='despesa'?-valI(i):0),0);
   h+=`<div class="resumo"><div><b>${brl(saldo)}</b><span>saldo nas contas hoje</span></div><div><b class="ok">${brl(t.recPago)}</b><span>recebido no mês</span></div>${(()=>{const ab=k==='escolinha'?aReceber().filter(x=>x.m===m):[],v=t.recPend+ab.reduce((s,x)=>s+(x.valor||0),0);return `<div><b>${brl(v)}</b><span>a receber no mês${ab.length?` (${ab.length} ${ab.length===1?'mensalidade em aberto':'mensalidades em aberto'})`:''}</span></div>`})()}<div><b class="falta">${brl(t.des)}</b><span>despesas do mês</span></div><div><b class="${t.rec-t.des<0?'falta':'ok'}">${brl(t.rec-t.des)}</b><span>resultado do mês</span></div><div><b>${brl(prev)}</b><span>previsto no fim do mês</span></div>${jurosMes(m,k)?`<div><b class="falta">${brl(jurosMes(m,k))}</b><span>juros e multas do mês</span></div>`:''}</div>`;
   h+=`<div class="bar"><button class="btn pri" data-act="finnovo" data-t="despesa">+ Despesa</button><button class="btn" data-act="finnovo" data-t="receita">+ Receita</button><button class="btn" data-act="finnovo" data-t="transf">⇄ Transferência</button></div>`;
@@ -1150,7 +1151,8 @@ function viewFin(){
   if(cards.length)h+=`<h3 class="sub3" style="margin:6px 0">Faturas dos cartões</h3><div class="tipos">${cards.map(c=>{const f=fatura(c,m),pg=fatPaga(c,m);return `<button class="tipob" data-act="fincard" data-id="${esc(c.id)}"><small>${esc(c.nome)}${c.vence?' · vence dia '+esc(c.vence):''}</small><b style="color:${pg?'var(--ok)':'var(--pink)'}">${brl(f.tot)}</b><small>${pg?'paga ✓':f.l.length+' compras · toque para abrir'}</small></button>`}).join('')}</div>`;
   if(porSub(m,k,'receita').length)h+=`<h3 class="sub3" style="margin:6px 0">De onde veio o dinheiro</h3>${blocoCats(m,k,'receita',false)}`;
   h+=`<div class="fin2"><section><h3 class="sub3">Para onde foi o dinheiro</h3>${pc.length?pc.map(([c,v])=>`<div class="fcat"><span>${esc(c)}</span>${barra(v,orc[c]?num(orc[c]):mx,orc[c]&&v>num(orc[c])?'var(--pink)':'')}<b>${brl(v)}</b></div>`).join(''):'<p class="note">Sem despesas neste mês.</p>'}</section>
-  <section><h3 class="sub3">Contas</h3>${cs.map(c=>{const s=saldoConta(c);return `<div class="fcat"><span>${esc(c.nome)}</span><span class="chip">${esc(c.tipo)}</span><b class="${s<0?'falta':''}">${brl(s)}</b></div>`}).join('')}</section></div>`;
+  <section><h3 class="sub3">Contas</h3>${cs.filter(c=>!ehInvest(c)).map(c=>{const s=saldoConta(c);return `<div class="fcat"><span>${esc(c.nome)}</span><span class="chip">${esc(c.tipo)}</span><b class="${s<0?'falta':''}">${brl(s)}</b></div>`}).join('')}</section></div>`;
+  h+=blocoInvest(cs);
   return h;
 }
 function linhaFin(i,m,curta){
@@ -1260,15 +1262,23 @@ function finCartoes(k,m){
   h+=`<div class="msg"><b>Novo cartão na ${k==='casa'?'Casa':'Escolinha'}</b><div class="add" style="margin-top:8px;flex-wrap:wrap"><input id="ncc-n" placeholder="Nome do cartão" style="max-width:220px"><input id="ncc-f" placeholder="Fecha dia" inputmode="numeric" style="max-width:110px"><input id="ncc-v" placeholder="Vence dia" inputmode="numeric" style="max-width:110px"><button class="btn sm pri" data-act="finaddcard">Adicionar</button></div></div>`;
   return h;
 }
+function blocoInvest(cs){const iv=cs.filter(ehInvest);if(!iv.length)return '';const tot=iv.reduce((s,c)=>s+saldoConta(c),0);
+  return `<section class="msg" style="margin-top:18px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span style="flex:1;min-width:200px"><b>Investimentos</b><br><span class="note">Fica separado do dinheiro da casa e não entra no saldo lá em cima.</span></span><button class="btn sm" data-act="fininv">${finVerInv?'Esconder valor':'Ver valor'}</button></div>
+  ${finVerInv?`${iv.map(c=>{const s=saldoConta(c);return `<div class="fcat" style="margin-top:8px"><span>${esc(c.nome)}</span><span class="chip">${esc(c.tipo)}</span><b class="${s<0?'falta':''}">${brl(s)}</b></div>`}).join('')}${iv.length>1?`<div class="fcat"><span><b>Total investido</b></span><span></span><b>${brl(tot)}</b></div>`:''}`:`<p class="note" style="margin:8px 0 0">${iv.length===1?'1 conta':iv.length+' contas'} de investimento · R$ •••••</p>`}</section>`}
 function finContas(k,m){
-  const cs=contasDe(k);
+  const todas=contasDe(k),cs=todas.filter(c=>!ehInvest(c)),iv=todas.filter(ehInvest);
   let h=`<div class="cards">${cs.map(c=>{const s=saldoConta(c),fat=c.tipo==='Cartão de crédito'?doMes(m,k).filter(i=>i.tipo==='despesa'&&i.conta===c.id).reduce((a,i)=>a+valI(i),0):0;
     return `<div class="card" style="cursor:default"><b>${esc(c.nome)}</b><div class="chips"><span class="chip">${esc(c.tipo)}</span></div>
     <p style="margin:8px 0 0;font-size:24px;font-weight:900" class="${s<0?'falta':''}">${brl(s)}</p><span class="note">${c.tipo==='Cartão de crédito'?`Fatura de ${MES[+m.slice(5)-1]}: <b>${brl(fat)}</b>`:'saldo hoje'}</span>
-    <div class="g" style="margin-top:10px"><label>Nome<input data-cc="${c.id}" data-k="nome" value="${esc(c.nome)}"></label><label>Saldo inicial (R$)<input data-cc="${c.id}" data-k="saldoInicial" inputmode="decimal" value="${esc(c.saldoInicial||'0')}"></label></div>
+    <div class="g" style="margin-top:10px"><label>Nome<input data-cc="${c.id}" data-k="nome" value="${esc(c.nome)}"></label><label>Saldo inicial (R$)<input data-cc="${c.id}" data-k="saldoInicial" inputmode="decimal" value="${esc(c.saldoInicial||'0')}"></label><label>Tipo<select data-cc="${c.id}" data-k="tipo">${TIPOS_CONTA.map(t=>`<option ${c.tipo===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <div class="chips" style="margin-top:8px">${c.tipo==='Cartão de crédito'?`<button class="btn sm pri" data-act="finfatura" data-id="${c.id}" data-v="${fat}">Pagar fatura</button>`:''}<button class="btn sm" data-act="finrmconta" data-id="${c.id}">Remover conta</button></div></div>`}).join('')}</div>`;
-  h+=`<div class="msg" style="margin-top:14px"><b>Nova conta na ${k==='casa'?'Casa':'Escolinha'}</b><div class="add" style="margin-top:8px;flex-wrap:wrap"><input id="nc-n" placeholder="Ex.: Nubank, Caixa, Poupança" style="max-width:240px"><select id="nc-t" style="max-width:200px">${TIPOS_CONTA.map(t=>`<option>${t}</option>`).join('')}</select><input id="nc-s" placeholder="Saldo de hoje (R$)" inputmode="decimal" style="max-width:180px"><button class="btn sm pri" data-act="finaddconta">Adicionar</button></div>
-  <p class="note" style="margin:8px 0 0">O saldo inicial é quanto tinha na conta antes do primeiro lançamento. No cartão, deixe 0.</p></div>`;
+  if(iv.length)h+=`<h3 class="sub3" style="margin:22px 0 8px">Investimentos</h3><p class="note" style="margin:0 0 8px">Ficam separados do dinheiro da casa. O valor só aparece quando você toca em <b>Ver valor</b>.</p><div class="chips" style="margin-bottom:10px"><button class="btn sm" data-act="fininv">${finVerInv?'Esconder valor':'Ver valor'}</button></div><div class="cards">${iv.map(c=>{const s=saldoConta(c);
+    return `<div class="card" style="cursor:default"><b>${esc(c.nome)}</b><div class="chips"><span class="chip">${esc(c.tipo)}</span></div>
+    <p style="margin:8px 0 0;font-size:24px;font-weight:900" class="${finVerInv&&s<0?'falta':''}">${finVerInv?brl(s):'R$ •••••'}</p><span class="note">saldo hoje</span>
+    ${finVerInv?`<div class="g" style="margin-top:10px"><label>Nome<input data-cc="${c.id}" data-k="nome" value="${esc(c.nome)}"></label><label>Saldo inicial (R$)<input data-cc="${c.id}" data-k="saldoInicial" inputmode="decimal" value="${esc(c.saldoInicial||'0')}"></label><label>Tipo<select data-cc="${c.id}" data-k="tipo">${TIPOS_CONTA.map(t=>`<option ${c.tipo===t?'selected':''}>${t}</option>`).join('')}</select></label></div>`:''}
+    <div class="chips" style="margin-top:8px"><button class="btn sm" data-act="finrmconta" data-id="${c.id}">Remover conta</button></div></div>`}).join('')}</div>`;
+  h+=`<div class="msg" style="margin-top:14px"><b>Nova conta na ${k==='casa'?'Casa':'Escolinha'}</b><div class="add" style="margin-top:8px;flex-wrap:wrap"><input id="nc-n" placeholder="Ex.: Nubank, Caixa, Investimento" style="max-width:240px"><select id="nc-t" style="max-width:200px">${TIPOS_CONTA.map(t=>`<option>${t}</option>`).join('')}</select><input id="nc-s" placeholder="Saldo de hoje (R$)" inputmode="decimal" style="max-width:180px"><button class="btn sm pri" data-act="finaddconta">Adicionar</button></div>
+  <p class="note" style="margin:8px 0 0">O saldo inicial é quanto tinha na conta antes do primeiro lançamento. No cartão, deixe 0. Conta de investimento: escolha o tipo <b>Investimento</b>.</p></div>`;
   return h;
 }
 function finOrc(k,m){
@@ -1344,6 +1354,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='findel')finDel(id,m);
   else if(a==='finedit'){const i=acharItem(id,m);if(!i)return;finF={...i,mes:m,rep:'nao',catManual:true};if(finVer!=='lanc'&&finVer!=='cartoes')finVer='lanc';render(true);const e=$('#ff-desc');if(e)e.scrollIntoView({block:'center'})}
   else if(a==='finencerrar'){const cfg=JSON.parse(JSON.stringify(finCfg()));const r=cfg.recorrentes.find(r=>r.id===finF.recId);if(r){r.fim=somaMes((finF.data||nfMes).slice(0,7),-1);finF=null;await salvarCfg(cfg);toast('Não repete mais a partir deste mês.')}}
+  else if(a==='fininv'){finVerInv=!finVerInv;render();return}
   else if(a==='finaddconta'){const n=$('#nc-n').value.trim();if(!n){toast('Dê um nome para a conta.');return}const cfg=JSON.parse(JSON.stringify(finCfg()));cfg.contas.push({id:uid(),carteira,nome:n,tipo:$('#nc-t').value,saldoInicial:$('#nc-s').value.trim()||'0'});await salvarCfg(cfg)}
   else if(a==='finrmconta'){const usada=todosReais().some(i=>i.conta===id||i.contaDest===id);if(usada){toast('Essa conta tem lançamentos. Apague ou mude os lançamentos antes.');return}const cfg=JSON.parse(JSON.stringify(finCfg()));cfg.contas=cfg.contas.filter(c=>c.id!==id);await salvarCfg(cfg)}
   else if(a==='finfatura'){novoFin('transf');const b=contasDe(carteira).find(c=>c.tipo==='Conta bancária');finF.conta=b?b.id:finF.conta;finF.contaDest=id;finF.valor=String(+v||'').replace('.',',');finF.desc='Pagamento da fatura do cartão';finVer='lanc';render(true)}
