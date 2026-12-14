@@ -401,7 +401,7 @@ details.sec[open]{padding-bottom:14px}
 <details><summary>Categorias só da Casa ou só da Escolinha</summary><p>Em Financeiro, escolha <b>Casa</b> ou <b>Escolinha</b> e abra <b>Categorias</b>. Cada categoria mostra quantos lançamentos tem naquela carteira (ou “não usada aqui”). <b>Só na Casa</b> (ou <b>Só na Escolinha</b>) tira a categoria desta carteira e deixa só na outra. <b>Tirar daqui</b> só tira desta carteira. Os lançamentos antigos não mudam.</p></details>
 <details><summary>Financeiro (Escolinha e Casa)</summary><p>A aba <b>Financeiro</b> só aparece para você. No topo, escolha <b>Escolinha</b> ou <b>Casa</b> e o mês.</p><ol>
 <li><b>Visão geral</b>: saldo das contas, <b>recebido no mês</b> (só o que já entrou), <b>a receber no mês</b> (receitas lançadas que ainda não foram marcadas como recebidas e, na Escolinha, as mensalidades em aberto daquele mês), despesas, resultado e o previsto para o fim do mês. Mostra o que falta pagar e receber e para onde foi o dinheiro. Os <b>investimentos</b> ficam no fim da página, separados, e não entram no saldo: o valor só aparece quando você toca em <b>Ver valor</b>.</li>
-<li><b>Lançamentos</b>: lance despesas, receitas e transferências (por exemplo, o pró-labore da Escolinha para a Casa, ou o pagamento da fatura). Pode repetir todo mês (conta fixa) ou parcelar. Toque em <b>Paguei</b> ou <b>Recebi</b> quando acontecer. A lista começa pelo dia mais recente e vai descendo até o dia 1º. As compras do cartão não aparecem aqui, só o pagamento da fatura; elas ficam em <b>Cartões</b> (aparecem aqui só quando você busca ou escolhe uma categoria).</li>
+<li><b>Lançamentos</b>: lance despesas, receitas e transferências (por exemplo, o pró-labore da Escolinha para a Casa, ou o pagamento da fatura). Pode repetir todo mês (conta fixa) ou parcelar. Toque em <b>Paguei</b> ou <b>Recebi</b> quando acontecer. A lista começa pelo dia mais recente e vai descendo até o dia 1º. Cada fatura de cartão aparece numa linha só, com o total e se está paga. Toque nela para abrir a fatura toda (com o pagamento e todas as compras) e toque de novo para fechar. Quando você busca ou escolhe uma categoria, as compras do cartão aparecem soltas na lista.</li>
 <li>Os pagamentos lançados nas fichas dos alunos entram sozinhos como receita da Escolinha. Em dinheiro, vão para o Caixa; o resto, para a conta da escolinha.</li>
 <li><b>Categorias de receita da Escolinha</b>: Reforço escolar (mensalidade ou aula avulsa), Hotelzinho (mensalidade ou diária avulsa), Colônia de férias, Almoço e Outras receitas. O app escolhe sozinho pelo tipo do pagamento: “Aula extra” na ficha entra como Reforço escolar · Aula avulsa, mesmo para criança da colônia ou do hotelzinho.</li>
 <li><b>Receita de um aluno</b>: em <b>+ Receita</b> na Escolinha, escolha o aluno. Escolha a que se refere (mensalidade, diária, almoço…) e, se for mensalidade, o mês. O valor vai direto para a ficha dele, em Pagamentos, e conta nos meses pagos.</li>
@@ -1175,7 +1175,16 @@ function finLanc(k,m){
   if(finFiltro)l=l.filter(i=>finFiltro==='pend'?!i.pago:finFiltro==='receita'||finFiltro==='despesa'||finFiltro==='transf'?i.tipo===finFiltro:i.cat===finFiltro);
   if(q)l=l.filter(i=>(i.desc||'').toLowerCase().includes(q)||catNome(i).toLowerCase().includes(q));
   const ehCat=finFiltro&&!['pend','receita','despesa','transf'].includes(finFiltro);
-  if(!q&&!ehCat)l=l.filter(i=>!(i.tipo==='despesa'&&(contaById(i.conta)||{}).tipo==='Cartão de crédito'));
+  let fats=[];
+  if(!q&&!ehCat){
+    // compras do cartão viram uma linha só por fatura; tocando nela, abre a fatura toda
+    l=l.filter(i=>!(i.tipo==='despesa'&&(contaById(i.conta)||{}).tipo==='Cartão de crédito'));
+    if(!finFiltro||finFiltro==='despesa'||finFiltro==='pend')fats=contasDe(k).filter(c=>c.tipo==='Cartão de crédito').map(c=>{const f=fatura(c,m),pg=fatPaga(c,m);
+      const pag=l.find(i=>i.tipo==='transf'&&i.contaDest===c.id&&i.fatMes===m);
+      return {fatRow:true,c,f,pg,pag,data:pag?pag.data:`${m}-${p2(Math.min(28,+c.vence||28))}`}}).filter(x=>x.f.l.length&&(finFiltro!=='pend'||!x.pg));
+    const pags=fats.map(x=>x.pag).filter(Boolean);l=l.filter(i=>!pags.includes(i));
+    l=[...l,...fats].sort((a,b)=>b.data.localeCompare(a.data));
+  }
   const cats=[...finCfg().categorias[k].d,...finCfg().categorias[k].r];
   let h=`<div class="bar"><button class="btn pri" data-act="finnovo" data-t="despesa">+ Despesa</button><button class="btn" data-act="finnovo" data-t="receita">+ Receita</button><button class="btn" data-act="finnovo" data-t="transf">⇄ Transferência</button></div>`;
   if(finF)h+=finForm();
@@ -1184,9 +1193,16 @@ function finLanc(k,m){
   h+=`<div class="bar"><input id="finbusca" type="search" placeholder="Procurar lançamento" value="${esc(finBusca)}" style="max-width:260px"><select id="finfiltro" style="max-width:240px"><option value="">Tudo</option><option value="despesa" ${finFiltro==='despesa'?'selected':''}>Só despesas</option><option value="receita" ${finFiltro==='receita'?'selected':''}>Só receitas</option><option value="transf" ${finFiltro==='transf'?'selected':''}>Só transferências</option><option value="pend" ${finFiltro==='pend'?'selected':''}>Só pendentes</option>${cats.map(c=>`<option ${finFiltro===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`;
   const ant=somaMes(m,-1),fixasAnt=finCfg().recorrentes.length;
   if(!l.length)return h+`<div class="empty"><b>Nenhum lançamento em ${nomeMes(m)}</b>Use os botões acima para lançar. As mensalidades da agenda entram sozinhas na Escolinha.</div>`;
-  const t=l.reduce((s,i)=>s+(i.tipo==='receita'?valI(i):i.tipo==='despesa'?-valI(i):0),0);
-  return h+l.map(i=>linhaFin(i,m)).join('')+`<p class="note" style="margin-top:10px">${l.length} lançamentos · saldo da lista: <b>${brl(t)}</b></p>`;
+  const t=l.reduce((s,i)=>s+(i.fatRow?-i.f.tot:i.tipo==='receita'?valI(i):i.tipo==='despesa'?-valI(i):0),0);
+  return h+l.map(i=>i.fatRow?linhaFat(i,m):linhaFin(i,m)).join('')+`<p class="note" style="margin-top:10px">${l.length} lançamentos · saldo da lista: <b>${brl(t)}</b></p>`;
 }
+let finFatAb=new Set();
+function linhaFat(x,m){const ab=finFatAb.has(x.c.id);
+  return `<div class="frow ${x.pg?'':'pend'}" data-act="finfatlanc" data-id="${esc(x.c.id)}" style="cursor:pointer" title="${ab?'Fechar':'Abrir'} a fatura">
+    <span class="fd">${esc(x.data.slice(8,10))}/${esc(x.data.slice(5,7))}</span>
+    <span class="fdesc"><span class="chip cat">Cartão de crédito</span> <b>Fatura ${esc(x.c.nome)}</b> ${x.pg?'<span class="chip ok">paga ✓</span>':'<span class="chip warn">em aberto</span>'}<br><small>${x.f.l.length} ${x.f.l.length===1?'compra':'compras'} · ${ab?'toque para fechar':'toque para ver a fatura toda'}</small></span>
+    <b class="fv falta">−${brl(x.f.tot)}</b><span class="facts"><button class="btn sm" aria-label="${ab?'Fechar':'Abrir'} a fatura">${ab?'▲':'▼'}</button></span></div>
+  ${ab?`<div style="margin:0 0 10px 18px;padding-left:10px;border-left:3px solid var(--line,#ddd)">${x.pag?linhaFin(x.pag,m):''}${x.f.l.map(i=>linhaFin(i,(i.data||'').slice(0,7)||m)).join('')}</div>`:''}`}
 function finForm(){
   const f=finF,cfg=finCfg(),k=carteira,cats=f.tipo==='receita'?cfg.categorias[k].r:cfg.categorias[k].d,cs=contasDe(k);
   const outras=cfg.contas.filter(c=>c.id!==f.conta);
@@ -1346,6 +1362,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='finver'){finVer=v;render()}
   else if(a==='fincatf'){finFiltro=finFiltro===v?'':v;render()}
   else if(a==='finpdf')gerarPDF(carteira,nfMes);
+  else if(a==='finfatlanc'){finFatAb.has(id)?finFatAb.delete(id):finFatAb.add(id);render()}
   else if(a==='fincard'){finCard=id;finVer='cartoes';finF=null;render()}
   else if(a==='fincompra'){novoFin('despesa');finF.conta=id;finF.forma='Cartão de crédito';finF.pago=true;render(true);const e=$('#ff-desc');if(e){e.scrollIntoView({block:'center'});e.focus()}}
   else if(a==='finpagfat'){const c=contaById(id);novoFin('transf');const b=contasDe(carteira).find(x=>x.tipo==='Conta bancária');finF.conta=b?b.id:finF.conta;finF.contaDest=id;finF.valor=String(Math.round((+v||0)*100)/100).replace('.',',');finF.desc='Fatura '+(c?c.nome:'do cartão')+' · '+nomeMes(nfMes);finF.fatMes=nfMes;if(c&&c.vence)finF.data=`${nfMes}-${p2(Math.min(28,+c.vence))}`;finF.pago=true;render(true)}
