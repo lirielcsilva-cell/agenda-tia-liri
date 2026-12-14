@@ -9,5 +9,7 @@
   {"id": "2026-12-14-casa-caixa-saldo", "tipo": "saldo", "carteira": "casa", "nomes": ["caixa"], "valor": "697,94", "resumo": "Caixa da Casa acertado para R$ 697,94"},
   {"id": "2026-12-14-casa-cartoes-novos", "tipo": "trocarCartoes", "carteira": "casa", "trocas": [{"antigo": ["nubank", "jonathan"], "novo": {"id": "casa-cartao-jonathan", "nome": "Cartão do Jonathan"}}, {"antigo": ["nubank", "liriel"], "novo": {"id": "casa-cartao-liriel", "nome": "Cartão da Liriel"}}], "resumo": "Cartões Nubank trocados por Cartão do Jonathan e Cartão da Liriel, zerados"},
   {"id": "2026-12-14-casa-limpar-fatura-nubank", "tipo": "limparFaturaAntiga", "carteira": "casa", "resumo": "Fatura antiga do Nubank zerada", "desde": "2026-12-13T00:00:00-03:00"},
-  {"id": "2026-12-14-casa-amazon-compra-online", "tipo": "categoria", "carteira": "casa", "cat": "Compra online", "palavras": ["amazon", "amzn"], "resumo": "Compras da Amazon em Compra online"}
+  {"id": "2026-12-14-casa-amazon-compra-online", "tipo": "categoria", "carteira": "casa", "cat": "Compra online", "palavras": ["amazon", "amzn"], "resumo": "Compras da Amazon em Compra online"},
+  {"id": "2026-12-14-casa-tirar-nukank-jonathan", "tipo": "trocarCartoes", "carteira": "casa", "trocas": [{"antigo": ["jonathan"], "novo": {"id": "casa-cartao-jonathan", "nome": "Cartão do Jonathan"}}], "resumo": "Cartão antigo do Jonathan removido"},
+  {"id": "2026-12-14-casa-limpar-fatura-nukank", "tipo": "limparFaturaAntiga", "carteira": "casa", "desde": "2026-12-13T00:00:00-03:00", "resumo": "Fatura antiga do Jonathan zerada"}
 ]
