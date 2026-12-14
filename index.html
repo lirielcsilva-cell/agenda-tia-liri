@@ -2104,6 +2104,16 @@ async function aplicarLancamentos(){
         if(ach.length!==1)throw 'conta';
         const c=ach[0],dif=num(o.valor)-saldoConta(c);
         c.saldoInicial=brlN(Math.round((num(c.saldoInicial)+dif)*100)/100);await salvarCfg(cfg);
+      }else if(o.tipo==='trocarCartoes'){
+        // tira os cartões antigos e cria cartões novos zerados; os lançamentos antigos ficam como estão
+        const cfg=JSON.parse(JSON.stringify(finCfg()));
+        for(const t of (o.trocas||[])){
+          const velhos=cfg.contas.filter(c=>c.carteira===o.carteira&&c.tipo==='Cartão de crédito'&&c.id!==t.novo.id&&(t.antigo||[]).every(n=>nzNome(c.nome).includes(nzNome(n))));
+          const base=velhos[0]||{};
+          cfg.contas=cfg.contas.filter(c=>!velhos.includes(c));
+          if(!cfg.contas.some(c=>c.id===t.novo.id))cfg.contas.push({id:t.novo.id,carteira:o.carteira,nome:t.novo.nome,tipo:'Cartão de crédito',saldoInicial:'0',fecha:base.fecha||'',vence:base.vence||''});
+        }
+        await salvarCfg(cfg);
       }else if(o.tipo==='receita'){
         const it=o.item,m=it.data.slice(0,7);
         const pular=o.pularSeMensalidadeEmAberto&&a&&a.status!=='inativo'&&emAberto((priv[a.id]||{}).contrato||{},(priv[a.id]||{}).pagamentos).includes(m);
