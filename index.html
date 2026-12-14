@@ -2157,6 +2157,15 @@ async function aplicarLancamentos(){
           if(!cfg.contas.some(c=>c.id===t.novo.id))cfg.contas.push({id:t.novo.id,carteira:o.carteira,nome:t.novo.nome,tipo:'Cartão de crédito',saldoInicial:'0',fecha:base.fecha||'',vence:base.vence||''});
         }
         await salvarCfg(cfg);
+      }else if(o.tipo==='tirarRepetido'){
+        // recebimento do aluno lançado duas vezes no mês: deixa só um contando no saldo
+        if(!a)throw 'aluno';const pv=priv[a.id]||{},pags=(pv.pagamentos||[]).map(x=>({...x})),v=centsI(o.valor),m=o.mes,nm=nzNome(a.nome);
+        const fic=pags.map((x,i)=>({x,i})).filter(({x})=>!x.antigo&&!x.semCaixa&&(x.data||'').startsWith(m)&&centsI(x.valor)===v);
+        const fin=itensMes(m).filter(i=>i.tipo==='receita'&&i.carteira==='escolinha'&&centsI(i.valor)===v&&(i.alunoId===a.id||nzNome(i.desc).includes(nm.split(' ').slice(0,2).join(' '))));
+        if(fic.length===1&&fin.length>=1){pags[fic[0].i].semCaixa=true;await db.doc('privado/'+a.id).update({pagamentos:pags});priv[a.id]={...pv,pagamentos:pags}}
+        else if(fic.length===2&&!fin.length&&fic[0].x.data===fic[1].x.data&&(fic[0].x.ref||'')===(fic[1].x.ref||'')){pags.splice(fic[1].i,1);await db.doc('privado/'+a.id).update({pagamentos:pags});priv[a.id]={...pv,pagamentos:pags}}
+        else if(!fic.length&&fin.length===2&&fin[0].data===fin[1].data){await salvarMes(m,itensMes(m).filter(i=>i!==fin[1]))}
+        else throw 'repetido';
       }else if(o.tipo==='saldoDesde'){
         // a conta fica com saldo zero no dia 'ate' (o que veio até esse dia não entra no saldo; nada é apagado)
         const cfg=JSON.parse(JSON.stringify(finCfg()));
