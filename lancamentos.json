@@ -12,5 +12,6 @@
   {"id": "2026-12-14-casa-amazon-compra-online", "tipo": "categoria", "carteira": "casa", "cat": "Compra online", "palavras": ["amazon", "amzn"], "resumo": "Compras da Amazon em Compra online"},
   {"id": "2026-12-14-casa-tirar-nukank-jonathan", "tipo": "trocarCartoes", "carteira": "casa", "trocas": [{"antigo": ["jonathan"], "novo": {"id": "casa-cartao-jonathan", "nome": "Cartão do Jonathan"}}], "resumo": "Cartão antigo do Jonathan removido"},
   {"id": "2026-12-14-casa-limpar-fatura-nukank", "tipo": "limparFaturaAntiga", "carteira": "casa", "desde": "2026-12-13T00:00:00-03:00", "resumo": "Fatura antiga do Jonathan zerada"},
-  {"id": "2026-12-14-casa-conta-desde-dezembro", "tipo": "saldoDesde", "carteira": "casa", "tipos": ["Conta bancária"], "ate": "2026-11-30", "resumo": "Conta da casa contando a partir de dezembro"}
+  {"id": "2026-12-14-casa-conta-desde-dezembro", "tipo": "saldoDesde", "carteira": "casa", "tipos": ["Conta bancária"], "ate": "2026-11-30", "resumo": "Conta da casa contando a partir de dezembro"},
+  {"id": "2026-12-14-casa-conta-saldo-real", "tipo": "saldo", "carteira": "casa", "nomes": ["conta da casa"], "tipos": ["Conta bancária"], "valor": "1011,46", "resumo": "Conta da casa acertada para R$ 1.011,46"}
 ]

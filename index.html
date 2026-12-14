@@ -2120,7 +2120,8 @@ async function aplicarLancamentos(){
         // deixa o saldo de hoje de uma conta igual ao valor real (mexe só no saldo inicial)
         const cfg=JSON.parse(JSON.stringify(finCfg())),cs=cfg.contas.filter(c=>c.carteira===o.carteira&&c.tipo!=='Cartão de crédito'&&!ehInvest(c));
         let ach=cs.filter(c=>(o.nomes||[]).some(n=>nzNome(c.nome).includes(nzNome(n))));
-        if(ach.length!==1)ach=cs.filter(c=>c.tipo==='Dinheiro');
+        if(ach.length!==1&&o.tipos)ach=cs.filter(c=>o.tipos.includes(c.tipo));
+        if(ach.length!==1&&!o.tipos)ach=cs.filter(c=>c.tipo==='Dinheiro');
         if(ach.length!==1)throw 'conta';
         const c=ach[0],dif=num(o.valor)-saldoConta(c);
         c.saldoInicial=brlN(Math.round((num(c.saldoInicial)+dif)*100)/100);await salvarCfg(cfg);
