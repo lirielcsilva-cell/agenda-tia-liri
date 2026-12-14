@@ -2115,6 +2115,12 @@ async function aplicarLancamentos(){
           if(!cfg.contas.some(c=>c.id===t.novo.id))cfg.contas.push({id:t.novo.id,carteira:o.carteira,nome:t.novo.nome,tipo:'Cartão de crédito',saldoInicial:'0',fecha:base.fecha||'',vence:base.vence||''});
         }
         await salvarCfg(cfg);
+      }else if(o.tipo==='saldoDesde'){
+        // a conta fica com saldo zero no dia 'ate' (o que veio até esse dia não entra no saldo; nada é apagado)
+        const cfg=JSON.parse(JSON.stringify(finCfg()));
+        cfg.contas.filter(c=>c.carteira===o.carteira&&(o.tipos||['Conta bancária']).includes(c.tipo)&&!ehInvest(c)).forEach(c=>{
+          c.saldoInicial=brlN(Math.round((num(c.saldoInicial)-saldoConta(c,o.ate))*100)/100)});
+        await salvarCfg(cfg);
       }else if(o.tipo==='limparFaturaAntiga'){
         // apaga as compras importadas de PDF (a partir da data 'desde') que ficaram em cartões que já foram removidos
         const ids=new Set(finCfg().contas.map(c=>c.id));
