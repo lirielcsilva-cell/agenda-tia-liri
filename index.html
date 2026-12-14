@@ -408,7 +408,7 @@ details.sec[open]{padding-bottom:14px}
 <li><b>Descrição e categoria</b>: o app lembra o que você já lançou. Ao escrever uma descrição que já usou (ex.: “banana, ovo”), ele sugere a lista e já escolhe a mesma categoria (ex.: Feira). Se as palavras forem parecidas, ele escolhe a categoria que mais combinou. Se não quiser, é só trocar. Para criar uma categoria na hora, escolha <b>+ Nova categoria…</b> na lista.</li>
 <li><b>Contas</b>: banco, dinheiro, cartão, poupança e investimento, com o saldo de cada uma. No cartão aparece a fatura do mês e o botão para pagar. Para separar a conta de investimento, mude o <b>Tipo</b> dela para <b>Investimento</b> (conta com “investimento” no nome já fica separada sozinha). Ela vai para o fim, com o valor escondido até você tocar em <b>Ver valor</b>.</li>
 <li><b>Importar do Dindin</b>: no Dindin, faça a cópia de segurança (planilha .xlsx). No Financeiro, toque em <b>Importar do Dindin</b> e escolha a planilha. O app traz os lançamentos de 2026 da Escolinha (usuário Tia Liri) e da Casa e liga cada recebimento da escolinha a um aluno, pelo nome do aluno ou do responsável. Antes de lançar, você confere: para onde vai cada conta, as categorias, os recebimentos <b>Para conferir</b> e <b>Sem aluno</b>, e a lista de mensalidades que ficam em aberto. Ao trocar o aluno de um nome, os outros recebimentos com o mesmo nome mudam juntos. O que já estava lançado fica de fora, e importar de novo não duplica.</li>
-<li><b>Importar fatura</b>: em Cartões, toque em <b>Importar fatura (PDF)</b> e escolha o PDF do banco. O app lê as compras e as parceladas; você confere, troca o nome (ex.: “Amazon” → o que comprou) e a categoria, e lança. Depois dá para editar qualquer compra tocando nela.</li>
+<li><b>Importar fatura</b>: em Cartões, toque em <b>Importar fatura (PDF)</b> e escolha o PDF do banco. O app lê as compras e as parceladas; você confere, troca o nome (ex.: “Amazon” → o que comprou) e a categoria, e lança. Na Casa, compra da Amazon já vem na categoria <b>Compra online</b>. Depois dá para editar qualquer compra tocando nela.</li>
 <li><b>Orçamento</b>: um limite por categoria; a barra fica rosa quando passa.</li>
 <li><b>Relatórios</b>: os últimos 6 meses e as despesas por categoria, comparando com o mês anterior.</li>
 <li><b>Categorias</b>: crie ou tire categorias de cada carteira.</li>
@@ -1066,7 +1066,7 @@ const ehInvest=c=>c.tipo==='Investimento'||/invest/i.test(c.nome||'');
 const FORMAS=['Pix','Dinheiro','Boleto','Cartão de crédito','Cartão de débito','Transferência'];
 const CATS_PADRAO={
   escolinha:{d:['Aluguel','Equipe','Plano de saúde','Lanche','Mercado','Almoço','Contas (luz, água, internet, telefone)','Contabilidade','Impostos','Cartão de crédito'],r:['Reforço escolar','Hotelzinho','Colônia de férias','Almoço','Outras receitas'],sub:{'Reforço escolar':['Mensalidade','Aula avulsa'],'Hotelzinho':['Mensalidade','Diária avulsa']}},
-  casa:{d:['Moradia','Mercado','Contas da casa','Cartão de crédito','Transporte','Saúde','Crianças','Educação','Lazer','Roupas','Outros'],r:['Salário','Pró-labore da escolinha','Outras receitas']}
+  casa:{d:['Moradia','Mercado','Contas da casa','Cartão de crédito','Compra online','Transporte','Saúde','Crianças','Educação','Lazer','Roupas','Outros'],r:['Salário','Pró-labore da escolinha','Outras receitas']}
 };
 let carteira='escolinha',finVer='geral',finVerInv=false,finF=null,finBusca='',finFiltro='',finCfgLocal=null;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -1439,6 +1439,7 @@ function marcarDupImp(){const I=finImp,c=contaById(I.conta);if(!c)return;
     const d=ex.find(e=>chaveImp(e.descFatura||e.desc,e.parcela,e.valor,e.dataCompra||e.data)===ch||(centsI(e.valor)===centsI(i.valor)&&(e.parcela||'')===parc&&parecido(e.descFatura||e.desc,i.descFatura)));
     const era=i.dup;i.dup=d?(d.desc||d.descFatura||'já lançada'):'';if(i.dup)i.sel=false;else if(era)i.sel=!i.cred})}
 const CAT_PISTAS=[
+  [/amazon|amzn/,['Compra online']],
   [/supermerc|mercado|atacad|assai|carrefour|hortifruti|sacolao|padaria|acougue|mart\b|epa\b|bretas|coelho diniz|villefort/,['Mercado']],
   [/posto|combust|shell|ipiranga|petrobras|\bbr\b|uber|99 ?app|\b99\b|cabify|estaciona|pedagio|sem parar|veloe|auto ?pecas|oficina/,['Transporte']],
   [/drogaria|farmac|droga|pague menos|araujo|raia|panvel|hospital|clinica|laborat|odonto|medic|otica/,['Saúde','Plano de saúde']],
@@ -2114,6 +2115,19 @@ async function aplicarLancamentos(){
           if(!cfg.contas.some(c=>c.id===t.novo.id))cfg.contas.push({id:t.novo.id,carteira:o.carteira,nome:t.novo.nome,tipo:'Cartão de crédito',saldoInicial:'0',fecha:base.fecha||'',vence:base.vence||''});
         }
         await salvarCfg(cfg);
+      }else if(o.tipo==='limparFaturaAntiga'){
+        // apaga as compras importadas de PDF (a partir da data 'desde') que ficaram em cartões que já foram removidos
+        const ids=new Set(finCfg().contas.map(c=>c.id));
+        for(const k of Object.keys(priv).filter(k=>/^fin-\d{4}-\d{2}$/.test(k))){const m=k.slice(4),l=itensMes(m);
+          const f=l.filter(i=>!(i.carteira===o.carteira&&i.tipo==='despesa'&&i.dataCompra&&i.importado&&parseInt(String(i.importado).slice(0,-6),36)>=Date.parse(o.desde)&&i.conta&&!ids.has(i.conta)));
+          if(f.length!==l.length)await salvarMes(m,f)}
+      }else if(o.tipo==='categoria'){
+        // põe na categoria certa os lançamentos cujo nome tem uma das palavras
+        const cfg=JSON.parse(JSON.stringify(finCfg())),d=cfg.categorias[o.carteira].d;
+        if(!d.includes(o.cat)){d.splice(Math.max(0,d.indexOf('Transporte')),0,o.cat);await salvarCfg(cfg)}
+        for(const k of Object.keys(priv).filter(k=>/^fin-\d{4}-\d{2}$/.test(k))){const m=k.slice(4),l=itensMes(m);let mud=0;
+          const f=l.map(i=>i.carteira===o.carteira&&i.tipo==='despesa'&&i.cat!==o.cat&&(o.palavras||[]).some(w=>nzNome((i.desc||'')+' '+(i.descFatura||'')).includes(w))?(mud++,{...i,cat:o.cat,sub:''}):i);
+          if(mud)await salvarMes(m,f)}
       }else if(o.tipo==='receita'){
         const it=o.item,m=it.data.slice(0,7);
         const pular=o.pularSeMensalidadeEmAberto&&a&&a.status!=='inativo'&&emAberto((priv[a.id]||{}).contrato||{},(priv[a.id]||{}).pagamentos).includes(m);
