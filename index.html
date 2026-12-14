@@ -298,6 +298,9 @@ details.sec[open]{padding-bottom:14px}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .rcard{background:var(--panel);border-radius:16px;padding:14px 16px}
 .rcard h3{margin:0 0 10px;font-size:18px;font-weight:900}.rcard h3 small{font-size:14px;color:var(--soft);margin-left:6px}
+.mtd{margin:12px 0 2px;font-size:15px;font-weight:900;color:var(--blue)}.mtd.falta{color:var(--pink)}
+.mt label{display:flex;gap:10px;align-items:center;flex:1;cursor:pointer}.mt input{width:20px;height:20px;margin:0;flex:none}.mt.mtok span{text-decoration:line-through;color:var(--soft)}
+.mtadd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mtadd #mt-novo{flex:1;min-width:180px}
 .rcard.rwarn{background:color-mix(in srgb,var(--sun) 25%,var(--bg))}
 .gbox{margin-top:14px}.gtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}.gtop h3{margin:0}
 .gnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.gnav b{font-size:16px;min-width:150px;text-align:center}.gnav select{width:auto;max-width:220px}
@@ -382,7 +385,7 @@ details.sec[open]{padding-bottom:14px}
 <li>Marque <b>Começou</b> quando ele começar e <b>Feito</b> quando terminar. Os feitos descem para o fim da página.</li>
 <li>Tudo aparece também na ficha do aluno, em <b>Trabalhos e provas</b>.</li></ol></details>
 <h3>Só para a Tia Liri</h3>
-<details><summary>Resumo (sua tela inicial)</summary><p>Quando você entra, a agenda abre no <b>Resumo</b>: quantos alunos são esperados hoje, as <b>mensalidades em aberto</b>, as <b>provas e trabalhos da semana</b>, as <b>contas para pagar</b> nos próximos 7 dias (Escolinha e Casa, com as faturas dos cartões), os <b>aniversários</b> das próximas 2 semanas, a data da última <b>cópia de segurança</b> e, no fim, a <b>grade de horário</b>. A equipe não vê o Resumo: para ela, a agenda abre no Dia.</p></details>
+<details><summary>Resumo (sua tela inicial)</summary><p>Quando você entra, a agenda abre no <b>Resumo</b>. Em cima fica <b>Minhas tarefas</b>, o seu checklist da semana separado por dia: marque a caixinha quando fizer, escreva uma tarefa nova e escolha o dia em <b>Pôr na lista</b>, toque no <b>×</b> para apagar uma e em <b>Tirar as feitas</b> para limpar a lista. Só você vê essas tarefas. Dia que passou com tarefa por fazer fica em rosa. Depois vêm quantos alunos são esperados hoje, as <b>mensalidades em aberto</b>, as <b>provas e trabalhos da semana</b>, as <b>contas para pagar</b> nos próximos 7 dias (Escolinha e Casa, com as faturas dos cartões), os <b>aniversários</b> das próximas 2 semanas, a data da última <b>cópia de segurança</b> e, no fim, a <b>grade de horário</b>. A equipe não vê o Resumo: para ela, a agenda abre no Dia.</p></details>
 <details><summary>Grade de horário (reposição, falta e troca)</summary><p>No fim do <b>Resumo</b> fica a <b>Grade de horário</b>, que só você vê. Em <b>Dia</b>, aparece cada horário (7h, 8h, 9h…) com os alunos que estão na escolinha naquela hora e quantos são. Em <b>Semana</b>, aparece a semana inteira, de segunda a sexta (toque no nome do dia para abrir só ele). Use as setas para ir a outro dia ou semana e escolha o serviço para ver, por exemplo, só o reforço.</p><p>Toque no nome do aluno para mudar só aquele dia:</p><ol><li><b>Reposição</b>: a aula é para repor outra.</li><li><b>Faltou</b>: se já souber quando vai repor, escolha o dia e o horário. A reposição aparece sozinha na grade desse dia.</li><li><b>Trocou de dia</b>: a aula sai deste dia e vai para o dia que você escolher (aparece lá como reposição).</li><li><b>Entrada e saída neste dia</b>: para quando o aluno vem num horário diferente só naquele dia.</li><li><b>Observação</b>: ex.: “faltou porque estava doente, vamos repor na terça às 15h”.</li></ol><p>Quem está marcado na ficha como <b>Não é aluno</b> (como o Antônio e o Efraim) aparece na grade em todos os horários, de segunda a sexta, com borda pontilhada, sem entrar na conta de alunos e sem as opções de reposição. Para pôr um aluno num dia que não é o dele (reposição ou aula avulsa), toque em <b>Pôr aluno num dia</b>. Tudo isso aparece também no <b>Dia</b> para a equipe: a reposição com a etiqueta laranja, a falta com o dia em que vai repor e a observação embaixo do nome. Quem trocou de dia não aparece no dia antigo.</p></details>
 <details><summary>Lançamentos feitos pelo Claude</summary><p>Quando você pede para o Claude lançar algo (inscrição na colônia, pagamento, contrato, receita a receber), ele deixa pronto e o app lança sozinho na próxima vez que <b>você</b> abrir a agenda. Aparece um aviso embaixo dizendo o que foi lançado. Cada coisa entra uma vez só, mesmo abrindo de novo.</p></details>
 <details><summary>Cópia de segurança</summary><p>No <b>Resumo</b>, toque em <b>Baixar cópia agora</b>. Baixa um arquivo com tudo (alunos, fichas, contratos, pagamentos, dias, provas, materiais e o Financeiro). Guarde no computador e no Google Drive. Faça <b>uma vez por semana</b>: o Resumo avisa quando passar de 7 dias.</p><p>Para trazer de volta o que se perdeu: em <b>Alunos e famílias</b>, toque em <b>Restaurar cópia</b> e escolha o arquivo. Só volta o que estiver faltando; nada do que está no app é apagado ou trocado.</p><p>O banco de dados (Supabase) no plano grátis pode pausar se ficar uma semana sem ninguém entrar, por exemplo nas férias. Se a agenda não abrir, entre no site do Supabase e toque em <b>Restore project</b>.</p></details>
@@ -1669,7 +1672,7 @@ function viewResumo(){const agoraD=new Date(),hoje=ymd(agoraD),m=hoje.slice(0,7)
   const mais=(l,n)=>l.length>n?`<p class="note" style="margin:6px 0 0">e mais ${l.length-n}…</p>`:'';
   const l=esperados(),ch=l.filter(x=>x.p.chegou).length;
   let h=`<div class="bar"><h2>Resumo</h2><span class="note">O que precisa da sua atenção hoje.</span></div>
-  <div class="rgrid">
+  <div class="rgrid">${viewMinhas()}
   <section class="rcard"><h3>Hoje</h3><p style="margin:0 0 8px">${l.length?`<b>${l.length}</b> esperados · <b>${ch}</b> já chegaram`:'Ninguém esperado hoje.'}</p>${aniversarios(new Date()).map(x=>`<p class="aniv" style="margin:0 0 8px;padding:8px 12px">Hoje é aniversário de <b>${esc(x.a.nome)}</b>${x.anos>0&&x.anos<30?` (${x.anos} anos)`:''}!</p>`).join('')}<button class="btn sm" data-tab="hoje">Abrir o Dia</button></section>
   <section class="rcard"><h3>Mensalidades em aberto ${ab.length?`<small>${brl(totAb)}</small>`:''}</h3>${abG.length?`<ul class="rl">${abG.slice(0,8).map(x=>`<li><span><b>${esc(curto(x.a))}</b> · ${esc(x.ms.map(mesC).join(', '))}</span><span>${x.v?brl(x.v):''} <button class="btn sm" data-act="abrir" data-id="${esc(x.id)}">Ficha</button></span></li>`).join('')}</ul>${mais(abG,8)}`:'<p class="note">Tudo em dia. </p>'}</section>
   <section class="rcard"><h3>Provas e trabalhos da semana</h3>${pr.length?`<ul class="rl">${pr.slice(0,8).map(t=>`<li><span><span class="dot" style="background:${corAluno(t.alunoId)}"></span><b>${esc(curto(byId(t.alunoId)))}</b> · ${esc(t.tipo||'Trabalho')}${t.materia?' de '+esc(t.materia):''}</span><span class="${t.data<hoje?'falta':''}">${esc(quandoT(t))}</span></li>`).join('')}</ul>${mais(pr,8)}`:'<p class="note">Nada para os próximos 7 dias.</p>'}<button class="btn sm" data-tab="quadro" style="margin-top:8px">Ver todos</button></section>
@@ -1678,6 +1681,22 @@ function viewResumo(){const agoraD=new Date(),hoje=ymd(agoraD),m=hoje.slice(0,7)
   <section class="rcard ${dCop===null||dCop>7?'rwarn':''}"><h3>Cópia de segurança</h3><p style="margin:0 0 8px">${dCop===null?'Você ainda não baixou nenhuma cópia.':dCop===0?'Última cópia: hoje.':`Última cópia: há ${dCop} ${dCop===1?'dia':'dias'} (${esc(dataBR(cop.ultima))}).`}${dCop===null||dCop>7?' Baixe uma agora e guarde no computador ou no Google Drive.':''}</p><button class="btn sm pri" data-act="copia">Baixar cópia agora</button></section>
   </div>`+viewGrade();
   return h}
+/* ===== Minhas tarefas (checklist só da Tia Liri, no Resumo; fica em privado/minhas-tarefas) ===== */
+const mtItens=()=>((priv['minhas-tarefas']||{}).itens||[]);
+async function mtSalvar(itens){priv['minhas-tarefas']={itens};render();await serial('privado/minhas-tarefas',()=>db.doc('privado/minhas-tarefas').set({itens}))}
+function viewMinhas(){const it=mtItens(),hoje=ymd(new Date()),fe=it.filter(x=>x.feito).length;
+  const dias=[...new Set(it.map(x=>x.dia||''))].sort((a,b)=>(a||'9999').localeCompare(b||'9999'));
+  const nomeD=d=>{if(!d)return 'Sem dia';const s=pd(d).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});return (d===hoje?'Hoje · ':'')+s[0].toUpperCase()+s.slice(1)};
+  const lin=x=>`<li class="mt${x.feito?' mtok':''}"><label><input type="checkbox" data-act="mtok" data-id="${esc(x.id)}" ${x.feito?'checked':''}> <span>${esc(x.txt)}</span></label><button class="btn sm" data-act="mtdel" data-id="${esc(x.id)}" aria-label="Apagar tarefa">×</button></li>`;
+  return `<section class="rcard" style="grid-column:1/-1"><h3>Minhas tarefas ${it.length?`<small>${fe}/${it.length} feitas</small>`:''}</h3>
+  ${it.length?dias.map(d=>`<h4 class="mtd ${d&&d<hoje&&it.some(x=>(x.dia||'')===d&&!x.feito)?'falta':''}">${esc(nomeD(d))}</h4><ul class="rl">${it.filter(x=>(x.dia||'')===d).map(lin).join('')}</ul>`).join(''):'<p class="note">Nenhuma tarefa. Escreva abaixo o que você precisa fazer.</p>'}
+  <div class="mtadd"><input id="mt-novo" placeholder="Nova tarefa"><input type="date" id="mt-dia" value="${hoje}"><button class="btn sm pri" data-act="mtadd">Pôr na lista</button>${fe?'<button class="btn sm" data-act="mtlimpa">Tirar as feitas</button>':''}</div></section>`}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act^="mt"]');if(!t||!isAdmin)return;const a=t.dataset.act,id=t.dataset.id,it=mtItens().map(x=>({...x}));
+  if(a==='mtok'){const x=it.find(y=>y.id===id);if(x){x.feito=t.checked;await mtSalvar(it)}}
+  else if(a==='mtdel'){await mtSalvar(it.filter(y=>y.id!==id))}
+  else if(a==='mtlimpa'){await mtSalvar(it.filter(y=>!y.feito))}
+  else if(a==='mtadd'){const txt=($('#mt-novo').value||'').trim();if(!txt){$('#mt-novo').focus();return}it.push({id:uid(),txt,dia:$('#mt-dia').value||'',feito:false});await mtSalvar(it)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mt-novo'){e.preventDefault();const b=document.querySelector('[data-act="mtadd"]');if(b)b.click()}});
 /* ===== Grade de horário (no Resumo, só a Tia Liri) ===== */
 let gradeDt=ymd(new Date()),gradeVer='dia',gradeServ='',gEd=null;
 const SEMN=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
@@ -2074,6 +2093,9 @@ async function aplicarLancamentos(){
         if(!pags.some(p=>p.claude===o.id)){pags.push({...o.pagamento,claude:o.id});await db.doc('privado/'+a.id).update({pagamentos:pags});priv[a.id]={...pv,pagamentos:pags}}
       }else if(o.tipo==='contrato'){
         if(!a)throw 'aluno';const pv=priv[a.id]||{},c={...(pv.contrato||a.contrato||{}),...o.campos};await db.doc('privado/'+a.id).update({contrato:c});priv[a.id]={...pv,contrato:c};
+      }else if(o.tipo==='tarefas'){
+        const it=mtItens().map(x=>({...x}));(o.itens||[]).forEach(x=>{if(!it.some(y=>y.id===x.id))it.push({feito:false,...x})});
+        priv['minhas-tarefas']={itens:it};await db.doc('privado/minhas-tarefas').set({itens:it});
       }else if(o.tipo==='receita'){
         const it=o.item,m=it.data.slice(0,7);
         const pular=o.pularSeMensalidadeEmAberto&&a&&a.status!=='inativo'&&emAberto((priv[a.id]||{}).contrato||{},(priv[a.id]||{}).pagamentos).includes(m);
