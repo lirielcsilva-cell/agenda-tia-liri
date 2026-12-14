@@ -2096,6 +2096,14 @@ async function aplicarLancamentos(){
       }else if(o.tipo==='tarefas'){
         const it=mtItens().map(x=>({...x}));(o.itens||[]).forEach(x=>{if(!it.some(y=>y.id===x.id))it.push({feito:false,...x})});
         priv['minhas-tarefas']={itens:it};await db.doc('privado/minhas-tarefas').set({itens:it});
+      }else if(o.tipo==='saldo'){
+        // deixa o saldo de hoje de uma conta igual ao valor real (mexe só no saldo inicial)
+        const cfg=JSON.parse(JSON.stringify(finCfg())),cs=cfg.contas.filter(c=>c.carteira===o.carteira&&c.tipo!=='Cartão de crédito'&&!ehInvest(c));
+        let ach=cs.filter(c=>(o.nomes||[]).some(n=>nzNome(c.nome).includes(nzNome(n))));
+        if(ach.length!==1)ach=cs.filter(c=>c.tipo==='Dinheiro');
+        if(ach.length!==1)throw 'conta';
+        const c=ach[0],dif=num(o.valor)-saldoConta(c);
+        c.saldoInicial=brlN(Math.round((num(c.saldoInicial)+dif)*100)/100);await salvarCfg(cfg);
       }else if(o.tipo==='receita'){
         const it=o.item,m=it.data.slice(0,7);
         const pular=o.pularSeMensalidadeEmAberto&&a&&a.status!=='inativo'&&emAberto((priv[a.id]||{}).contrato||{},(priv[a.id]||{}).pagamentos).includes(m);
