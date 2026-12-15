@@ -17,5 +17,6 @@
   {"id": "2026-12-14-joao-guilherme-75-repetido", "tipo": "tirarRepetido", "aluno": "João Guilherme", "valor": "75,00", "mes": "2026-12", "resumo": "João Guilherme: R$ 75 repetido tirado do saldo"},
   {"id": "2026-12-14-casa-principal-1011", "tipo": "saldo", "carteira": "casa", "principal": true, "valor": "1011,46", "resumo": "Conta da casa: R$ 1.011,46"},
   {"id": "2026-12-14-casa-dividendos", "tipo": "categoria", "lado": "r", "carteira": "casa", "cat": "Dividendos", "palavras": ["dividend", "proventos", "jcp", "juros sobre capital"], "resumo": "Dividendos separados nas receitas da Casa"},
-  {"id": "2026-12-14-escolinha-emergencia", "tipo": "virarConta", "carteira": "escolinha", "nomes": ["fundo"], "nome": "Emergência", "tipoConta": "Poupança", "resumo": "Fundo da escolinha virou a conta Emergência"}
+  {"id": "2026-12-14-escolinha-emergencia", "tipo": "virarConta", "carteira": "escolinha", "nomes": ["fundo"], "nome": "Emergência", "tipoConta": "Poupança", "resumo": "Fundo da escolinha virou a conta Emergência"},
+  {"id": "2026-12-14-maria-julia-janeiro", "tipo": "contratoAte", "aluno": "Maria Júlia", "ate": "2027-01", "resumo": "Maria Júlia: mensalidade de janeiro no contrato"}
 ]

@@ -2183,6 +2183,14 @@ async function aplicarLancamentos(){
         const cfg=JSON.parse(JSON.stringify(finCfg())),iv=cfg.contas.filter(c=>c.carteira===o.carteira&&ehInvest(c));
         const ach=iv.length===1?iv:iv.filter(c=>(o.nomes||[]).some(n=>nzNome(c.nome).includes(n)));
         if(ach.length!==1)throw 'conta';ach[0].nome=o.nome;ach[0].tipo=o.tipoConta||'Poupança';await salvarCfg(cfg);
+      }else if(o.tipo==='contratoAte'){
+        // o contrato do aluno passa a ir até o mês 'ate'; se o primeiro mês estava em aberto por engano, o contrato começa um mês depois
+        if(!a)throw 'aluno';const pv=priv[a.id]||{},c={...(pv.contrato||{})};if(!c.inicio||c.meses==='avulso')throw 'contrato';
+        const ms=mesesContrato(c);if(!ms.includes(o.ate)){
+        const ab=emAberto(c,pv.pagamentos);
+        if(ab.length&&ab[0]===ms[0]){const d=pd(c.inicio);const x=new Date(d.getFullYear(),d.getMonth()+1,Math.min(d.getDate(),28));c.inicio=ymd(x)}
+        while(!mesesContrato(c).includes(o.ate)&&mesesContrato(c).slice(-1)[0]<o.ate)c.meses=String(+(c.meses||6)+1);
+        await serial('privado/'+a.id,()=>db.doc('privado/'+a.id).update({contrato:c}));priv[a.id]={...pv,contrato:c};}
       }else if(o.tipo==='saldoDesde'){
         // a conta fica com saldo zero no dia 'ate' (o que veio até esse dia não entra no saldo; nada é apagado)
         const cfg=JSON.parse(JSON.stringify(finCfg()));
