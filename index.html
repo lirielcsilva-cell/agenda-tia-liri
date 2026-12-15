@@ -400,7 +400,7 @@ details.sec[open]{padding-bottom:14px}
 <details><summary>Dar acesso à equipe</summary><ol><li>No site do Supabase, abra o projeto e vá em <b>Authentication → Users → Add user → Create new user</b>.</li><li>Coloque o e-mail da professora e uma senha provisória, e marque <b>Auto Confirm User</b>.</li><li>Mande o link da agenda, o e-mail e a senha para ela. No primeiro acesso, a agenda pergunta o nome dela.</li></ol><p>A equipe não vê CPF, endereço, contrato nem pagamentos. Para tirar o acesso de alguém, apague o usuário na mesma tela do Supabase.</p></details>
 <details><summary>Categorias só da Casa ou só da Escolinha</summary><p>Em Financeiro, escolha <b>Casa</b> ou <b>Escolinha</b> e abra <b>Categorias</b>. Cada categoria mostra quantos lançamentos tem naquela carteira (ou “não usada aqui”). <b>Só na Casa</b> (ou <b>Só na Escolinha</b>) tira a categoria desta carteira e deixa só na outra. <b>Tirar daqui</b> só tira desta carteira. Os lançamentos antigos não mudam.</p></details>
 <details><summary>Financeiro (Escolinha e Casa)</summary><p>A aba <b>Financeiro</b> só aparece para você. No topo, escolha <b>Escolinha</b> ou <b>Casa</b> e o mês.</p><ol>
-<li><b>Visão geral</b>: saldo da conta principal, só ela (as outras contas, o caixa em dinheiro e os investimentos não entram; o saldo de cada conta, com o caixa, fica no fim da página, junto dos investimentos), <b>recebido no mês</b> (só o que já entrou), <b>a receber no mês</b> (receitas lançadas que ainda não foram marcadas como recebidas e, na Escolinha, as mensalidades em aberto daquele mês), despesas, resultado e o previsto para o fim do mês. Mostra o que falta pagar e receber e para onde foi o dinheiro. Os <b>investimentos</b> ficam no fim da página, separados, e não entram no saldo: o valor só aparece quando você toca em <b>Ver valor</b>.</li>
+<li><b>Visão geral</b>: saldo da conta principal, só ela (as outras contas, o caixa em dinheiro e os investimentos não entram; o saldo de cada conta, com o caixa, fica no fim da página, junto dos investimentos), <b>recebido no mês</b> (só o que já entrou), <b>a receber no mês</b> (receitas lançadas que ainda não foram marcadas como recebidas e, na Escolinha, as mensalidades em aberto daquele mês), despesas, resultado e o previsto para o fim do mês. Mostra o que falta pagar e receber e para onde foi o dinheiro. Os <b>investimentos</b> ficam no fim da página, separados, e não entram no saldo: o valor só aparece quando você toca em <b>Ver valor</b>. Na Casa, o que entrou de dividendos aparece separado, na categoria <b>Dividendos</b>.</li>
 <li><b>Lançamentos</b>: lance despesas, receitas e transferências (por exemplo, o pró-labore da Escolinha para a Casa, ou o pagamento da fatura). Pode repetir todo mês (conta fixa) ou parcelar. Toque em <b>Paguei</b> ou <b>Recebi</b> quando acontecer. A lista começa pelo dia mais recente e vai descendo até o dia 1º. Só aparece o que já aconteceu: lançamento com data depois de hoje fica em <b>A pagar</b> e <b>A receber</b>, na Visão geral. Cada fatura de cartão aparece numa linha só, com o total e se está paga. Toque nela para abrir a fatura toda (com o pagamento e todas as compras) e toque de novo para fechar. Quando você busca ou escolhe uma categoria, as compras do cartão aparecem soltas na lista.</li>
 <li>Os pagamentos lançados nas fichas dos alunos entram sozinhos como receita da Escolinha. Em dinheiro, vão para o Caixa; o resto, para a conta da escolinha.</li>
 <li><b>Categorias de receita da Escolinha</b>: Reforço escolar (mensalidade ou aula avulsa), Hotelzinho (mensalidade ou diária avulsa), Colônia de férias, Almoço e Outras receitas. O app escolhe sozinho pelo tipo do pagamento: “Aula extra” na ficha entra como Reforço escolar · Aula avulsa, mesmo para criança da colônia ou do hotelzinho.</li>
@@ -1066,7 +1066,7 @@ const ehInvest=c=>c.tipo==='Investimento'||/invest/i.test(c.nome||'');
 const FORMAS=['Pix','Dinheiro','Boleto','Cartão de crédito','Cartão de débito','Transferência'];
 const CATS_PADRAO={
   escolinha:{d:['Aluguel','Equipe','Plano de saúde','Lanche','Mercado','Almoço','Contas (luz, água, internet, telefone)','Contabilidade','Impostos','Cartão de crédito'],r:['Reforço escolar','Hotelzinho','Colônia de férias','Almoço','Outras receitas'],sub:{'Reforço escolar':['Mensalidade','Aula avulsa'],'Hotelzinho':['Mensalidade','Diária avulsa']}},
-  casa:{d:['Moradia','Mercado','Contas da casa','Cartão de crédito','Compra online','Transporte','Saúde','Crianças','Educação','Lazer','Roupas','Outros'],r:['Salário','Pró-labore da escolinha','Outras receitas']}
+  casa:{d:['Moradia','Mercado','Contas da casa','Cartão de crédito','Compra online','Transporte','Saúde','Crianças','Educação','Lazer','Roupas','Outros'],r:['Salário','Pró-labore da escolinha','Outras receitas','Dividendos']}
 };
 let carteira='escolinha',finVer='geral',finVerInv=false,finF=null,finBusca='',finFiltro='',finCfgLocal=null;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -1871,7 +1871,7 @@ const DD_CAT={
   escolinha:{d:[[/^funcion/,'Equipe'],[/^aluguel/,'Aluguel'],[/^(luz|agua|internet|telefone|tv)/,'Contas (luz, água, internet, telefone)'],[/^contabil/,'Contabilidade'],[/^(iss|iptu|imposto)/,'Impostos'],[/^almoco/,'Almoço'],[/^lanche/,'Lanche'],[/^(supermercado|mercado|feira|acougue|padaria)/,'Mercado'],[/^plano de saude/,'Plano de saúde']],
     r:[[/^colonia/,'Colônia de férias'],[/^servicos prestados/,'Outras receitas']]},
   casa:{d:[[/^(aluguel|condominio|obra|mobiliario|eletrodomesticos|material de limpeza)/,'Moradia'],[/^(luz|agua|gas|internet|telefone|tv)/,'Contas da casa'],[/^(supermercado|feira|acougue|padaria)/,'Mercado'],[/^vestuario/,'Roupas'],[/^(drogaria|remedios|consultas|hospital)/,'Saúde'],[/^despesas diversas/,'Outros']],
-    r:[[/^salario/,'Salário'],[/^pro.?labore/,'Pró-labore da escolinha'],[/./,'Outras receitas']],
+    r:[[/^salario/,'Salário'],[/^pro.?labore/,'Pró-labore da escolinha'],[/^(dividend|proventos|jcp|juros sobre capital)/,'Dividendos'],[/./,'Outras receitas']],
     g:[[/^transporte/,'Transporte'],[/^saude/,'Saúde'],[/^filhos/,'Crianças'],[/^educacao/,'Educação'],[/^lazer/,'Lazer']]}};
 function ddCatPadrao(k,t,cat,gcat){const ex=(finCfg().categorias[k]||{})[t]||[],n=semAc(cat),g=semAc(gcat);
   const igual=ex.find(x=>semAc(x)===n);if(igual)return igual;
@@ -2168,6 +2168,11 @@ async function aplicarLancamentos(){
         else if(fic.length===2&&!fin.length&&fic[0].x.data===fic[1].x.data&&(fic[0].x.ref||'')===(fic[1].x.ref||'')){pags.splice(fic[1].i,1);await db.doc('privado/'+a.id).update({pagamentos:pags});priv[a.id]={...pv,pagamentos:pags}}
         else if(!fic.length&&fin.length===2&&fin[0].data===fin[1].data){await salvarMes(m,itensMes(m).filter(i=>i!==fin[1]))}
         else throw 'repetido';
+      }else if(o.tipo==='virarConta'){
+        // conta que estava como investimento passa a ser conta comum (aparece junto com as outras)
+        const cfg=JSON.parse(JSON.stringify(finCfg())),iv=cfg.contas.filter(c=>c.carteira===o.carteira&&ehInvest(c));
+        const ach=iv.length===1?iv:iv.filter(c=>(o.nomes||[]).some(n=>nzNome(c.nome).includes(n)));
+        if(ach.length!==1)throw 'conta';ach[0].nome=o.nome;ach[0].tipo=o.tipoConta||'Poupança';await salvarCfg(cfg);
       }else if(o.tipo==='saldoDesde'){
         // a conta fica com saldo zero no dia 'ate' (o que veio até esse dia não entra no saldo; nada é apagado)
         const cfg=JSON.parse(JSON.stringify(finCfg()));
@@ -2182,10 +2187,10 @@ async function aplicarLancamentos(){
           if(f.length!==l.length)await salvarMes(m,f)}
       }else if(o.tipo==='categoria'){
         // põe na categoria certa os lançamentos cujo nome tem uma das palavras
-        const cfg=JSON.parse(JSON.stringify(finCfg())),d=cfg.categorias[o.carteira].d;
-        if(!d.includes(o.cat)){d.splice(Math.max(0,d.indexOf('Transporte')),0,o.cat);await salvarCfg(cfg)}
+        const cfg=JSON.parse(JSON.stringify(finCfg())),lado=o.lado||'d',d=cfg.categorias[o.carteira][lado],tl=lado==='r'?'receita':'despesa';
+        if(!d.includes(o.cat)){if(lado==='r')d.push(o.cat);else d.splice(Math.max(0,d.indexOf('Transporte')),0,o.cat);await salvarCfg(cfg)}
         for(const k of Object.keys(priv).filter(k=>/^fin-\d{4}-\d{2}$/.test(k))){const m=k.slice(4),l=itensMes(m);let mud=0;
-          const f=l.map(i=>i.carteira===o.carteira&&i.tipo==='despesa'&&i.cat!==o.cat&&(o.palavras||[]).some(w=>nzNome((i.desc||'')+' '+(i.descFatura||'')).includes(w))?(mud++,{...i,cat:o.cat,sub:''}):i);
+          const f=l.map(i=>i.carteira===o.carteira&&i.tipo===tl&&i.cat!==o.cat&&(o.palavras||[]).some(w=>nzNome((i.desc||'')+' '+(i.descFatura||'')+' '+(i.obs||'')+' '+(i.sub||'')).includes(w))?(mud++,{...i,cat:o.cat,sub:''}):i);
           if(mud)await salvarMes(m,f)}
       }else if(o.tipo==='receita'){
         const it=o.item,m=it.data.slice(0,7);
