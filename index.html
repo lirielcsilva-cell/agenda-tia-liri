@@ -387,7 +387,7 @@ details.sec[open]{padding-bottom:14px}
 <h3>Só para a Tia Liri</h3>
 <details><summary>Resumo (sua tela inicial)</summary><p>Quando você entra, a agenda abre no <b>Resumo</b>. Em cima fica <b>Minhas tarefas</b>, o seu checklist da semana separado por dia: marque a caixinha quando fizer, escreva uma tarefa nova e escolha o dia em <b>Pôr na lista</b>, toque no <b>×</b> para apagar uma e em <b>Tirar as feitas</b> para limpar a lista. Só você vê essas tarefas. Dia que passou com tarefa por fazer fica em rosa. Depois vêm quantos alunos são esperados hoje, as <b>mensalidades em aberto</b>, as <b>provas e trabalhos da semana</b>, as <b>contas para pagar</b> nos próximos 7 dias (Escolinha e Casa, com as faturas dos cartões), os <b>aniversários</b> das próximas 2 semanas, a data da última <b>cópia de segurança</b> e, no fim, a <b>grade de horário</b>. A equipe não vê o Resumo: para ela, a agenda abre no Dia.</p></details>
 <details><summary>Grade de horário (reposição, falta e troca)</summary><p>No fim do <b>Resumo</b> fica a <b>Grade de horário</b>, que só você vê. Em <b>Dia</b>, aparece cada horário (7h, 8h, 9h…) com os alunos que estão na escolinha naquela hora e quantos são. Em <b>Semana</b>, aparece a semana inteira, de segunda a sexta (toque no nome do dia para abrir só ele). Use as setas para ir a outro dia ou semana e escolha o serviço para ver, por exemplo, só o reforço.</p><p>Toque no nome do aluno para mudar só aquele dia:</p><ol><li><b>Reposição</b>: a aula é para repor outra.</li><li><b>Faltou</b>: se já souber quando vai repor, escolha o dia e o horário. A reposição aparece sozinha na grade desse dia.</li><li><b>Trocou de dia</b>: a aula sai deste dia e vai para o dia que você escolher (aparece lá como reposição).</li><li><b>Entrada e saída neste dia</b>: para quando o aluno vem num horário diferente só naquele dia.</li><li><b>Observação</b>: ex.: “faltou porque estava doente, vamos repor na terça às 15h”.</li></ol><p>Quem está marcado na ficha como <b>Não é aluno</b> (como o Antônio e o Efraim) aparece na grade em todos os horários, de segunda a sexta, com borda pontilhada, sem entrar na conta de alunos e sem as opções de reposição. Para pôr um aluno num dia que não é o dele (reposição ou aula avulsa), toque em <b>Pôr aluno num dia</b>. Tudo isso aparece também no <b>Dia</b> para a equipe: a reposição com a etiqueta laranja, a falta com o dia em que vai repor e a observação embaixo do nome. Quem trocou de dia não aparece no dia antigo.</p></details>
-<details><summary>Lançamentos feitos pelo Claude</summary><p>Quando você pede para o Claude lançar algo (inscrição na colônia, pagamento, contrato, receita a receber), ele deixa pronto e o app lança sozinho na próxima vez que <b>você</b> abrir a agenda. Aparece um aviso embaixo dizendo o que foi lançado. Cada coisa entra uma vez só, mesmo abrindo de novo.</p></details>
+<details><summary>Lançamentos feitos pelo Claude</summary><p>Quando você pede para o Claude lançar algo (inscrição na colônia, pagamento, contrato, receita a receber), ele deixa pronto e o app lança sozinho na próxima vez que <b>você</b> abrir a agenda. Aparece um aviso embaixo dizendo o que foi lançado. Cada coisa entra uma vez só, mesmo abrindo de novo. Se alguma coisa não der para lançar, o aviso “Não deu para lançar” aparece uma vez só (não fica repetindo toda vez que abre); é só avisar o Claude para ele conferir. Quando o Claude prepara um acerto (por exemplo, tirar um valor repetido) e você já tinha acertado à mão, o app confere, não mexe em nada e avisa “Conferido”.</p></details>
 <details><summary>Cópia de segurança</summary><p>No <b>Resumo</b>, toque em <b>Baixar cópia agora</b>. Baixa um arquivo com tudo (alunos, fichas, contratos, pagamentos, dias, provas, materiais e o Financeiro). Guarde no computador e no Google Drive. Faça <b>uma vez por semana</b>: o Resumo avisa quando passar de 7 dias.</p><p>Para trazer de volta o que se perdeu: em <b>Alunos e famílias</b>, toque em <b>Restaurar cópia</b> e escolha o arquivo. Só volta o que estiver faltando; nada do que está no app é apagado ou trocado.</p><p>O banco de dados (Supabase) no plano grátis pode pausar se ficar uma semana sem ninguém entrar, por exemplo nas férias. Se a agenda não abrir, entre no site do Supabase e toque em <b>Restore project</b>.</p></details>
 <details><summary>Contrato incompleto (asterisco)</summary><p>Em <b>Alunos e famílias</b>, o aluno ativo com um <span class="ast">*</span> vermelho do lado do nome está com o contrato incompleto. Embaixo do nome aparece o que falta: início, valor, dia do pagamento, forma de pagamento, CPF ou endereço do responsável. Quando você preencher tudo na ficha e salvar, o asterisco some. Ex-alunos, colônia de férias e quem não é aluno não recebem asterisco. Só você vê.</p></details>
 <details><summary>Ficha do aluno em partes</summary><p>A ficha é dividida em partes que abrem e fecham: <b>Cadastro</b>, <b>Pais e responsáveis</b>, <b>Contrato, pagamentos e rescisão</b> (só você vê), <b>Dias e horários na escolinha</b>, <b>Informações da escola</b> (escola, ano, turma, turno, horário escolar e notas), <b>Trabalhos e provas</b>, <b>Fotos e documentos</b>, <b>Atendimentos</b> e <b>Como está o aluno</b>. Toque no título para abrir ou fechar. Do lado do título aparece um resumo (por exemplo, o valor e o vencimento do contrato), para ver sem abrir. Os botões <b>Abrir tudo</b> e <b>Fechar tudo</b> ficam no alto da ficha. Mesmo com uma parte fechada, o que foi escrito nela é salvo normalmente.</p></details>
@@ -2127,11 +2127,11 @@ async function aplicarLancamentos(){
   for(let i=0;i<40&&(!alunos.length||!priv.financas&&!Object.keys(priv).length);i++)await new Promise(r=>setTimeout(r,500));
   await new Promise(r=>setTimeout(r,800));
   if(L.some(o=>o.tipo==='colonia'))for(let i=0;i<20&&!colEds.length;i++)await new Promise(r=>setTimeout(r,500));
-  const ref=db.doc('privado/lancamentos-claude');let feitos=[];
-  try{const s=await ref.get();feitos=(s.exists&&(s.data()||{}).feitos)||[]}catch(_){return}
+  const ref=db.doc('privado/lancamentos-claude');let feitos=[],avisados=[];
+  try{const s=await ref.get();const d=(s.exists&&s.data())||{};feitos=d.feitos||[];avisados=d.avisados||[]}catch(_){return}
   const novos=L.filter(o=>o&&o.id&&!feitos.includes(o.id));if(!novos.length)return;
   const achar=n=>alunos.find(a=>nzNome(a.nome)===nzNome(n))||alunos.find(a=>nzNome(a.nome).startsWith(nzNome(n)+' '));
-  const ok=[],falhou=[];
+  const ok=[],falhou=[],falhouId=[],msgs={};
   for(const o of novos){
     try{
       const a=o.aluno?achar(o.aluno):null;
@@ -2177,6 +2177,7 @@ async function aplicarLancamentos(){
         if(fic.length===1&&fin.length>=1){pags[fic[0].i].semCaixa=true;await db.doc('privado/'+a.id).update({pagamentos:pags});priv[a.id]={...pv,pagamentos:pags}}
         else if(fic.length===2&&!fin.length&&fic[0].x.data===fic[1].x.data&&(fic[0].x.ref||'')===(fic[1].x.ref||'')){pags.splice(fic[1].i,1);await db.doc('privado/'+a.id).update({pagamentos:pags});priv[a.id]={...pv,pagamentos:pags}}
         else if(!fic.length&&fin.length===2&&fin[0].data===fin[1].data){await salvarMes(m,itensMes(m).filter(i=>i!==fin[1]))}
+        else if(fic.length+fin.length<=1)msgs[o.id]=a.nome.split(' ').slice(0,2).join(' ')+': o valor já não estava repetido (já tinha sido acertado), nada mudou';
         else throw 'repetido';
       }else if(o.tipo==='virarConta'){
         // conta que estava como investimento passa a ser conta comum (aparece junto com as outras)
@@ -2216,11 +2217,13 @@ async function aplicarLancamentos(){
         if(!pular&&!itensMes(m).some(x=>x.id===it.id))await salvarMes(m,[...itensMes(m),{...it,por:me||''}]);
       }
       ok.push(o.id);
-    }catch(e){console.error('lançamento',o.id,e);falhou.push(o.resumo||o.id)}
+    }catch(e){console.error('lançamento',o.id,e);falhouId.push(o.id);if(!avisados.includes(o.id))falhou.push(o.resumo||o.id)}
   }
-  if(ok.length)await ref.set({feitos:[...feitos,...ok],em:new Date().toISOString()});
-  const fe=novos.filter(o=>ok.includes(o.id)&&o.resumo).map(o=>o.resumo);
-  if(fe.length||falhou.length){const e=$('#toast');e.textContent=(fe.length?'Lançado: '+fe.join(' · '):'')+(falhou.length?' Não deu para lançar: '+falhou.join(' · '):'');e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,9000)}
+  // o que não deu para lançar continua sendo tentado em silêncio; o aviso aparece só na primeira vez
+  const av2=[...new Set([...avisados.filter(id=>!ok.includes(id)),...falhouId])];
+  if(ok.length||JSON.stringify(av2)!==JSON.stringify(avisados))await ref.set({feitos:[...feitos,...ok],avisados:av2,em:new Date().toISOString()});
+  const fe=novos.filter(o=>ok.includes(o.id)&&!msgs[o.id]&&o.resumo).map(o=>o.resumo),cf=novos.filter(o=>msgs[o.id]).map(o=>msgs[o.id]);
+  if(fe.length||cf.length||falhou.length){const e=$('#toast');e.textContent=(fe.length?'Lançado: '+fe.join(' · '):'')+(cf.length?(fe.length?' ':'')+'Conferido: '+cf.join(' · '):'')+(falhou.length?' Não deu para lançar: '+falhou.join(' · '):'');e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,9000)}
   render();
 }
 render();
