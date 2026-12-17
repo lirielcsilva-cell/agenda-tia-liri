@@ -73,6 +73,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .acts .btn.off{background:color-mix(in srgb,var(--tomato) 12%,transparent);border-color:var(--tomato);color:var(--tomato)}
 .day.gone .who b{text-decoration:line-through;color:var(--soft)}
 .recado{grid-column:2/4}
+.rapido{grid-column:2/4;display:flex;flex-direction:column;gap:8px;padding:8px 0 2px}.rapido .segw{gap:3px}.rapido .seg button{min-height:40px}.rtema textarea{min-height:44px;font-size:16px}.rtema .lbl{font-size:14px;font-weight:700;color:var(--soft)}
+.day.faltareg{background:color-mix(in srgb,var(--sun) 18%,var(--bg));border-radius:12px}
+@media(max-width:640px){.rapido{grid-column:1/-1}}
 .recado summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--blue);padding:4px 0}
 .reg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:6px}
 .hbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;max-width:640px;margin-bottom:16px}
@@ -357,21 +360,29 @@ details.sec[open]{padding-bottom:14px}
 <details open><summary>Dia: chegada, saída e registro</summary><ol>
 <li>Abra a aba <b>Dia</b>. Aparecem os alunos marcados para aquele dia da semana, na ordem de chegada.</li>
 <li>Embaixo do nome aparece em rosa o que está em <b>Saúde e cuidados</b> na ficha (alergia, remédio, restrição). Confira antes do lanche e de qualquer atividade.</li>
-<li>Toque em <b>Chegou</b> quando a criança chegar e em <b>Saiu</b> quando for embora. A hora fica gravada sozinha. Se marcou depois, corrija o horário em <b>Registrar o dia</b>, nos campos “Chegou às” e “Saiu às”. Se não veio, toque em <b>Faltou</b>. Enquanto a criança está no espaço, aparece em amarelo <b>Pode buscar</b>, com quem está na ficha em “Quem pode buscar”. Ao tocar em <b>Saiu</b>, o nome dessas pessoas aparece de novo embaixo da tela, para conferir quem veio buscar.</li>
-<li>Durante ou logo depois do atendimento, toque em <b>Registrar o dia</b> e preencha: a <b>matéria</b>, o <b>tema</b> estudado, como foi, o que <b>precisa revisar</b>, comportamento e, se precisar, uma observação. “Como foi” e “Comportamento” são botões: é só tocar.</li>
+<li>Toque em <b>Chegou</b> quando a criança chegar e em <b>Saiu</b> quando for embora. A hora fica gravada sozinha. Se marcou depois, corrija o horário em <b>Mais</b>, nos campos “Chegou às” e “Saiu às”. Se não veio, toque em <b>Faltou</b>. Enquanto a criança está no espaço, aparece em amarelo <b>Pode buscar</b>, com quem está na ficha em “Quem pode buscar”. Ao tocar em <b>Saiu</b>, o nome dessas pessoas aparece de novo embaixo da tela, para conferir quem veio buscar. Se a criança ainda não tem registro, aparece também o aviso <b>Falta o registro</b>, e o cartão dela fica em destaque em “Já foram embora”, com a etiqueta <b>sem registro</b>. Anote ali mesmo, antes de chamar o próximo.</li>
+<li>Depois de tocar em <b>Chegou</b>, o registro aparece no próprio cartão, e quase tudo é toque. Faça enquanto a criança está com você, em poucos segundos:<ul>
+<li>Toque na <b>matéria</b>.</li>
+<li>Escreva o <b>tema</b> numa linha curta, só o nome do conteúdo (“frações equivalentes”). Se preferir, toque no microfone do teclado do celular e fale.</li>
+<li>Continuou o mesmo conteúdo da última aula? Toque em <b>Mesmo tema da última aula</b> e ele já entra, com a matéria.</li>
+<li>Toque em <b>Como foi</b> e em <b>Comportamento</b>.</li>
+<li>Ainda não ficou claro? Toque em <b>Precisa revisar isso</b>: o tema vai para o que precisa revisar. Toque de novo para tirar.</li>
+<li><b>Frases rápidas</b> (“Fez a tarefa de casa”, “Leu em voz alta”…) vão para a observação com um toque. Elas nunca entram no tema, para não atrapalhar o material de estudo.</li>
+<li>A criança contou de uma prova ou trabalho? Toque em <b>+ Prova ou trabalho</b>, escolha o tipo, escreva o que é, confira a data e toque em <b>Lançar</b>. Aparece em Trabalhos e provas para toda a equipe.</li></ul>
+Nada é obrigatório: o que der para tocar já ajuda. A observação escrita, o texto do que precisa revisar, quem atendeu e os horários ficam em <b>Mais</b>, logo abaixo.</li>
 <li><b>Matéria</b>: aparecem em botões as matérias que o aluno tem na escola naquele dia (marcadas com “hoje”, pelo horário escolar da ficha). Sem horário, aparecem as que ele mais estuda. Para outra, use <b>Outra…</b>.</li>
-<li><b>Quem atendeu</b> se preenche sozinho com o seu nome quando você registra. Se foi outra pessoa, é só trocar.</li>
+<li><b>Quem atendeu</b> se preenche sozinho com o seu nome quando você registra. Se foi outra pessoa, é só trocar em <b>Mais</b>.</li>
 <li>Com muitos alunos, use a busca no topo da lista.</li>
 <li>Criança que veio num dia diferente do normal: use <b>Incluir alguém só neste dia</b>, no fim da lista.</li>
 <li>Quando a Tia Liri marca uma <b>aula experimental</b>, aparece no alto do Dia o quadro <b>Aula experimental</b>, com o horário, o nome da criança e o serviço. É a primeira vez dela aqui: receba com atenção e conte para a Tia Liri como foi.</li></ol></details>
 <details open><summary>Como escrever um bom registro (para a revisão da prova)</summary><p>O registro vira a matéria da prova depois. Por isso:</p><ol>
 <li><b>Matéria</b>: escolha sempre. É por ela que o app separa a revisão.</li>
-<li><b>O que estudou</b>: o <b>nome do conteúdo</b>, do jeito que vai cair na prova, e um exemplo curto. Não a página: quem lê não tem o livro.</li>
+<li><b>Tema</b>: o <b>nome do conteúdo</b>, do jeito que vai cair na prova. Uma linha curta basta; se der tempo, um exemplo. Não a página: quem lê não tem o livro.</li>
 <li>Estudou duas matérias no mesmo dia? Uma por linha, começando pela matéria: “Português: sinônimos e antônimos”.</li>
-<li><b>Precisa revisar</b>: o ponto exato que ainda não ficou claro. Isso aparece primeiro na revisão.</li></ol>
+<li><b>Precisa revisar</b>: o botão <b>Precisa revisar isso</b> copia o tema. Se quiser ser mais exata, troque o texto em <b>Mais</b> pelo ponto que ainda não ficou claro. Isso aparece primeiro na revisão.</li></ol>
 <p class="bom">Bom: Matemática · “Frações equivalentes, com desenho de pizza (1/2 = 2/4)” · Como foi: com ajuda · Revisar: “simplificar frações”.</p>
 <p class="ruim">Evite: “Fez as páginas 42 a 45.” ou “Estudou matemática.”</p>
-<p>Na observação, só o que importa para os pais ou para a equipe: uma dificuldade, um avanço, um recado.</p></details>
+<p>Na observação, só o que importa para os pais ou para a equipe: uma dificuldade, um avanço, um recado. As frases rápidas ajudam aqui.</p></details>
 <details><summary>Revisão para a prova</summary><p>Na aba <b>Trabalhos e provas</b>, toque em <b>Revisão</b> numa prova: aparece o que foi estudado daquela matéria nas últimas semanas, com o que precisa revisar no topo. No <b>Histórico</b>, escolha a matéria e o período e toque em <b>Ver revisão</b> (ou em <b>Gerar matéria para a prova</b> para montar a lista e copiar).</p></details>
 <details><summary>Pré-prova, estudar para a prova e material do dia (para imprimir)</summary><p>O app monta a folha com o que foi anotado nos registros, no nível do ano do aluno (BNCC). Por isso, preencha bem a <b>matéria</b>, o <b>tema</b> e o que <b>precisa revisar</b>, e confira se o <b>Ano / série</b> está na ficha do aluno.</p><ol>
 <li><b>Pré-prova</b>: uma provinha de <b>10 questões para 30 minutos</b>, para o aluno fazer sozinho na aula antes da prova. Toque em <b>Pré-prova</b> numa prova (aba Trabalhos e provas) ou, no <b>Histórico</b>, escolha a matéria e o período e toque em <b>Gerar pré-prova</b>. O gabarito mostra o que cada questão confere e o que revisar se ele errar.</li>
@@ -381,7 +392,7 @@ details.sec[open]{padding-bottom:14px}
 <li>Leva até 1 minuto. Quando ficar pronto, abre na tela. Toque em <b>Imprimir / PDF</b>: dá para imprimir ou escolher “Salvar como PDF”. O gabarito sai numa página separada, para a professora.</li>
 <li>Confira as respostas antes de entregar ao aluno.</li>
 <li>Tudo o que for gerado fica guardado no <b>Histórico</b> do aluno, em <b>Materiais já gerados</b>. Antes de gerar de novo, veja se já não tem pronto: cada geração gasta um pouquinho dos créditos da escolinha.</li></ol></details>
-<details><summary>Trabalhos, fotos e horário escolar</summary><p>Na ficha do aluno: em <b>Trabalhos e provas</b>, lance o tipo, a matéria, o que é e a data (aparece também na aba Trabalhos e provas). Na semana da entrega, o lembrete aparece no topo do Dia e ao lado do nome. Marque quando for entregue. Em <b>Horário escolar</b>, anote as aulas de cada dia; no registro do dia aparece o que ele teve na escola. Em <b>Fotos e documentos</b>, envie a foto do horário, de um bilhete ou da agenda.</p></details>
+<details><summary>Trabalhos, fotos e horário escolar</summary><p>Na ficha do aluno: em <b>Trabalhos e provas</b>, lance o tipo, a matéria, o que é e a data (aparece também na aba Trabalhos e provas). Na semana da entrega, o lembrete aparece no topo do Dia e ao lado do nome. Marque quando for entregue. Em <b>Horário escolar</b>, anote as aulas de cada dia; no Dia, as matérias de hoje aparecem primeiro nos botões, e em <b>Mais</b> aparece o que ele teve na escola. Em <b>Fotos e documentos</b>, envie a foto do horário, de um bilhete ou da agenda.</p></details>
 <details><summary>Histórico</summary><p>Escolha o aluno e o período. A barra com o nome do aluno fica presa no alto da tela enquanto você rola, e as setinhas <b>‹ ›</b> passam para o aluno anterior ou o próximo.</p><ol>
 <li>No topo aparecem os números do período (presença, faltas, dias registrados) e o quadro <b>Notas da escola</b>: a última nota de cada matéria, a média quando tem mais de uma e uma setinha mostrando se subiu ▲ ou caiu ▼. Matéria com média abaixo de 6 fica marcada em rosa. Em <b>Ver todas as notas</b> está a lista completa.</li>
 <li><b>Prova e materiais</b> e <b>Calendário de presença</b> ficam fechados; toque para abrir.</li>
@@ -547,6 +558,29 @@ function matHTML(a,p){const hor=semAc((a.horarioEscolar||{})[WK[cur.getDay()]]||
   let sug=hojeM.slice();if(!sug.length){const c={};histDe(a.id).slice(0,30).forEach(x=>{if(x.materia)c[x.materia]=(c[x.materia]||0)+1});sug=Object.entries(c).sort((x,y)=>y[1]-x[1]).map(x=>x[0]).slice(0,4)}
   if(p.materia&&!sug.includes(p.materia))sug.push(p.materia);
   return `<div class="segw full"><span class="lbl">Matéria</span><div class="seg">${sug.map(m=>`<button type="button" data-act="seg" data-id="${esc(a.id)}" data-campo="materia" data-v="${esc(m)}" aria-pressed="${p.materia===m}">${esc(m)}${hojeM.includes(m)?' <small class="hj">hoje</small>':''}</button>`).join('')}<select id="mat-${esc(a.id)}" data-reg="materia" data-id="${esc(a.id)}" aria-label="Outra matéria" class="segsel"><option value="">${sug.length?'Outra…':'Escolher…'}</option>${MATS.filter(m=>!sug.includes(m)).map(m=>`<option ${p.materia===m?'selected':''}>${m}</option>`).join('')}</select></div></div>`}
+/* Registro rápido no cartão do Dia: matéria, tema, como foi e comportamento em toques; vai para os mesmos campos que a revisão e o material usam */
+const FRASES=['Fez a tarefa de casa','Estudou para a prova','Leu em voz alta','Terminou tudo','Não trouxe a tarefa','Precisou de ajuda para começar'];
+let regFalta='',regProva='',regProvaTipo='Prova';
+function ultimoTema(a,dc){return histDe(a.id).find(x=>x.data<dc&&(x.conteudo||'').trim())||null}
+function regRapido(a,p){const id=esc(a.id),dc=ymd(cur),ult=!(p.conteudo||'').trim()&&ultimoTema(a,dc),rec=(p.recado||'').split('\n').map(s=>s.trim());
+  let h=`<div class="rapido">${matHTML(a,p)}
+  <label class="full rtema"><span class="lbl">Tema (o nome do conteúdo)</span><textarea id="cont-${id}" data-reg="conteudo" data-id="${id}" rows="1" placeholder="Ex.: frações equivalentes. Pode falar no microfone do teclado">${esc(p.conteudo||'')}</textarea></label>
+  ${ult?`<div class="chips"><button type="button" class="btn sm" data-act="regrep" data-id="${id}" data-v="${esc(ult.conteudo)}" data-m="${esc(ult.materia||'')}">Mesmo tema da última aula: ${esc(ult.conteudo.split('\n')[0].slice(0,40))}</button></div>`:''}
+  ${seg(a.id,p,'desempenho','Como foi',DESEMP)}
+  <div class="chips"><button type="button" class="btn sm ${p.revisar?'on':''}" data-act="regrev" data-id="${id}">${p.revisar?'Precisa revisar ✓':'Precisa revisar isso'}</button>${p.revisar?`<span class="note">${esc(p.revisar)}</span>`:''}</div>
+  ${seg(a.id,p,'comportamento','Comportamento',COMPORT)}
+  <div class="segw full"><span class="lbl">Frases rápidas (vão para a observação)</span><div class="seg">${FRASES.map(f=>`<button type="button" data-act="regfrase" data-id="${id}" data-v="${esc(f)}" aria-pressed="${rec.includes(f)}">${esc(f)}</button>`).join('')}</div></div>
+  <div class="chips"><button type="button" class="btn sm" data-act="regprova" data-id="${id}">${regProva===a.id?'Fechar':'+ Prova ou trabalho'}</button></div>`;
+  if(regProva===a.id)h+=`<div class="rtsub dprova"><div class="seg">${TIPOS_TRAB.map(x=>`<button type="button" data-act="regprovatipo" data-v="${x}" aria-pressed="${regProvaTipo===x}">${x}</button>`).join('')}</div>
+    <select id="dp-mat" aria-label="Matéria">${MATS.map(m=>`<option ${(p.materia||'')===m?'selected':''}>${m}</option>`).join('')}</select><input id="dp-tit" placeholder="O que é. Ex.: prova de frações"><input type="date" id="dp-data" aria-label="Data da entrega" value="${esc(ymd(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+7)))}"><button class="btn sm pri" data-act="regprovaok" data-id="${id}">Lançar</button></div>`;
+  return h+'</div>'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act^="reg"]');if(!t)return;const a=t.dataset.act,id=t.dataset.id,dt=ymd(cur),p=((diasMap[dt]||{}).presenca||{})[id]||{};
+  if(a==='regrep'){salvarEm(dt,id,{conteudo:t.dataset.v,...(!p.materia&&t.dataset.m?{materia:t.dataset.m}:{})})}
+  else if(a==='regrev'){if(p.revisar){salvarEm(dt,id,{revisar:''});return}const c=((($('#cont-'+id)||{}).value)||p.conteudo||'').trim();if(!c){toast('Escreva o tema primeiro.');const el=$('#cont-'+id);if(el)el.focus();return}salvarEm(dt,id,{conteudo:c,revisar:c});toast('Anotado para revisar. Dá para mudar o texto em “Mais”.')}
+  else if(a==='regfrase'){const f=t.dataset.v,ls=(p.recado||'').split('\n').map(s=>s.trim()).filter(Boolean);const nv=ls.includes(f)?ls.filter(x=>x!==f):[...ls,f];salvarEm(dt,id,{recado:nv.join('\n')})}
+  else if(a==='regprova'){regProva=regProva===id?'':id;render(true)}
+  else if(a==='regprovatipo'){regProvaTipo=t.dataset.v;render(true)}
+  else if(a==='regprovaok'){const tit=(($('#dp-tit')||{}).value||'').trim(),d=($('#dp-data')||{}).value;if(!tit||!d){toast('Escreva o que é e a data.');return}novaTarefa({alunoId:id,tipo:regProvaTipo,materia:($('#dp-mat')||{}).value||'',titulo:tit,data:d});regProva='';render(true);toast('Lançado. Aparece em Trabalhos e provas.')}});
 function seg(id,p,campo,rot,ops,dt){return `<div class="segw full"><span class="lbl">${rot}</span><div class="seg">${ops.map(o=>`<button type="button" data-act="seg" data-id="${esc(id)}" data-campo="${campo}" data-v="${o}"${dt?` data-date="${dt}"`:''} aria-pressed="${p[campo]===o}">${o}</button>`).join('')}</div></div>`}
 function viewHoje(){
   const l=esperados(),isHoje=ymd(cur)===ymd(new Date());
@@ -568,27 +602,24 @@ function viewHoje(){
   const card=({a,h:hr,p})=>{
     const st=p.falta?'gone':'';
     const tag=p.falta?`<span class="chip warn">faltou${p.repPara?' · repõe '+esc(dataBR(p.repPara).slice(0,5)):''}</span>`:(p.chegou?`<button class="chip ok chipbtn" data-act="edithora" data-id="${esc(a.id)}" title="Corrigir horário">chegou ${esc(p.chegou)} ✎</button>`:'')+(p.saiu?`<button class="chip chipbtn" data-act="edithora" data-id="${esc(a.id)}" title="Corrigir horário">saiu ${esc(p.saiu)} ✎</button>`:'');
-    return `<div class="day ${st}">
+    return `<div class="day ${st}${regFalta===a.id?' faltareg':''}" id="card-${esc(a.id)}">
       <div class="time">${esc(hr.entra||'—')}${hr.sai?`<small>até ${esc(hr.sai)}</small>`:''}</div>
-      <div class="who"><button class="nome" data-act="abrirnome" data-id="${esc(a.id)}" title="Abrir a ficha">${esc(a.nome)}</button><div class="chips">${tag}${an.some(x=>x.a.id===a.id)?'<span class="chip bday">aniversário</span>':''}${a.servico?`<span class="chip">${esc(a.servico)}</span>`:''}${(()=>{const t=tarefasDe(a.id).find(t=>!t.feito&&t.data>=ymd(cur));return t?`<span class="chip warn">entrega ${esc(dataBR(t.data).slice(0,5))}</span>`:''})()}${a.almoco?'<span class="chip lunch">almoço</span>':''}${p.reposicao?`<span class="chip warn">reposição${p.repDe?' da aula de '+esc(dataBR(p.repDe).slice(0,5)):''}</span>`:p.avulso?'<span class="chip warn">avulso</span>':''}${profChips(a)}</div>${p.obsGrade?`<div class="note"><b>Hoje:</b> ${esc(p.obsGrade)}</div>`:''}${(a.saude||'').trim()?`<div class="note saude"><b>Saúde e cuidados:</b> ${esc(a.saude.trim())}</div>`:''}${p.chegou&&!p.saiu&&!p.falta&&(a.autorizados||'').trim()?`<div class="note busca"><b>Pode buscar:</b> ${esc(a.autorizados.trim())}</div>`:''}${a.obs?`<div class="note">${esc(a.obs.split('\n')[0])}</div>`:''}</div>
+      <div class="who"><button class="nome" data-act="abrirnome" data-id="${esc(a.id)}" title="Abrir a ficha">${esc(a.nome)}</button><div class="chips">${tag}${p.saiu&&!p.falta&&!temReg(p)?'<span class="chip lunch">sem registro</span>':''}${an.some(x=>x.a.id===a.id)?'<span class="chip bday">aniversário</span>':''}${a.servico?`<span class="chip">${esc(a.servico)}</span>`:''}${(()=>{const t=tarefasDe(a.id).find(t=>!t.feito&&t.data>=ymd(cur));return t?`<span class="chip warn">entrega ${esc(dataBR(t.data).slice(0,5))}</span>`:''})()}${a.almoco?'<span class="chip lunch">almoço</span>':''}${p.reposicao?`<span class="chip warn">reposição${p.repDe?' da aula de '+esc(dataBR(p.repDe).slice(0,5)):''}</span>`:p.avulso?'<span class="chip warn">avulso</span>':''}${profChips(a)}</div>${p.obsGrade?`<div class="note"><b>Hoje:</b> ${esc(p.obsGrade)}</div>`:''}${(a.saude||'').trim()?`<div class="note saude"><b>Saúde e cuidados:</b> ${esc(a.saude.trim())}</div>`:''}${p.chegou&&!p.saiu&&!p.falta&&(a.autorizados||'').trim()?`<div class="note busca"><b>Pode buscar:</b> ${esc(a.autorizados.trim())}</div>`:''}${a.obs?`<div class="note">${esc(a.obs.split('\n')[0])}</div>`:''}</div>
       <div class="acts">
         <button class="btn sm ${p.chegou?'on':''}" data-act="chegou" data-id="${esc(a.id)}">${p.chegou?'Chegou ✓':'Chegou'}</button>
         <button class="btn sm ${p.saiu?'on':''}" data-act="saiu" data-id="${esc(a.id)}">${p.saiu?'Saiu ✓':'Saiu'}</button>
         <button class="btn sm ${p.almoco?'on':''}" data-act="almoco" data-id="${esc(a.id)}">Almoçou</button>
         <button class="btn sm ${p.falta?'off':''}" data-act="falta" data-id="${esc(a.id)}">Faltou</button>
       </div>
-      <details class="recado" ${abertos.has(a.id)?'open':''} data-det="${esc(a.id)}"><summary>${temReg(p)?'Registro do dia ✓':'Registrar o dia'}${p.atendeu?` · com ${esc(p.atendeu)}`:''}</summary>
+      ${!p.falta&&(p.chegou||p.saiu||temReg(p))?regRapido(a,p):''}
+      <details class="recado" ${abertos.has(a.id)?'open':''} data-det="${esc(a.id)}"><summary>${p.chegou||p.saiu||temReg(p)?'Mais: observação, revisar e horário':'Registrar o dia'}${p.atendeu?` · com ${esc(p.atendeu)}`:''}</summary>
         <div class="reg">
-          <div class="horas full"><label>Chegou às<input type="time" id="hc-${esc(a.id)}" data-reg="chegou" data-id="${esc(a.id)}" value="${esc(p.chegou||'')}"></label><label>Saiu às<input type="time" id="hs-${esc(a.id)}" data-reg="saiu" data-id="${esc(a.id)}" value="${esc(p.saiu||'')}"></label><span class="note">Corrija aqui se marcou depois.</span></div>
-          <label>Quem atendeu<select id="at-${esc(a.id)}" data-reg="atendeu" data-id="${esc(a.id)}"><option value="">—</option>${Object.keys(PROF).map(n=>`<option ${p.atendeu===n?'selected':''}>${n}</option>`).join('')}</select></label>
-          ${((a.horarioEscolar||{})[WK[cur.getDay()]]||'')?`<p class="note full">Na escola hoje: ${esc(a.horarioEscolar[WK[cur.getDay()]])}</p>`:''}
-          <p class="note full dica">Para a revisão da prova ficar boa: escolha a <b>matéria</b>, escreva o <b>tema com o nome do conteúdo</b> (não a página) e anote o que <b>precisa revisar</b>.</p>
-          ${matHTML(a,p)}
-          <label class="full">O que estudou (tema)<textarea id="cont-${esc(a.id)}" data-reg="conteudo" data-id="${esc(a.id)}" rows="3" placeholder="Ex.: Frações equivalentes, com desenho (1/2 = 2/4). Duas matérias? Uma por linha: “Português: sinônimos”">${esc(p.conteudo||'')}</textarea></label>
-          ${seg(a.id,p,'desempenho','Como foi no conteúdo',DESEMP)}
+          ${p.chegou||p.saiu||temReg(p)?'':`${matHTML(a,p)}<label class="full">O que estudou (tema)<textarea id="cont-${esc(a.id)}" data-reg="conteudo" data-id="${esc(a.id)}" rows="2" placeholder="Ex.: Frações equivalentes">${esc(p.conteudo||'')}</textarea></label>${seg(a.id,p,'desempenho','Como foi no conteúdo',DESEMP)}${seg(a.id,p,'comportamento','Comportamento',COMPORT)}`}
           <label class="full">Precisa revisar<input id="revi-${esc(a.id)}" data-reg="revisar" data-id="${esc(a.id)}" placeholder="O que ainda não entendeu. Ex.: simplificar frações" value="${esc(p.revisar||'')}"></label>
-          ${seg(a.id,p,'comportamento','Comportamento',COMPORT)}
           <label class="full">Observação<textarea id="rec-${esc(a.id)}" data-reg="recado" data-id="${esc(a.id)}" rows="2" placeholder="Algo que os pais ou a equipe precisam saber">${esc(p.recado||'')}</textarea></label>
+          <label>Quem atendeu<select id="at-${esc(a.id)}" data-reg="atendeu" data-id="${esc(a.id)}"><option value="">—</option>${Object.keys(PROF).map(n=>`<option ${p.atendeu===n?'selected':''}>${n}</option>`).join('')}</select></label>
+          <div class="horas full"><label>Chegou às<input type="time" id="hc-${esc(a.id)}" data-reg="chegou" data-id="${esc(a.id)}" value="${esc(p.chegou||'')}"></label><label>Saiu às<input type="time" id="hs-${esc(a.id)}" data-reg="saiu" data-id="${esc(a.id)}" value="${esc(p.saiu||'')}"></label><span class="note">Para corrigir se marcou depois.</span></div>
+          ${((a.horarioEscolar||{})[WK[cur.getDay()]]||'')?`<p class="note full">Na escola hoje: ${esc(a.horarioEscolar[WK[cur.getDay()]])}</p>`:''}
           ${p.escola||p.fez?`<p class="note full">Anotado antes: ${esc([p.escola,p.fez].filter(Boolean).join(' · '))}</p>`:''}
           ${p.por?`<p class="note full">Última anotação: ${esc(nomeDe(p.por))}, às ${esc(p.em||'')}</p>`:''}
         </div></details>
@@ -1045,7 +1076,7 @@ document.addEventListener('click',async ev=>{
   if(t.dataset.tab){tab=t.dataset.tab;render();return}
   const a=t.dataset.act,id=t.dataset.id;
   if(a==='dia'){const n=+t.dataset.n;cur=n===0?new Date():new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);subDia();render()}
-  else if(['chegou','saiu','almoco','falta'].includes(a)){const dt=t.dataset.date||ymd(cur);const p=((diasMap[dt]||{}).presenca||{})[id]||{};if(a==='saiu'&&!p.saiu){const al=byId(id);if(al&&(al.autorizados||'').trim())setTimeout(()=>toast('Pode buscar: '+al.autorizados.trim()),50)}salvarEm(dt,id,a==='chegou'?{chegou:p.chegou?'':agora(),falta:false}:a==='saiu'?{saiu:p.saiu?'':agora()}:a==='almoco'?{almoco:!p.almoco}:{falta:!p.falta,chegou:''})}
+  else if(['chegou','saiu','almoco','falta'].includes(a)){const dt=t.dataset.date||ymd(cur);const p=((diasMap[dt]||{}).presenca||{})[id]||{};if(a==='saiu'&&!p.saiu){const al=byId(id),msg=[];if(al&&(al.autorizados||'').trim())msg.push('Pode buscar: '+al.autorizados.trim()+'.');if(al&&!p.falta&&!temReg(p)&&!al.naoAluno){regFalta=id;abertos.add('grp-foram');msg.push('Falta o registro de '+curto(al)+'. Anote agora, enquanto lembra.');setTimeout(()=>{const c=document.getElementById('card-'+id);if(c&&c.scrollIntoView)c.scrollIntoView({block:'center',behavior:'smooth'})},150)}if(msg.length)setTimeout(()=>toast(msg.join(' ')),50)}salvarEm(dt,id,a==='chegou'?{chegou:p.chegou?'':agora(),falta:false}:a==='saiu'?{saiu:p.saiu?'':agora()}:a==='almoco'?{almoco:!p.almoco}:{falta:!p.falta,chegou:''})}
   else if(a==='copianf'){const pv=priv[id]||{},x=byId(id),p=(pv.pagamentos||[])[+t.dataset.i]||{},r=(x.responsaveis||[])[0]||{},rp=(pv.responsaveis||[])[0]||{};const txt=[`Responsável: ${r.nome||''}`,`CPF: ${rp.cpf||''}`,`Aluno: ${x.nome}`,`Data do pagamento: ${dataBR(p.data)}`,`Valor: ${brl(num(p.valor))}`,`Forma de pagamento: ${p.forma||''}`,`Referente a: ${p.tipo||'Mensalidade'}`].join('\n');try{await navigator.clipboard.writeText(txt);toast('Dados da nota copiados.')}catch(_){toast('Não deu para copiar aqui.')}}
   else if(a==='addtarefa'){const tit=$('#nt-tit').value.trim(),d=$('#nt-data').value;if(!tit||!d){toast('Escreva a tarefa e a data de entrega.');return}lerFicha();novaTarefa({alunoId:edit.id,tipo:($('#nt-tipo')||{}).value||'Trabalho',materia:($('#nt-mat')||{}).value||'',titulo:tit,data:d});redesenhar()}
   else if(a==='apagartarefa'){lerFicha();tarefas=tarefas.filter(x=>x.id!==id);redesenhar();serial('tarefas/'+id,()=>db.doc('tarefas/'+id).delete())}
