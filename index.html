@@ -331,6 +331,7 @@ details.sec[open]{padding-bottom:14px}
 .rl{list-style:none;margin:0;padding:0}.rl li{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.rl li:last-child{border-bottom:0}
 .segsel{width:auto;min-height:38px;padding:6px 10px;border-radius:999px;font-size:14px;font-weight:800}
 @media(max-width:640px){nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 1px 10px;font-size:11px;line-height:1.1}nav button .ti svg{width:22px;height:22px}.bgw{width:100%}.topr{align-items:stretch;width:100%}.rgrid{grid-template-columns:minmax(0,1fr)}}
+.resn{white-space:pre-wrap;font:14px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;background:var(--card,#fff);border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 6px #0002}
 </style>
 
 <header class="pad">
@@ -407,6 +408,7 @@ Nada é obrigatório: o que der para tocar já ajuda. A observação escrita, o 
 <li>Tudo aparece também na ficha do aluno, em <b>Trabalhos e provas</b>.</li></ol></details>
 <h3>Só para a Tia Liri</h3>
 <details><summary>Resumo (sua tela inicial)</summary><p>Quando você entra, a agenda abre no <b>Resumo</b>. Bem no alto fica a <b>Grade de horário</b>, fechada; toque para abrir. Logo abaixo ficam os <b>Retornos aos pais</b> (veja a ajuda logo abaixo). Depois vem <b>Minhas tarefas</b>, o seu checklist da semana separado por dia: marque a caixinha quando fizer, escreva uma tarefa nova e escolha o dia em <b>Pôr na lista</b>, toque no <b>×</b> para apagar uma e em <b>Tirar as feitas</b> para limpar a lista. Só você vê essas tarefas. Tarefa que não foi feita no dia passa sozinha para <b>Hoje</b>, com o dia em que era (“era de 15/12”), para não ficar esquecida para trás. Depois vêm quantos alunos são esperados hoje, as <b>mensalidades em aberto</b> (o botão <b>WhatsApp</b> abre a conversa com o responsável já com a mensagem de lembrete, os meses e o valor; confira e envie), as <b>provas e trabalhos da semana</b>, as <b>contas para pagar</b> nos próximos 7 dias (Escolinha e Casa, com as faturas dos cartões), os <b>aniversários</b> das próximas 2 semanas e a data da última <b>cópia de segurança</b>. A equipe não vê o Resumo: para ela, a agenda abre no Dia.</p></details>
+<details><summary>Resumo da noite (e-mail)</summary><p>Toda noite, entre 21h e 22h, o Painel manda para o seu e-mail um resumo com o assunto <b>Resumo do Painel Tia Liri</b> e a data. Vem nesta ordem: o que precisa de atenção; o que a equipe anotou no dia (registros, faltas e provas ou trabalhos novos); notas dos alunos lançadas no dia (nota baixa, abaixo de 6, e quem foi bem, 8 ou mais); o dia seguinte (alunos esperados com horário, quem avisou falta, aulas experimentais, suas tarefas, provas e contas do dia); colônia do dia seguinte; retornos aos pais; suas tarefas para trás e sem dia; provas e trabalhos atrasados e da semana; contas atrasadas e da semana (Escolinha e Casa); mensalidades em aberto; quem veio no mês e não tem pagamento lançado; notas fiscais que faltam (do mês e do mês anterior, com quantos dias faltam para o dia 20); aniversários da semana; contratos que vencem em 30 dias; e o aviso da cópia de segurança, quando passa de 7 dias.</p><p>O e-mail não tem senha nem link para entrar. O resumo só lê o Painel: não marca nem muda nada.</p><p>Para ver o texto antes, toque em <b>Resumo da noite</b>, no alto do Resumo. Ali também tem <b>Mandar para o meu e-mail agora</b>, para testar.</p><p><b>Para ligar (uma vez só):</b></p><ol><li>Crie uma conta grátis no <b>Resend</b> (resend.com) com o mesmo e-mail que vai receber o resumo. O plano grátis manda até 100 e-mails por dia, e o resumo usa 1.</li><li>No Resend, em <b>API Keys</b>, toque em <b>Create API Key</b> e copie a chave.</li><li>No Supabase, em <b>Settings → API Keys</b>, copie a chave <b>secreta</b> (secret ou service_role). Essa chave abre todos os dados: não cole no app e não mande para ninguém.</li><li>Na Vercel, no projeto da agenda, em <b>Settings → Environment Variables</b>, crie: <b>RESEND_API_KEY</b> (a chave do Resend), <b>SUPABASE_SERVICE_ROLE_KEY</b> (a chave secreta do Supabase), <b>RESUMO_PARA</b> (o seu e-mail) e <b>CRON_SECRET</b> (uma senha comprida qualquer, inventada só para isso).</li><li>Na Vercel, em <b>Deployments</b>, abra o último, toque nos três pontinhos e em <b>Redeploy</b>, para as chaves valerem.</li><li>Volte ao Resumo e toque em <b>Resumo da noite → Mandar para o meu e-mail agora</b>. Na primeira vez, confira também o spam e marque como “Não é spam”.</li></ol><p>Se não chegar, a mensagem do botão diz o que falta. O horário pode variar dentro da hora (entre 21h e 21h59) porque é o jeito do plano grátis da Vercel.</p></details>
 <details><summary>Retornos aos pais e aulas experimentais</summary><p>No alto do <b>Resumo</b> fica <b>Retornos aos pais</b>, para não perder venda por esquecer de responder alguém. Só você vê. Quando tem retorno para hoje ou atrasado, aparece um número rosa no botão <b>Resumo</b> do menu.</p><ol>
 <li><b>Ficou de responder um pai?</b> Toque em <b>+ Anotar retorno</b>: o nome do pai ou da mãe, o WhatsApp, a criança e o serviço (se souber), o que ficou de retornar e a data. Os botões <b>Amanhã</b>, <b>Em 2 dias</b> e <b>Em 1 semana</b> já põem a data.</li>
 <li><b>Marcou uma aula experimental?</b> Toque em <b>+ Aula experimental</b> e escolha o dia e o horário. O app anota sozinho um retorno na véspera da aula (no dia útil antes: aula na segunda, o lembrete fica na sexta) para você confirmar com o pai. Se a aula for hoje ou amanhã, o lembrete já fica para hoje. Com a caixinha marcada, ele anota também um retorno no dia útil depois da aula, para saber o que acharam e oferecer a matrícula.</li>
@@ -490,6 +492,7 @@ Nada é obrigatório: o que der para tocar já ajuda. A observação escrita, o 
 </div></dialog>
 <dialog id="material"></dialog>
 <dialog id="gradedlg"></dialog>
+<dialog id="resnoite"></dialog>
 <div id="toast" hidden></div>
 
 <script>
@@ -1821,7 +1824,7 @@ function viewResumo(){const agoraD=new Date(),hoje=ymd(agoraD),m=hoje.slice(0,7)
   const quando=d=>d===hoje?'hoje':d<hoje?'atrasada':dataBR(d).slice(0,5);
   const mais=(l,n)=>l.length>n?`<p class="note" style="margin:6px 0 0">e mais ${l.length-n}…</p>`:'';
   const l=esperados(),ch=l.filter(x=>x.p.chegou).length;
-  let h=`<div class="bar"><h2>Resumo</h2><span class="note">O que precisa da sua atenção hoje.</span></div>
+  let h=`<div class="bar"><h2>Resumo</h2><span class="note">O que precisa da sua atenção hoje.</span><button class="btn sm" data-act="resnoite">Resumo da noite</button></div>
   ${viewGrade()}
   <div class="rgrid">${viewRetornos()}${viewMinhas()}
   <section class="rcard"><h3>Hoje</h3><p style="margin:0 0 8px">${l.length?`<b>${l.length}</b> esperados · <b>${ch}</b> já chegaram`:'Ninguém esperado hoje.'}</p>${aniversarios(new Date()).map(x=>`<p class="aniv" style="margin:0 0 8px;padding:8px 12px">Hoje é aniversário de <b>${esc(x.a.nome)}</b>${x.anos>0&&x.anos<30?` (${x.anos} anos)`:''}!</p>`).join('')}<button class="btn sm" data-tab="hoje">Abrir o Dia</button></section>
@@ -1832,6 +1835,105 @@ function viewResumo(){const agoraD=new Date(),hoje=ymd(agoraD),m=hoje.slice(0,7)
   <section class="rcard ${dCop===null||dCop>7?'rwarn':''}"><h3>Cópia de segurança</h3><p style="margin:0 0 8px">${dCop===null?'Você ainda não baixou nenhuma cópia.':dCop===0?'Última cópia: hoje.':`Última cópia: há ${dCop} ${dCop===1?'dia':'dias'} (${esc(dataBR(cop.ultima))}).`}${dCop===null||dCop>7?' Baixe uma agora e guarde no computador ou no Google Drive.':''}</p><button class="btn sm pri" data-act="copia">Baixar cópia agora</button></section>
   </div>`;
   return h}
+/* ===== Resumo da noite (vai por e-mail para a Tia Liri; o servidor chama esta função com os dados só para ler) ===== */
+function resumoNoite(extra){extra=extra||{};const agoraD=new Date(),hoje=ymd(agoraD),m=hoje.slice(0,7);
+  const soma=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+  let am=soma(hoje,1);if(pd(am).getDay()===0)am=soma(am,1);
+  const ate7=soma(hoje,7),wdL=d=>{const s=pd(d).toLocaleDateString('pt-BR',{weekday:'long'}).replace('-feira','');return s[0].toUpperCase()+s.slice(1)};
+  const dia1=d=>wdL(d)+', '+ddmm(d),quando=d=>d===hoje?'hoje':d===am?'amanhã':d<hoje?'era '+ddmm(d):ddmm(d);
+  const L=[],sec=(t,ls)=>{if(ls&&ls.length){L.push('',t.toUpperCase(),...ls)}},nome=a=>a?curto(a):'';
+  const quem=p=>p.atendeu||(p.por&&pessoas[p.por]&&pessoas[p.por]!=='você'?pessoas[p.por].split(' ')[0]:'');
+  const ativo=a=>a&&a.status!=='inativo';
+  // o que foi anotado hoje
+  const presH=((diasMap[hoje]||{}).presenca)||{},regs=[],faltas=[];
+  Object.entries(presH).forEach(([id,p])=>{const a=byId(id);if(!a)return;if(p.falta)faltas.push(nome(a));if(!temReg(p))return;
+    const q=quem(p),partes=[p.materia&&p.conteudo?p.materia+': '+p.conteudo:p.materia||p.conteudo||'',p.desempenho?'como foi: '+p.desempenho.toLowerCase():'',p.revisar?'revisar: '+p.revisar:'',p.comportamento&&p.comportamento!=='Tranquilo'?'comportamento: '+p.comportamento.toLowerCase():'',p.recado?'recado: '+p.recado.replace(/\s*\n\s*/g,'; '):'',p.fez?'fez: '+p.fez:'',p.escola?'escola: '+p.escola:''].filter(Boolean);
+    regs.push(`- ${nome(a)}${q?' ('+q+')':''}: ${partes.join('. ')}`)});
+  regs.sort();
+  const tNovas=tarefas.filter(t=>t.criado===hoje&&byId(t.alunoId)).map(t=>`- ${nome(byId(t.alunoId))}: ${t.tipo||'Trabalho'}${t.materia?' de '+t.materia:''}${t.titulo?' ('+t.titulo+')':''}, ${t.data?'para '+quando(t.data):'sem data'}`);
+  const anot=[...regs];if(faltas.length)anot.push('- Faltaram hoje: '+faltas.sort().join(', '));if(tNovas.length)anot.push('Provas e trabalhos anotados hoje:',...tNovas);
+  // notas da escola (lançadas hoje, pelo histórico; se não vier, as de prova com data de ontem ou hoje)
+  const ontem=soma(hoje,-1),nn=(extra.notasNovas||[]).length?extra.notasNovas:alunos.flatMap(a=>(a.notasEscola||[]).filter(n=>n.materia&&n.nota&&(n.data===hoje||n.data===ontem)).map(n=>({alunoId:a.id,...n})));
+  const notaL=nn.map(n=>{const a=byId(n.alunoId),v=notaNum(n.nota);return a?{a,n,v}:null}).filter(Boolean);
+  const notas=[...notaL.filter(x=>x.v!=null&&x.v<6).map(x=>`- Nota baixa: ${nome(x.a)}, ${x.n.materia} ${x.n.nota}${x.n.etapa?' ('+x.n.etapa+')':''}`),
+    ...notaL.filter(x=>x.v!=null&&x.v>=8).map(x=>`- Foi bem: ${nome(x.a)}, ${x.n.materia} ${x.n.nota}${x.n.etapa?' ('+x.n.etapa+')':''}`),
+    ...notaL.filter(x=>x.v==null||(x.v>=6&&x.v<8)).map(x=>`- ${nome(x.a)}: ${x.n.materia} ${x.n.nota}${x.n.etapa?' ('+x.n.etapa+')':''}`)];
+  // amanhã
+  const gs=gradeServ;gradeServ='';const gd=gradeDia(am).filter(x=>!x.a.naoAluno);gradeServ=gs;
+  const vem=gd.filter(x=>!x.p.trocou&&!x.p.falta),avisaram=gd.filter(x=>x.p.falta);
+  const alunosAm=vem.map(x=>`- ${x.entra||'?'}${x.sai?' às '+x.sai:''} ${nome(x.a)}${x.a.servico?' ('+x.a.servico+')':''}${x.p.reposicao?', reposição':''}${x.p.avulso?', avulso':''}`);
+  if(avisaram.length)alunosAm.push('- Avisaram falta: '+avisaram.map(x=>nome(x.a)).join(', '));
+  const {pend,aulasPass}=rtPendentes(),aulasAm=rtDados().aulas.filter(a=>a.status==='agendada'&&a.data===am).sort((x,y)=>(x.hora||'').localeCompare(y.hora||''));
+  const linRt=x=>`- ${x.nome||'Sem nome'}${x.crianca?' ('+x.crianca+')':''}${x.assunto?': '+x.assunto:''}${x.tipo==='confirmar'?', confirmar aula':x.tipo==='depois'?', depois da aula':x.tipo==='remarcar'?', remarcar aula':''}${x.data<hoje?', era para '+ddmm(x.data):''}`;
+  const mt=mtItens().filter(x=>!x.feito),mtAtr=mt.filter(x=>x.dia&&x.dia<=hoje),mtAm=mt.filter(x=>x.dia===am),mtSem=mt.filter(x=>!x.dia);
+  const prov=tarefas.filter(t=>byId(t.alunoId)&&statusT(t)!=='feito'&&t.data&&t.data<=ate7).sort((a,b)=>a.data.localeCompare(b.data));
+  const linP=t=>`- ${nome(byId(t.alunoId))}: ${t.tipo||'Trabalho'}${t.materia?' de '+t.materia:''}, ${t.data<hoje?'atrasado (era '+ddmm(t.data)+')':quando(t.data)}`;
+  // contas (mesma conta do Resumo do Painel)
+  const cp=[];[somaMes(m,-1),m,somaMes(m,1)].forEach(mm=>CARTEIRAS.forEach(([k])=>doMes(mm,k).forEach(i=>{if(i.carteira===k&&i.tipo==='despesa'&&!i.pago&&i.data&&i.data<=ate7&&!cp.some(x=>x.id===i.id))cp.push({...i,k})})));
+  CARTEIRAS.forEach(([k])=>contasDe(k).filter(c=>c.tipo==='Cartão de crédito').forEach(c=>[somaMes(m,-1),m,somaMes(m,1)].forEach(f=>{const venc=`${f}-${p2(Math.min(28,+c.vence||10))}`,t=fatura(c,f).tot;
+    if(t>0.005&&venc<=ate7&&venc>=soma(hoje,-40)&&!fatPaga(c,f))cp.push({id:'fat-'+c.id+f,k,desc:'Fatura do cartão '+c.nome,valor:brlN(t),data:venc})})));
+  cp.sort((a,b)=>a.data.localeCompare(b.data));
+  const linC=i=>`- ${i.desc||i.cat||'Conta'} (${i.k==='casa'?'Casa':'Escolinha'}): ${brl(valI(i))}, ${i.data<hoje?'venceu '+ddmm(i.data):quando(i.data)}`;
+  const cAtr=cp.filter(i=>i.data<hoje),cSem=cp.filter(i=>i.data>=hoje),tot=l=>brl(l.reduce((s,i)=>s+valI(i),0));
+  // pagamentos de pais
+  const ab=aReceber(),abG=[];ab.forEach(x=>{let g=abG.find(y=>y.id===x.id);if(!g)abG.push(g={a:x.a,id:x.id,ms:[],v:0});g.ms.push(x.m);g.v+=x.valor||0});
+  const mesC=mm=>MES[+mm.slice(5)-1].slice(0,3)+'/'+mm.slice(2,4);
+  const pagosMes=new Set(Object.entries(priv).filter(([,pv])=>(pv.pagamentos||[]).some(p=>!p.antigo&&(p.data||'').startsWith(m))).map(([id])=>id));
+  const semPag=alunos.filter(a=>!a.naoAluno&&!abG.some(g=>g.id===a.id)&&!pagosMes.has(a.id)&&Object.values(diasMap).some(v=>(v.data||'').startsWith(m)&&(v.presenca||{})[a.id]&&(v.presenca[a.id].chegou||v.presenca[a.id].avulso)));
+  // notas fiscais (prontas até o dia 20)
+  const nfDe=mm=>{const r=[];Object.entries(priv).forEach(([id,pv])=>{const a=byId(id);if(!a)return;(pv.pagamentos||[]).forEach(p=>{if(!p.antigo&&(p.data||'').slice(0,7)===mm)r.push({a,p})})});return r};
+  const nfL=[];[somaMes(m,-1),m].forEach(mm=>{const r=nfDe(mm),f=r.filter(x=>!x.p.nf);if(f.length)nfL.push(`- ${MES[+mm.slice(5)-1]}: faltam ${f.length} de ${r.length} (${[...new Set(f.map(x=>nome(x.a)))].join(', ')})`)});
+  const d20=`${m}-20`,dd20=Math.round((pd(d20)-pd(hoje))/864e5);
+  if(nfL.length)nfL.unshift(dd20>0?`Prazo: dia 20 (faltam ${dd20} ${dd20===1?'dia':'dias'}).`:dd20===0?'Prazo: hoje, dia 20.':'O dia 20 deste mês já passou.');
+  // extras
+  const ex=extra.extras!==false,ani=ex?alunos.filter(a=>ativo(a)&&/^\d{4}-\d{2}-\d{2}$/.test(a.nascimento||'')).map(a=>{let b=new Date(agoraD.getFullYear(),+a.nascimento.slice(5,7)-1,+a.nascimento.slice(8,10));if(ymd(b)<hoje)b=new Date(b.getFullYear()+1,b.getMonth(),b.getDate());return {a,b:ymd(b)}}).filter(x=>x.b<=ate7).sort((x,y)=>x.b.localeCompare(y.b)).map(x=>`- ${x.a.nome}: ${quando(x.b)}`):[];
+  const venc=ex?alunos.filter(a=>ativo(a)&&!a.naoAluno).map(a=>({a,n:vence(a)})).filter(x=>x.n!=null&&x.n>=0&&x.n<=30).sort((x,y)=>x.n-y.n).map(x=>`- ${nome(x.a)}: contrato vence ${x.n===0?'hoje':'em '+x.n+(x.n===1?' dia':' dias')}`):[];
+  const col=ex?colEds.filter(e=>e.inicio&&e.fim&&am>=e.inicio&&am<=e.fim).map(e=>{const ids=Object.keys(e.inscritos||{}).filter(id=>vaiNoDia(e,id,am));return `- ${e.nome||'Colônia'}: ${ids.length} ${ids.length===1?'criança':'crianças'} ${dia1(am).toLowerCase()}${ids.length?' ('+ids.map(id=>nome(byId(id))||id).join(', ')+')':''}`}):[];
+  const cop=priv.copia||{},dCop=cop.ultima?Math.round((pd(hoje)-pd(cop.ultima))/864e5):null;
+  // atenção (no alto)
+  const at=[];
+  if(cAtr.length)at.push(`- ${cAtr.length} ${cAtr.length===1?'conta atrasada':'contas atrasadas'} (${tot(cAtr)})`);
+  const cAm=cSem.filter(i=>i.data<=am);if(cAm.length)at.push(`- ${cAm.length} ${cAm.length===1?'conta vence':'contas vencem'} até amanhã (${tot(cAm)})`);
+  const nfF=[somaMes(m,-1),m].reduce((s,mm)=>s+nfDe(mm).filter(x=>!x.p.nf).length,0);if(nfF)at.push(`- ${nfF} ${nfF===1?'nota fiscal pendente':'notas fiscais pendentes'}${dd20>=0?`, prazo dia 20${dd20===0?' (hoje)':` (faltam ${dd20} ${dd20===1?'dia':'dias'})`}`:''}`);
+  if(abG.length)at.push(`- ${abG.length} ${abG.length===1?'família com mensalidade em aberto':'famílias com mensalidade em aberto'} (${brl(abG.reduce((s,g)=>s+g.v,0))})`);
+  if(semPag.length)at.push(`- ${semPag.length} ${semPag.length===1?'aluno veio':'alunos vieram'} este mês sem pagamento lançado`);
+  if(mtAtr.length)at.push(`- ${mtAtr.length} ${mtAtr.length===1?'tarefa sua ficou':'tarefas suas ficaram'} para trás`);
+  const rtAm=pend.filter(x=>x.data<=am);if(ex&&rtAm.length)at.push(`- ${rtAm.length} ${rtAm.length===1?'retorno aos pais':'retornos aos pais'} para fazer até amanhã`);
+  if(notas.some(s=>s.startsWith('- Nota baixa')))at.push('- Tem nota baixa lançada hoje');
+  // montar
+  L.push('Resumo do Painel Tia Liri',`${dia1(hoje)}, às ${agora()}`);
+  sec('Precisa de atenção',at.length?at:['- Nada urgente.']);
+  sec('O que a equipe anotou hoje',anot.length?anot:['- Nenhum registro hoje.']);
+  sec('Notas dos alunos',notas);
+  sec(`Amanhã (${dia1(am)})`,[`Alunos esperados: ${vem.length}`,...alunosAm,
+    ...(ex&&aulasAm.length?['Aulas experimentais:',...aulasAm.map(a=>`- ${a.hora||'?'} ${a.crianca||'criança'}${a.nome?' ('+rtNome1(a.nome)+')':''}${a.servico?', '+a.servico:''}`)]:[]),
+    ...(mtAm.length?['Suas tarefas:',...mtAm.map(x=>'- '+x.txt)]:[]),
+    ...(prov.filter(t=>t.data===am).length?['Provas e trabalhos:',...prov.filter(t=>t.data===am).map(linP)]:[]),
+    ...(cSem.filter(i=>i.data===am).length?['Contas que vencem:',...cSem.filter(i=>i.data===am).map(linC)]:[])]);
+  if(ex)sec('Colônia',col);
+  if(ex)sec('Retornos aos pais',[...pend.filter(x=>x.data<=ate7).map(x=>linRt(x).replace(/^- /,`- ${quando(x.data)}: `)),...aulasPass.map(a=>`- Aula experimental de ${ddmm(a.data)} sem resposta: ${a.crianca||'criança'}${a.nome?' ('+rtNome1(a.nome)+')':''}, marque se veio`)]);
+  sec('Suas tarefas para trás',[...mtAtr.map(x=>`- ${x.txt}${x.dia<hoje?' (era '+ddmm(x.dia)+')':''}`)]);
+  if(mtSem.length)sec('Suas tarefas sem dia',mtSem.map(x=>'- '+x.txt));
+  sec('Provas e trabalhos (atrasados e próximos 7 dias)',prov.filter(t=>t.data!==am).map(linP));
+  sec(`Contas atrasadas (${tot(cAtr)})`,cAtr.map(linC));
+  sec(`Contas dos próximos 7 dias (${tot(cSem)})`,cSem.map(linC));
+  sec('Mensalidades em aberto',abG.sort((x,y)=>y.ms.length-x.ms.length||x.a.nome.localeCompare(y.a.nome)).map(g=>`- ${nome(g.a)}: ${g.ms.map(mesC).join(', ')}${g.v?' ('+brl(g.v)+')':''}`));
+  sec('Vieram este mês e não têm pagamento lançado',semPag.map(a=>'- '+a.nome));
+  sec('Notas fiscais',nfL);
+  if(ex)sec('Aniversários (próximos 7 dias)',ani);
+  if(ex)sec('Contratos vencendo (próximos 30 dias)',venc);
+  if(ex&&(dCop===null||dCop>7))sec('Cópia de segurança',[dCop===null?'- Você ainda não baixou nenhuma cópia.':`- A última foi há ${dCop} dias. Baixe uma no Resumo.`]);
+  L.push('','Feito pelo Painel Tia Liri. Para mudar algo, abra o Painel.');
+  return {assunto:`Resumo do Painel Tia Liri · ${wdL(hoje).slice(0,3).toLowerCase()} ${ddmm(hoje)}`,texto:L.join('\n')};
+}
+window.TiaLiriResumoNoite=resumoNoite;
+function abrirResNoite(){const r=resumoNoite(),d=$('#resnoite');
+  d.innerHTML=`<div class="dh"><h2 style="flex:1">Resumo da noite</h2><button class="btn sm pri" data-act="resteste">Mandar para o meu e-mail agora</button><button class="btn sm" data-act="resfechar">Fechar</button></div><div class="db"><p class="note" style="margin:12px 0 0">É este texto que chega no seu e-mail toda noite, entre 21h e 22h, com o assunto “${esc(r.assunto)}”.</p><pre class="resn">${esc(r.texto)}</pre></div>`;
+  if(!d.open)d.showModal();d.scrollTop=0}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act^="res"]');if(!t||!['resnoite','resteste','resfechar'].includes(t.dataset.act))return;const a=t.dataset.act;
+  if(a==='resnoite'){if(isAdmin)abrirResNoite()}
+  else if(a==='resfechar'){$('#resnoite').close()}
+  else if(a==='resteste'){if(t.disabled)return;t.disabled=true;t.textContent='Mandando…';try{const j=await TiaLiri.resumoTeste();toast(j.aviso||'Mandado. Confira o seu e-mail.')}catch(err){toast(err.message||'Não deu para mandar agora.')}t.disabled=false;t.textContent='Mandar para o meu e-mail agora'}});
 /* Cobrança das mensalidades em aberto pelo WhatsApp (mensagem pronta, a Tia Liri só confere e envia) */
 const cobResp=a=>(a.responsaveis||[]).find(r=>foneWa(r.telefone))||null;
 const cobTel=a=>{const r=cobResp(a);return r?foneWa(r.telefone):''};
@@ -2036,7 +2138,7 @@ async function baixarCopia(){if(!isAdmin||!db)return;
   priv.copia={ultima:hoje};render();try{await serial('privado/copia',()=>db.doc('privado/copia').set({ultima:hoje,por:me||''}))}catch(_){}}
 
 /* ===== Ajuda de cada tela ===== */
-const AJ={resumo:['Resumo (sua tela inicial)','Retornos aos pais e aulas experimentais','Grade de horário (reposição, falta e troca)','Cópia de segurança'],hoje:['Dia: chegada, saída e registro','Como escrever um bom registro (para a revisão da prova)','Busca e ajuda'],
+const AJ={resumo:['Resumo (sua tela inicial)','Resumo da noite (e-mail)','Retornos aos pais e aulas experimentais','Grade de horário (reposição, falta e troca)','Cópia de segurança'],hoje:['Dia: chegada, saída e registro','Como escrever um bom registro (para a revisão da prova)','Busca e ajuda'],
   quadro:['Trabalhos e provas','Revisão para a prova','Pré-prova, estudar para a prova e material do dia (para imprimir)'],
   alunos:['Contrato incompleto (asterisco)','Ficha do aluno em partes','Novo aluno e contrato','Rescisão','Pagamento que já está no Financeiro','Trabalhos, fotos e horário escolar','Tabela de preços','Pagamentos','Saída da escolinha','Dar acesso à equipe','Cópia de segurança'],
   historico:['Histórico','Revisão para a prova','Pré-prova, estudar para a prova e material do dia (para imprimir)'],colonia:['Colônia de férias'],manualnf:['Como fazer a nota fiscal (passo a passo)'],nf:['Como fazer a nota fiscal (passo a passo)','Financeiro (Escolinha e Casa)','Categorias só da Casa ou só da Escolinha','Créditos do material de estudo']};
