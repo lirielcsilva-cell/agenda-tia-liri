@@ -73,6 +73,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .acts .btn.off{background:color-mix(in srgb,var(--tomato) 12%,transparent);border-color:var(--tomato);color:var(--tomato)}
 .day.gone .who b{text-decoration:line-through;color:var(--soft)}
 .recado{grid-column:2/4}
+.btn.mic{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:6px;min-height:40px}.btn.mic.on{background:var(--pink);border-color:var(--pink);color:#fff}
 .rapido{grid-column:2/4;display:flex;flex-direction:column;gap:8px;padding:8px 0 2px}.rapido .segw{gap:3px}.rapido .seg button{min-height:40px}.rtema textarea{min-height:44px;font-size:16px}.rtema .lbl{font-size:14px;font-weight:700;color:var(--soft)}
 .day.faltareg{background:color-mix(in srgb,var(--sun) 18%,var(--bg));border-radius:12px}
 @media(max-width:640px){.rapido{grid-column:1/-1}}
@@ -364,13 +365,13 @@ details.sec[open]{padding-bottom:14px}
 <li>Toque em <b>Chegou</b> quando a criança chegar e em <b>Saiu</b> quando for embora. A hora fica gravada sozinha. Se marcou depois, corrija o horário em <b>Mais</b>, nos campos “Chegou às” e “Saiu às”. Se não veio, toque em <b>Faltou</b>. Enquanto a criança está no espaço, aparece em amarelo <b>Pode buscar</b>, com quem está na ficha em “Quem pode buscar”. Ao tocar em <b>Saiu</b>, o nome dessas pessoas aparece de novo embaixo da tela, para conferir quem veio buscar. Se a criança ainda não tem registro, aparece também o aviso <b>Falta o registro</b>, e o cartão dela fica em destaque em “Já foram embora”, com a etiqueta <b>sem registro</b>. Anote ali mesmo, antes de chamar o próximo.</li>
 <li>Depois de tocar em <b>Chegou</b>, o registro aparece no próprio cartão, e quase tudo é toque. Faça enquanto a criança está com você, em poucos segundos:<ul>
 <li>Toque na <b>matéria</b>.</li>
-<li>Escreva o <b>tema</b> numa linha curta, só o nome do conteúdo (“frações equivalentes”). Se preferir, toque no microfone do teclado do celular e fale.</li>
+<li>Escreva o <b>tema</b> numa linha curta, só o nome do conteúdo (“frações equivalentes”). Para não digitar, toque em <b>Falar</b>, embaixo do campo, e diga o tema. O texto entra sozinho. Quando você para de falar, ele grava; para parar antes, toque de novo. O botão <b>Falar</b> também está em “Precisa revisar” e na “Observação”, em <b>Mais</b>. Na primeira vez, o celular pergunta se pode usar o microfone: toque em <b>Permitir</b>.</li>
 <li>Continuou o mesmo conteúdo da última aula? Toque em <b>Mesmo tema da última aula</b> e ele já entra, com a matéria.</li>
 <li>Toque em <b>Como foi</b> e em <b>Comportamento</b>.</li>
 <li>Ainda não ficou claro? Toque em <b>Precisa revisar isso</b>: o tema vai para o que precisa revisar. Toque de novo para tirar.</li>
 <li><b>Frases rápidas</b> (“Fez a tarefa de casa”, “Leu em voz alta”…) vão para a observação com um toque. Elas nunca entram no tema, para não atrapalhar o material de estudo.</li>
 <li>A criança contou de uma prova ou trabalho? Toque em <b>+ Prova ou trabalho</b>, escolha o tipo, escreva o que é, confira a data e toque em <b>Lançar</b>. Aparece em Trabalhos e provas para toda a equipe.</li></ul>
-Nada é obrigatório: o que der para tocar já ajuda. A observação escrita, o texto do que precisa revisar, quem atendeu e os horários ficam em <b>Mais</b>, logo abaixo.</li>
+Se o botão <b>Falar</b> disser que o celular não deixou, abra a agenda pelo Safari ou pelo Chrome (no iPhone, o ícone da tela inicial às vezes não libera o microfone) ou use o microfone do teclado. Nada é obrigatório: o que der para tocar já ajuda. A observação escrita, o texto do que precisa revisar, quem atendeu e os horários ficam em <b>Mais</b>, logo abaixo.</li>
 <li><b>Matéria</b>: aparecem em botões as matérias que o aluno tem na escola naquele dia (marcadas com “hoje”, pelo horário escolar da ficha). Sem horário, aparecem as que ele mais estuda. Para outra, use <b>Outra…</b>.</li>
 <li><b>Quem atendeu</b> se preenche sozinho com o seu nome quando você registra. Se foi outra pessoa, é só trocar em <b>Mais</b>.</li>
 <li>Com muitos alunos, use a busca no topo da lista.</li>
@@ -559,13 +560,39 @@ function matHTML(a,p){const hor=semAc((a.horarioEscolar||{})[WK[cur.getDay()]]||
   let sug=hojeM.slice();if(!sug.length){const c={};histDe(a.id).slice(0,30).forEach(x=>{if(x.materia)c[x.materia]=(c[x.materia]||0)+1});sug=Object.entries(c).sort((x,y)=>y[1]-x[1]).map(x=>x[0]).slice(0,4)}
   if(p.materia&&!sug.includes(p.materia))sug.push(p.materia);
   return `<div class="segw full"><span class="lbl">Matéria</span><div class="seg">${sug.map(m=>`<button type="button" data-act="seg" data-id="${esc(a.id)}" data-campo="materia" data-v="${esc(m)}" aria-pressed="${p.materia===m}">${esc(m)}${hojeM.includes(m)?' <small class="hj">hoje</small>':''}</button>`).join('')}<select id="mat-${esc(a.id)}" data-reg="materia" data-id="${esc(a.id)}" aria-label="Outra matéria" class="segsel"><option value="">${sug.length?'Outra…':'Escolher…'}</option>${MATS.filter(m=>!sug.includes(m)).map(m=>`<option ${p.materia===m?'selected':''}>${m}</option>`).join('')}</select></div></div>`}
+/* Microfone do Painel: toca, fala e o texto entra no campo (reconhecimento de voz do navegador) */
+const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+const CAMPO_EL={conteudo:'cont-',revisar:'revi-',recado:'rec-'};
+let micAtivo=null;
+const MIC_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>';
+function micBtn(id,campo){const on=micAtivo&&micAtivo.id===id&&micAtivo.campo===campo;return `<button type="button" class="btn sm mic ${on?'on':''}" data-act="micfalar" data-id="${esc(id)}" data-campo="${campo}">${MIC_SVG}<span>${on?'Ouvindo… toque para parar':'Falar'}</span></button>`}
+function micPara(){if(micAtivo&&micAtivo.rec){try{micAtivo.rec.stop()}catch(e){}}}
+function micErro(c){return c==='not-allowed'||c==='service-not-allowed'?'O celular não deixou o Painel usar o microfone. No iPhone, abra a agenda pelo Safari (não pelo ícone da tela inicial) e toque em Permitir. Se não der, use o microfone do teclado.':c==='no-speech'?'Não ouvi nada. Toque em Falar e fale de novo.':c==='audio-capture'?'Não achei o microfone deste aparelho.':c==='network'?'O microfone precisa de internet. Confira a conexão e tente de novo.':'O microfone não funcionou agora. Tente de novo ou use o microfone do teclado.'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act="micfalar"]');if(!t)return;e.preventDefault();
+  const id=t.dataset.id,campo=t.dataset.campo;
+  if(micAtivo){const mesmo=micAtivo.id===id&&micAtivo.campo===campo;micPara();if(mesmo)return}
+  if(!SRec){toast('Este navegador não deixa o Painel usar o microfone. Abra a agenda no Safari ou no Chrome, ou use o microfone do teclado.');return}
+  const el=document.getElementById(CAMPO_EL[campo]+id);if(!el)return;
+  const dt=ymd(cur),base=el.value.replace(/\s+$/,''),sep=!base?'':campo==='recado'?'\n':' ';
+  let rec;try{rec=new SRec()}catch(err){toast(micErro(''));return}
+  rec.lang='pt-BR';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  micAtivo={id,campo,dt,rec,base,sep,final:'',erro:''};
+  const btnTxt=v=>{const b=[...document.querySelectorAll('[data-act="micfalar"]')].find(x=>x.dataset.id===id&&x.dataset.campo===campo);if(b){b.classList.toggle('on',v);b.querySelector('span').textContent=v?'Ouvindo… toque para parar':'Falar'}};
+  const junta=x=>{x=x.trim();if(!x)return base;if(!base||campo==='recado')x=x[0].toUpperCase()+x.slice(1);return base+sep+x};
+  rec.onresult=ev=>{let fin='',tmp='';for(let i=0;i<ev.results.length;i++){const r=ev.results[i];(r.isFinal?(fin+=r[0].transcript):(tmp+=r[0].transcript))}micAtivo.final=fin;const f=document.getElementById(CAMPO_EL[campo]+id);if(f)f.value=junta(fin+' '+tmp)};
+  rec.onerror=ev=>{if(micAtivo)micAtivo.erro=ev.error||''};
+  rec.onend=()=>{const m=micAtivo;micAtivo=null;btnTxt(false);if(!m)return;
+    const f=document.getElementById(CAMPO_EL[campo]+id),txt=(f?f.value:junta(m.final)).trim();
+    if(m.erro&&m.erro!=='aborted'&&!m.final.trim()){toast(micErro(m.erro));render(true);return}
+    if(txt!==base.trim())salvarEm(m.dt,id,{[campo]:txt});else render(true)};
+  try{rec.start();btnTxt(true)}catch(err){micAtivo=null;toast(micErro(''))}});
 /* Registro rápido no cartão do Dia: matéria, tema, como foi e comportamento em toques; vai para os mesmos campos que a revisão e o material usam */
 const FRASES=['Fez a tarefa de casa','Estudou para a prova','Leu em voz alta','Terminou tudo','Não trouxe a tarefa','Precisou de ajuda para começar'];
 let regFalta='',regProva='',regProvaTipo='Prova';
 function ultimoTema(a,dc){return histDe(a.id).find(x=>x.data<dc&&(x.conteudo||'').trim())||null}
 function regRapido(a,p){const id=esc(a.id),dc=ymd(cur),ult=!(p.conteudo||'').trim()&&ultimoTema(a,dc),rec=(p.recado||'').split('\n').map(s=>s.trim());
   let h=`<div class="rapido">${matHTML(a,p)}
-  <label class="full rtema"><span class="lbl">Tema (o nome do conteúdo)</span><textarea id="cont-${id}" data-reg="conteudo" data-id="${id}" rows="1" placeholder="Ex.: frações equivalentes. Pode falar no microfone do teclado">${esc(p.conteudo||'')}</textarea></label>
+  <label class="full rtema"><span class="lbl">Tema (o nome do conteúdo)</span><textarea id="cont-${id}" data-reg="conteudo" data-id="${id}" rows="1" placeholder="Ex.: frações equivalentes">${esc(p.conteudo||'')}</textarea>${micBtn(a.id,'conteudo')}</label>
   ${ult?`<div class="chips"><button type="button" class="btn sm" data-act="regrep" data-id="${id}" data-v="${esc(ult.conteudo)}" data-m="${esc(ult.materia||'')}">Mesmo tema da última aula: ${esc(ult.conteudo.split('\n')[0].slice(0,40))}</button></div>`:''}
   ${seg(a.id,p,'desempenho','Como foi',DESEMP)}
   <div class="chips"><button type="button" class="btn sm ${p.revisar?'on':''}" data-act="regrev" data-id="${id}">${p.revisar?'Precisa revisar ✓':'Precisa revisar isso'}</button>${p.revisar?`<span class="note">${esc(p.revisar)}</span>`:''}</div>
@@ -615,9 +642,9 @@ function viewHoje(){
       ${!p.falta&&(p.chegou||p.saiu||temReg(p))?regRapido(a,p):''}
       <details class="recado" ${abertos.has(a.id)?'open':''} data-det="${esc(a.id)}"><summary>${p.chegou||p.saiu||temReg(p)?'Mais: observação, revisar e horário':'Registrar o dia'}${p.atendeu?` · com ${esc(p.atendeu)}`:''}</summary>
         <div class="reg">
-          ${p.chegou||p.saiu||temReg(p)?'':`${matHTML(a,p)}<label class="full">O que estudou (tema)<textarea id="cont-${esc(a.id)}" data-reg="conteudo" data-id="${esc(a.id)}" rows="2" placeholder="Ex.: Frações equivalentes">${esc(p.conteudo||'')}</textarea></label>${seg(a.id,p,'desempenho','Como foi no conteúdo',DESEMP)}${seg(a.id,p,'comportamento','Comportamento',COMPORT)}`}
-          <label class="full">Precisa revisar<input id="revi-${esc(a.id)}" data-reg="revisar" data-id="${esc(a.id)}" placeholder="O que ainda não entendeu. Ex.: simplificar frações" value="${esc(p.revisar||'')}"></label>
-          <label class="full">Observação<textarea id="rec-${esc(a.id)}" data-reg="recado" data-id="${esc(a.id)}" rows="2" placeholder="Algo que os pais ou a equipe precisam saber">${esc(p.recado||'')}</textarea></label>
+          ${p.chegou||p.saiu||temReg(p)?'':`${matHTML(a,p)}<label class="full">O que estudou (tema)<textarea id="cont-${esc(a.id)}" data-reg="conteudo" data-id="${esc(a.id)}" rows="2" placeholder="Ex.: Frações equivalentes">${esc(p.conteudo||'')}</textarea>${micBtn(a.id,'conteudo')}</label>${seg(a.id,p,'desempenho','Como foi no conteúdo',DESEMP)}${seg(a.id,p,'comportamento','Comportamento',COMPORT)}`}
+          <label class="full">Precisa revisar<input id="revi-${esc(a.id)}" data-reg="revisar" data-id="${esc(a.id)}" placeholder="O que ainda não entendeu. Ex.: simplificar frações" value="${esc(p.revisar||'')}">${micBtn(a.id,'revisar')}</label>
+          <label class="full">Observação<textarea id="rec-${esc(a.id)}" data-reg="recado" data-id="${esc(a.id)}" rows="2" placeholder="Algo que os pais ou a equipe precisam saber">${esc(p.recado||'')}</textarea>${micBtn(a.id,'recado')}</label>
           <label>Quem atendeu<select id="at-${esc(a.id)}" data-reg="atendeu" data-id="${esc(a.id)}"><option value="">—</option>${Object.keys(PROF).map(n=>`<option ${p.atendeu===n?'selected':''}>${n}</option>`).join('')}</select></label>
           <div class="horas full"><label>Chegou às<input type="time" id="hc-${esc(a.id)}" data-reg="chegou" data-id="${esc(a.id)}" value="${esc(p.chegou||'')}"></label><label>Saiu às<input type="time" id="hs-${esc(a.id)}" data-reg="saiu" data-id="${esc(a.id)}" value="${esc(p.saiu||'')}"></label><span class="note">Para corrigir se marcou depois.</span></div>
           ${((a.horarioEscolar||{})[WK[cur.getDay()]]||'')?`<p class="note full">Na escola hoje: ${esc(a.horarioEscolar[WK[cur.getDay()]])}</p>`:''}
@@ -859,7 +886,11 @@ function textoHist(a,l){
   return t+'\n\nQualquer dúvida, estou à disposição. Tia Liri';
 }
 let adiado=false;
-function editando(){const el=document.activeElement;return el&&el.closest&&el.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=='checkbox'&&!['busca','buscadia','haluno','filtro','hper','colsel','nfso','nfmes','avulso','col-add','col-dia','finbusca','finfiltro','prova-mat','mat-extra','gdserv'].includes(el.id)}
+/* Toque num botão logo depois de digitar: a tela espera o toque terminar antes de redesenhar, para o botão não sumir no meio do toque */
+let segura=0;
+document.addEventListener('pointerdown',e=>{const a=document.activeElement;if(e.target.closest&&e.target.closest('#app button')&&a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){segura=Date.now();setTimeout(()=>{if(segura&&Date.now()-segura>=900){segura=0;if(adiado&&!editando()){adiado=false;render()}}},950)}},true);
+document.addEventListener('click',()=>{if(!segura)return;setTimeout(()=>{segura=0;if(adiado&&!editando()){adiado=false;render()}},0)},true);
+function editando(){if(micAtivo||(segura&&Date.now()-segura<900))return true;const el=document.activeElement;return el&&el.closest&&el.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=='checkbox'&&!['busca','buscadia','haluno','filtro','hper','colsel','nfso','nfmes','avulso','col-add','col-dia','finbusca','finfiltro','prova-mat','mat-extra','gdserv'].includes(el.id)}
 document.addEventListener('focusout',()=>{if(adiado)setTimeout(()=>{if(adiado&&!editando()){adiado=false;render()}},60)});
 function render(force){
   if(!force&&editando()){adiado=true;stats();return}
