@@ -138,7 +138,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .topr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .manual h3{font-size:18px;font-weight:900;color:var(--blue);margin:20px 0 8px}
 .manual details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
-.manual summary{font-weight:800;cursor:pointer}
+.manual summary{font-weight:800;cursor:pointer}.manual h4{margin:16px 0 0;font-weight:800}.manual li .btn{margin-left:4px}
 .manual ol{padding-left:20px;margin:8px 0 0}.manual li{margin-bottom:6px}
 .manual .bom{color:var(--ok);font-weight:700}.manual .ruim{color:var(--pink);font-weight:700}
 @media(max-width:640px){.topr{align-items:flex-start}}
@@ -422,7 +422,50 @@ details.sec[open]{padding-bottom:14px}
 <li><b>Orçamento</b>: um limite por categoria; a barra fica rosa quando passa.</li>
 <li><b>Relatórios</b>: os últimos 6 meses e as despesas por categoria, comparando com o mês anterior.</li>
 <li><b>Categorias</b>: crie ou tire categorias de cada carteira.</li>
-<li><b>Notas fiscais</b> (só na Escolinha): os pagamentos do mês com CPF, para emitir as notas, e as mensalidades em aberto.</li></ol></details>
+<li><b>Notas fiscais</b> (só na Escolinha): os pagamentos do mês com CPF, para emitir as notas, e as mensalidades em aberto. O botão <b>Como fazer a nota</b> abre o passo a passo do portal do governo.</li></ol></details>
+<details><summary>Como fazer a nota fiscal (passo a passo)</summary>
+<p>A nota não é mais no site da prefeitura. Agora é no <b>Emissor Nacional</b>, do governo. A empresa é <b>ME do Simples Nacional</b>.</p>
+<p class="chips"><a class="btn sm pri" href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener">Abrir o Emissor Nacional</a></p>
+<h4>Antes de começar</h4><ol>
+<li>Aqui no Painel, abra <b>Financeiro → Escolinha → Notas fiscais</b> e escolha o mês.</li>
+<li>Os dados da nota já estão na lista: nome e CPF do responsável, nome do aluno, data e valor. Toque no botão de copiar ao lado de cada um e cole no portal.</li>
+<li>Tenha em mãos a <b>alíquota do Simples</b> do mês (peça ao contador).</li></ol>
+<h4>1. Entrar</h4><ol>
+<li>Entre com o <b>gov.br</b>, usando o seu CPF. A conta precisa ser <b>Prata ou Ouro</b>.</li>
+<li><b>Troque o perfil do seu CPF para o CNPJ da empresa.</b> Sem isso, a nota não sai pela escolinha.</li>
+<li>Toque em <b>Nova NFS-e</b> e escolha <b>Emissão Completa</b> (a Simplificada é só para MEI).</li></ol>
+<h4>2. Primeira tela: pessoas</h4><ol>
+<li><b>Data de competência</b>: quando o serviço foi prestado.</li>
+<li><b>Preencher as informações IBS/CBS?</b> <b>Não</b>, para serviço prestado até 31/12/2026. <span class="ruim">A partir de 01/01/2027 isso passa a ser obrigatório para o Simples: pergunte ao contador o que preencher antes da primeira nota de janeiro.</span></li>
+<li><b>Regime de apuração</b>: a primeira opção, “Regime de apuração dos tributos federais e municipal pelo Simples Nacional”.</li>
+<li><b>Tomador do serviço</b>: nome e CPF do <b>pai ou da mãe que paga</b>, não da criança.</li>
+<li><b>Destinatário do serviço</b>: deixe em branco (é só do IBS/CBS).</li>
+<li><b>Intermediário do serviço</b>: “Intermediário não informado”.</li></ol>
+<h4>3. Segunda tela: serviço</h4><ol>
+<li><b>Cidade</b>: onde o serviço foi prestado (Ipatinga).</li>
+<li><b>Código de Tributação Nacional</b>: 08.02.01, Instrução, treinamento, orientação pedagógica e educacional. <button class="btn sm" data-act="cp" data-v="080201" data-o="código do serviço">Copiar 080201</button></li>
+<li><b>Imunidade, exportação ou não incidência do ISSQN?</b> <b>Não</b>.</li>
+<li><b>Item da NBS</b>: para reforço escolar, 1.2205.20.00, apoio aos serviços educacionais. <button class="btn sm" data-act="cp" data-v="122052000" data-o="NBS do reforço">Copiar 122052000</button></li>
+<li><b>Campos cinza</b> (Situação Tributária, Classificação Tributária e Indicador da operação): deixe em branco. Se abrirem, volte e confira se o IBS/CBS está em “Não”.</li>
+<li><b>Descrição</b>: “Serviços prestados em função de: <b>nome do aluno</b>”. <button class="btn sm" data-act="cp" data-v="Serviços prestados em função de: " data-o="começo da descrição">Copiar o começo</button></li></ol>
+<p class="ruim">Confirme com o contador: o código e a NBS do reforço, antes da primeira nota, e quais usar no hotelzinho, no contraturno e na colônia, que podem ser outros.</p>
+<h4>4. Terceira tela: valores</h4><ol>
+<li><b>Valor do serviço</b>: o que foi pago.</li>
+<li><b>Tributação do ISSQN</b>: “Operação Tributável”. <b>Regime especial</b>: “Nenhum”.</li>
+<li><b>Exigibilidade suspensa?</b> <b>Não</b>.</li>
+<li><b>Há retenção do ISSQN?</b> <b>Não</b> (quem paga é pessoa física).</li>
+<li><b>Benefício municipal?</b> <b>Não</b>.</li>
+<li><b>PIS/COFINS</b>, se aparecer: em geral “Nenhum”, sem retenção. Na dúvida, confirme com o contador.</li>
+<li><b>Valor aproximado dos tributos</b>: “Informar alíquota do Simples Nacional” e coloque a porcentagem. Para achar pelo último DAS: valor do DAS ÷ faturamento daquele mês × 100. Exemplo: 600 ÷ 10.000 × 100 = 6%.</li></ol>
+<h4>5. Conferir e emitir</h4><ol>
+<li>No resumo, confira <b>nome, CPF, data, descrição e valor</b>.</li>
+<li>Toque em <b>Emitir NFS-e</b>, baixe o PDF e mande para o responsável.</li>
+<li>Volte em <b>Financeiro → Notas fiscais</b> e marque <b>Nota feita</b>.</li></ol>
+<h4>Se travar</h4><ol>
+<li><b>Entrou, mas não deixa emitir</b>: pode faltar liberação no cadastro da prefeitura. Plantão Fiscal: <a href="https://ipatinga.meumunicipio.online" target="_blank" rel="noopener">ipatinga.meumunicipio.online</a>, de segunda a sexta, das 8h às 18h. Presencial: Av. Carlos Chagas, 789, Cidade Nobre, das 12h às 18h.</li>
+<li><b>O gov.br não entra</b>: toque em <b>Fazer Primeiro Acesso</b> e crie uma senha. Ele pede o título de eleitor ou os dois últimos recibos do imposto de renda.</li>
+<li><b>A empresa aparece como MEI ou “não optante”</b>: pare e fale com o contador antes de emitir.</li></ol>
+<p class="note">Escrito em 16/12/2026. As telas e as regras do portal podem mudar.</p></details>
 <details><summary>Créditos do material de estudo</summary><p>Os materiais são feitos pelo Claude e gastam créditos da sua conta em <b>platform.claude.com</b> (Billing). Não é mensalidade: só gasta quando alguém gera um material, e o crédito comprado vale por 1 ano. Deixe a recarga automática desligada. Quando o crédito acabar, o botão avisa e para de gerar até você colocar mais. A chave fica guardada na Vercel, em <b>Settings → Environment Variables</b>, com o nome ANTHROPIC_API_KEY. Se trocar a chave, troque lá também e faça um novo deploy.</p></details>
 <details><summary>Atalho no celular</summary><p>Android: abra o link no Chrome, toque nos três pontinhos e em “Adicionar à tela inicial”. iPhone e iPad: abra no Safari, toque em compartilhar e em “Adicionar à Tela de Início”. No computador, salve nos favoritos.</p></details>
 </div></dialog>
@@ -712,7 +755,7 @@ function viewNF(){
   const ab=aReceber(),totAb=ab.reduce((s,x)=>s+x.valor,0),semValor=ab.filter(x=>!x.valor).length;
   const ativosMes=alunos.filter(a=>Object.values(diasMap).some(v=>(v.data||'').startsWith(nfMes)&&(v.presenca||{})[a.id]&&(v.presenca[a.id].chegou||v.presenca[a.id].avulso))&&!r.some(x=>x.id===a.id));
   const mesN=MES[m-1];
-  let h=`<div class="bar"><select id="nfso" style="max-width:220px"><option value="">Todas as notas</option><option value="pend" ${nfSo==='pend'?'selected':''}>Falta fazer nota</option><option value="feita" ${nfSo==='feita'?'selected':''}>Nota já feita</option></select></div>
+  let h=`<div class="bar"><select id="nfso" style="max-width:220px"><option value="">Todas as notas</option><option value="pend" ${nfSo==='pend'?'selected':''}>Falta fazer nota</option><option value="feita" ${nfSo==='feita'?'selected':''}>Nota já feita</option></select><button class="btn sm" data-act="ajudanf">Como fazer a nota</button></div>
   <div class="resumo"><div><b>${brl(tot)}</b><span>recebido em ${mesN}</span></div><div><b class="${ab.length?'falta':''}">${brl(totAb)}</b><span>a receber (mensalidades em aberto${semValor?`, ${semValor} sem valor no contrato`:''})</span></div><div><b class="${faltam?'falta':''}">${feitas}/${r.length}</b><span>notas feitas${faltam?` · faltam ${faltam}`:''}</span></div></div>`;
   if(tipos.length){
     h+=`<h3 class="sub3" style="margin:6px 0 10px">Recebido por tipo em ${mesN}</h3><div class="tipos">${tipos.map(t=>`<button class="tipob" data-act="fintipo" data-v="${esc(t)}" aria-pressed="${finTipos.includes(t)}"><small>${esc(t)}</small><b>${brl(porTipo[t])}</b></button>`).join('')}</div>`;
@@ -1013,6 +1056,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='seg'){const dt=t.dataset.date||ymd(cur),p=((diasMap[dt]||{}).presenca||{})[id]||{},c=t.dataset.campo;salvarEm(dt,id,{[c]:p[c]===t.dataset.v?'':t.dataset.v})}
   else if(a==='ajuda')ajuda();
   else if(a==='ajudaaqui')ajuda(tab);
+  else if(a==='ajudanf')ajuda('manualnf');
   else if(a==='ajudatudo')ajuda();
   else if(a==='copia')baixarCopia();
   else if(a==='sair'){TiaLiri.sair()}
@@ -1939,7 +1983,7 @@ async function baixarCopia(){if(!isAdmin||!db)return;
 const AJ={resumo:['Resumo (sua tela inicial)','Retornos aos pais e aulas experimentais','Grade de horário (reposição, falta e troca)','Cópia de segurança'],hoje:['Dia: chegada, saída e registro','Como escrever um bom registro (para a revisão da prova)','Busca e ajuda'],
   quadro:['Trabalhos e provas','Revisão para a prova','Pré-prova, estudar para a prova e material do dia (para imprimir)'],
   alunos:['Contrato incompleto (asterisco)','Ficha do aluno em partes','Novo aluno e contrato','Rescisão','Pagamento que já está no Financeiro','Trabalhos, fotos e horário escolar','Tabela de preços','Pagamentos','Saída da escolinha','Dar acesso à equipe','Cópia de segurança'],
-  historico:['Histórico','Revisão para a prova','Pré-prova, estudar para a prova e material do dia (para imprimir)'],colonia:['Colônia de férias'],nf:['Financeiro (Escolinha e Casa)','Categorias só da Casa ou só da Escolinha','Créditos do material de estudo']};
+  historico:['Histórico','Revisão para a prova','Pré-prova, estudar para a prova e material do dia (para imprimir)'],colonia:['Colônia de férias'],manualnf:['Como fazer a nota fiscal (passo a passo)'],nf:['Como fazer a nota fiscal (passo a passo)','Financeiro (Escolinha e Casa)','Categorias só da Casa ou só da Escolinha','Créditos do material de estudo']};
 function ajuda(so){const d=$('#ajuda'),l=so&&AJ[so];
   d.querySelectorAll('.manual details').forEach(x=>{const s=(x.querySelector('summary')||{}).textContent||'',ok=!l||l.includes(s.trim());x.hidden=!ok;x.open=l?ok:false});
   d.querySelectorAll('.manual h3').forEach(h=>{let n=h.nextElementSibling,v=false;while(n&&n.tagName!=='H3'){if(n.tagName==='DETAILS'&&!n.hidden)v=true;n=n.nextElementSibling}h.hidden=!v});
