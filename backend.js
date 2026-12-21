@@ -166,5 +166,19 @@
     return j;
   }
 
-  window.TiaLiri = { recuperando, iniciar, entrar, sair, salvarNome, esqueci, novaSenha, aoRecuperarSenha, urlFoto, gerar };
+  // Resumo da noite: pede ao servidor para mandar agora o e-mail de teste (só a Tia Liri).
+  async function resumoTeste() {
+    if (!sb) throw new Error('Sem conexão com o banco.');
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) throw new Error('Entre na agenda de novo.');
+    let r;
+    try {
+      r = await fetch('/api/resumo-noite', { method: 'POST', headers: { Authorization: 'Bearer ' + session.access_token } });
+    } catch (_) { throw new Error('Sem internet agora. Tente de novo.'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.erro || 'Não deu para mandar agora. Tente de novo.');
+    return j;
+  }
+
+  window.TiaLiri = { recuperando, iniciar, entrar, sair, salvarNome, esqueci, novaSenha, aoRecuperarSenha, urlFoto, gerar, resumoTeste };
 })();

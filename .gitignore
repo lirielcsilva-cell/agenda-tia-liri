@@ -1,2 +1,3 @@
 importar-dados.sql
 *.local.*
+node_modules/

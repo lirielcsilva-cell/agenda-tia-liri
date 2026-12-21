@@ -1,0 +1,8 @@
+{
+  "crons": [
+    { "path": "/api/resumo-noite", "schedule": "0 0 * * *" }
+  ],
+  "functions": {
+    "api/resumo-noite.js": { "includeFiles": "index.html", "maxDuration": 60 }
+  }
+}
