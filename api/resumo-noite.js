@@ -12,7 +12,7 @@ const SUPA_URL = process.env.SUPABASE_URL || 'https://tycvlqdcfpcrluvhxbfc.supab
 const PUB_KEY = process.env.SUPABASE_KEY || 'sb_publishable_n8tDhsKE3EFxVrAsxVNKCQ_pydE6sXd';
 const SR = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const DE = process.env.RESUMO_DE || 'Painel Tia Liri <onboarding@resend.dev>';
-const COLS = ['alunos', 'dias', 'tarefas', 'colonia', 'privado', 'quadro'];
+const COLS = ['alunos', 'dias', 'tarefas', 'colonia', 'privado', 'quadro', 'calendario'];
 
 async function rest(q) {
   // chave secreta nova (sb_secret_...) vai só no apikey; a antiga (service_role, começa com eyJ) também no Authorization
